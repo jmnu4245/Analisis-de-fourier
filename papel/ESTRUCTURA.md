@@ -24,6 +24,7 @@ Fuentes: fotos de papel en `papel/AAAA-MM-DD/` (los escaneos de WhatsApp están 
 |---|---|---|---|
 | 19/11 | 4 (págs. 0–5) | — (sin pasar) | Convolución en $L_1(\mathbb R)$, $\widehat{f*g}=\hat f\,\hat g$, $*$ no tiene unidad; soporte, $C_0$, $C_{00}$, densidad de $C_{00}$ en $L_p$, traslaciones y su continuidad en $L_p$; $f\in L_1$, $g$ acotada $\Rightarrow f*g$ unif. continua; $f,g\in C_{00}\Rightarrow f*g\in C_{00}$; $f\in L_1$, $g\in C_0\Rightarrow f*g\in C_0$ |
 | 26/11 | 4 (págs. 0–5) | — (sin pasar) | $f*g$ con $f\in L_p$, $g\in L_q$ (Young), Teorema 2.23 (derivada de $f*g$), aproximaciones de la unidad (def. y ejemplos: $\lambda f(\lambda x)$, funciones $C^\infty$ de soporte compacto, Poisson, Gauss–Weierstraß), Teorema 2.24 con demostración (el autor anota «creo que me falta un trozo») |
+| 01/12 | 3 v2 (otra letra, solo en local) | — (sin pasar) | Final del apartado (2) del Teorema 2.24 y apartado (3) ($L_p$), con margen «01/12/26»; inversión: Teorema 2.26 ($\lim_\lambda\|f-\int\hat f(\xi)K(\xi/\lambda)e^{i\xi x}d\xi\|_1=0$), Teorema 2.27, Corolario 2.29, ecuación del calor (fórmula de inversión de la gaussiana) |
 
 Las fechas en negrita (`\textbf{dd/mm/aa}`) marcan en el LaTeX dónde empieza cada clase.
 
@@ -51,5 +52,7 @@ Cada uno lleva una `nota` en el LaTeX que lo indica.
    - "Hobson-Tonelli" (debería ser Tonelli).
    - Du Bois-Reymond 1873 (AF_1: 1876).
    - Notas al margen "Creo, no lo he copiado" y "valdría con N?".
-8. **Orden distinto de AF_1:** la Prop. 1.4 va tras el ejemplo $t^2$; en AF_1, tras las definiciones.
+8. **Teorema 2.24, entre el 26/11 y el 01/12.** En las hojas del 26/11 la prueba de (2) acaba con «creo que me falta un trozo». La primera foto del 01/12 (apuntes de otra persona) tiene ese final y el apartado (3) completo: hay que combinar las dos fuentes.
+9. **01/12: faltan resultados.** Se salta del Teorema 2.27 al Corolario 2.29: no aparece el 2.28 (puede que sea el teorema de Lebesgue citado al pie de la foto 2, «si $g_n\to g$ en $\|\cdot\|_1$ hay una subsucesión que converge c.t.p.»). Tampoco sale el 2.25.
+10. **Orden distinto de AF_1:** la Prop. 1.4 va tras el ejemplo $t^2$; en AF_1, tras las definiciones.
 
