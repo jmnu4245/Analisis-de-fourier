@@ -1,1 +1,29 @@
-\section{Transformada de Fourier}
+\portadaseccion{Transformada de Fourier}
+
+\subsection{Motivación}
+
+\textbf{29/10/2026}
+
+Hemos visto: si $f: \mathbb{R} \to \mathbb{C}$ es $2\pi$-periódica,
+\begin{itemize}
+\item sus coeficientes de Fourier son $\hat{f}(n) = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(t)e^{-int}\,dt$;
+\item su serie $\sum_{n\in\mathbb{Z}} \hat{f}(n)e^{int} \sim f$ ``representa a $f$''.
+\end{itemize}
+
+\textbf{Pregunta:} ¿y si $f$ \underline{no} es periódica?
+
+Sea $f: \mathbb{R} \to \mathbb{C}$ no periódica. Fijo $\ell > 0$, tomo la restricción de $f$ a $[-\ell, \ell]$ y considero su extensión $2\ell$-periódica (y su serie de Fourier). Para $x \in [-\ell, \ell]$,
+\[
+f(x) = \sum_{n\in\mathbb{Z}} \left(\frac{1}{2\ell}\int_{-\ell}^{\ell} f(t)e^{-i\frac{\pi}{\ell}nt}\,dt\right)e^{i\frac{\pi}{\ell}nx}. \tag{$\ast$}
+\]
+Llamo
+\[
+h(\xi) = \left(\int_{-\ell}^{\ell} f(t)e^{-2\pi i\xi t}\,dt\right)e^{2\pi i\xi x}, \qquad \xi_n = \frac{n}{2\ell},
+\]
+de modo que $h(\xi_n) = \left(\int_{-\ell}^{\ell} f(t)e^{-i\pi\frac{n}{\ell}t}\,dt\right)e^{i\pi\frac{n}{\ell}x}$ y $\xi_{n+1} - \xi_n = \frac{1}{2\ell}$. Entonces
+\[
+(\ast) = \sum_{n\in\mathbb{Z}} (\xi_{n+1} - \xi_n)\,h(\xi_n) \xrightarrow[\ell\to\infty]{} \int_{-\infty}^{\infty} \left(\int_{-\infty}^{\infty} f(t)e^{-2\pi i\xi t}\,dt\right)e^{2\pi i\xi x}\,d\xi.
+\]
+Esto tiene ``trampas'' (no es riguroso), pero sugiere definir la transformada de Fourier.
+
+% Cambios respecto al papel: allí pone ξ_n − ξ_{n+1} = 1/(2ℓ) (signo cambiado), y en el límite e^{2πiξt} (sin el signo menos) y dx en lugar de dξ. Se ha escrito la versión coherente.
