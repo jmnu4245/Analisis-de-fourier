@@ -27,3 +27,327 @@ de modo que $h(\xi_n) = \left(\int_{-\ell}^{\ell} f(t)e^{-i\pi\frac{n}{\ell}t}\,
 Esto tiene ``trampas'' (no es riguroso), pero sugiere definir la transformada de Fourier.
 
 % Cambios respecto al papel: allí pone ξ_n − ξ_{n+1} = 1/(2ℓ) (signo cambiado), y en el límite e^{2πiξt} (sin el signo menos) y dx en lugar de dξ. Se ha escrito la versión coherente.
+
+\subsection{Definición y primeros ejemplos}
+
+\textbf{03/11/2026}
+
+Tenemos $f: \mathbb{R} \to \mathbb{C}$ y
+\[
+L_1(\mathbb{R}) = \Big\{f: \mathbb{R} \to \mathbb{C} \;/\; \underbrace{\int_{\mathbb{R}} |f(x)|\,dx}_{\text{integral de Lebesgue}} \text{ existe}\Big\}.
+\]
+
+\begin{definicion}{Transformada de Fourier}{transformada_fourier}
+Dada $f \in L_1(\mathbb{R})$, se define la \textbf{transformada de Fourier} de $f$ como la función $\hat{f} = \mathcal{F}(f): \mathbb{R} \to \mathbb{C}$ dada por
+\[
+\hat{f}(\xi) = \mathcal{F}(f)(\xi) = \int_{\mathbb{R}} f(x)e^{-i\xi x}\,dx.
+\]
+\end{definicion}
+
+\begin{nota}{Aviso}{nota_aviso_rn}
+Todo lo que vamos a hacer vale igual para funciones $f: \mathbb{R}^n \to \mathbb{C}$.
+
+\textbf{Objetivo:} intentar recuperar $f$ a partir de $\hat{f}$.
+\end{nota}
+
+\begin{observacion}{$\mathcal{F}(f)$ está bien definida y es acotada}{obs_tf_bien_definida}
+Para $\xi \in \mathbb{R}$ fijo, la función $x \mapsto f(x)e^{-i\xi x}$ es medible (producto de medibles). Además $|f(x)e^{-i\xi x}| \le |f(x)|$ y $f \in L_1(\mathbb{R})$, luego $[x \mapsto f(x)e^{-i\xi x}] \in L_1(\mathbb{R})$ para todo $\xi \in \mathbb{R}$. Además
+\[
+|\hat{f}(\xi)| = \left|\int_{\mathbb{R}} f(x)e^{-i\xi x}\,dx\right| \le \int_{\mathbb{R}} |f(x)e^{-i\xi x}|\,dx = \int_{\mathbb{R}} |f(x)|\,dx = \|f\|_1.
+\]
+Es decir, $\hat{f}$ es acotada y $\|\hat{f}\|_\infty = \sup_{\xi\in\mathbb{R}} |\hat{f}(\xi)| \le \|f\|_1$.
+\end{observacion}
+
+\textbf{Pregunta:} ¿será cierto que $\hat{f} \in L_1(\mathbb{R})$?
+
+\begin{ejemplo}{$f = \chi_{[-1,1]}$}{ej_tf_chi}
+\[
+\mathcal{F}(\chi_{[-1,1]})(\xi) = \hat{\chi}_{[-1,1]}(\xi) = \int_{\mathbb{R}} \chi_{[-1,1]}(x)e^{-i\xi x}\,dx = \int_{-1}^{1} e^{-i\xi x}\,dx.
+\]
+Diferenciamos dos casos.
+\begin{enumerate}
+\item $\xi = 0$: $\hat{\chi}_{[-1,1]}(0) = \int_{-1}^{1} 1\,dx = 2$.
+\item $\xi \ne 0$:
+\[
+\hat{\chi}_{[-1,1]}(\xi) = \int_{-1}^{1} e^{-i\xi x}\,dx = \frac{-1}{i\xi}\left[e^{-i\xi x}\right]_{x=-1}^{x=1} = \frac{-1}{i\xi}\left[e^{-i\xi} - e^{i\xi}\right] = \frac{2}{\xi}\left[\frac{e^{i\xi} - e^{-i\xi}}{2i}\right] = \frac{2}{\xi}\operatorname{sen}(\xi).
+\]
+\end{enumerate}
+Es decir,
+\[
+\hat{\chi}_{[-1,1]}(\xi) = \begin{cases} 2, & \xi = 0, \\ \dfrac{2\operatorname{sen}\xi}{\xi}, & \xi \ne 0, \end{cases} \qquad \hat{\chi}_{[-1,1]} \notin L_1(\mathbb{R}).
+\]
+Así que la respuesta a la pregunta es \emph{no}.
+\end{ejemplo}
+
+% Cambio respecto al papel: allí pone «χ_[-1,1] ∉ L_1(R)»; por el contexto es la transformada la que no está en L_1.
+
+\begin{ejemplo}{$f(x) = e^{-|x|}$}{ej_tf_exp_abs}
+\begin{align*}
+\hat{f}(\xi) &= \int_{\mathbb{R}} e^{-|x|}e^{-i\xi x}\,dx = \int_{-\infty}^{0} e^{x}e^{-i\xi x}\,dx + \int_{0}^{\infty} e^{-x}e^{-i\xi x}\,dx = \int_{-\infty}^{0} e^{x(1-i\xi)}\,dx + \int_{0}^{\infty} e^{-x(1+i\xi)}\,dx \\
+&= \frac{1}{1-i\xi}\underbrace{\left[e^{x(1-i\xi)}\right]_{x=-\infty}^{0}}_{1} + \frac{-1}{1+i\xi}\underbrace{\left[e^{-x(1+i\xi)}\right]_{x=0}^{+\infty}}_{-1} = \frac{1}{1-i\xi} + \frac{1}{1+i\xi} = \frac{1+i\xi + 1-i\xi}{(1-i\xi)(1+i\xi)} = \frac{2}{1+\xi^2}.
+\end{align*}
+En efecto,
+\[
+\left[e^{x(1-i\xi)}\right]_{x=-\infty}^{0} = \lim_{n\to\infty} \left[e^{x(1-i\xi)}\right]_{x=-n}^{0} = \lim_{n\to\infty} \left(1 - e^{-n(1-i\xi)}\right) = 1,
+\]
+pues $\left|e^{-n(1-i\xi)}\right| = e^{\operatorname{Re}(-n(1-i\xi))} = e^{-n} \to 0$. Del mismo modo, $\left[e^{-x(1+i\xi)}\right]_{x=0}^{\infty} = -1$. Luego
+\[
+\mathcal{F}(e^{-|x|})(\xi) = \frac{2}{1+\xi^2}.
+\]
+\end{ejemplo}
+
+\begin{ejemplo}{La gaussiana $f(x) = e^{-x^2}$}{ej_tf_gaussiana}
+Primero, $\hat{f}(0) = \int_{\mathbb{R}} e^{-x^2}\,dx$. Por Fubini y pasando a polares,
+\[
+\left(\int_{\mathbb{R}} e^{-x^2}\,dx\right)^2 = \left(\int_{\mathbb{R}} e^{-x^2}\,dx\right)\left(\int_{\mathbb{R}} e^{-y^2}\,dy\right) = \int_{\mathbb{R}^2} e^{-(x^2+y^2)}\,d(x,y) = \int_{0}^{2\pi}\int_{0}^{+\infty} e^{-\rho^2}\rho\,d\rho\,d\theta = 2\pi\cdot\frac{1}{2}\left[-e^{-\rho^2}\right]_{\rho=0}^{+\infty} = \pi,
+\]
+luego $\int_{\mathbb{R}} e^{-x^2}\,dx = \sqrt{\pi}$.
+
+\textbf{Ejercicio:} $f$ par $\Rightarrow$ $\hat{f}$ par.
+
+Como $f(x) = e^{-x^2}$ es par, basta calcular $\hat{f}(\xi)$ para $\xi > 0$. Fijamos $\xi > 0$:
+\[
+\hat{f}(\xi) = \int_{\mathbb{R}} e^{-x^2}e^{-i\xi x}\,dx = \int_{\mathbb{R}} e^{-(x^2+i\xi x)}\,dx = \int_{\mathbb{R}} e^{-(x^2+i\xi x) + \frac{\xi^2}{4} - \frac{\xi^2}{4}}\,dx = \int_{\mathbb{R}} e^{-(x+i\xi/2)^2}e^{-\xi^2/4}\,dx = e^{-\xi^2/4}\int_{\mathbb{R}} e^{-(x+i\xi/2)^2}\,dx.
+\]
+Para calcular la última integral usamos el teorema de Cauchy en el rectángulo de vértices $-N$, $N$, $N + i\frac{\xi}{2}$, $-N + i\frac{\xi}{2}$, recorrido por
+\begin{itemize}
+\item $\gamma_{N1}$: el lado superior, de $-N + i\frac{\xi}{2}$ a $N + i\frac{\xi}{2}$;
+\item $\gamma_{N2}$: el lado derecho, de $N + i\frac{\xi}{2}$ a $N$;
+\item $\gamma_{N3}(t) = -t$, $-N \le t \le N$: el lado inferior, de $N$ a $-N$;
+\item $\gamma_{N4}(t) = -N + ti$, $0 \le t \le \frac{\xi}{2}$: el lado izquierdo.
+\end{itemize}
+Observemos que $\int_{\mathbb{R}} e^{-(x+i\xi/2)^2}\,dx = \lim_N \int_{\gamma_{N1}} e^{-z^2}\,dz$ y, como $e^{-z^2}$ es entera,
+\[
+\int_{\gamma_{N1}} e^{-z^2}\,dz + \int_{\gamma_{N2}} e^{-z^2}\,dz + \int_{\gamma_{N3}} e^{-z^2}\,dz + \int_{\gamma_{N4}} e^{-z^2}\,dz = \int_{\gamma_N} e^{-z^2}\,dz = 0,
+\]
+luego
+\[
+\int_{\mathbb{R}} e^{-(x+i\xi/2)^2}\,dx = -\lim_N \left(\int_{\gamma_{N2}} e^{-z^2}\,dz + \int_{\gamma_{N3}} e^{-z^2}\,dz + \int_{\gamma_{N4}} e^{-z^2}\,dz\right).
+\]
+\begin{itemize}
+\item Lado $\gamma_{N4}$: $\gamma_{N4}'(t) = i$ y $\left|e^{-(-N+it)^2}\right| = e^{-\operatorname{Re}((-N+it)^2)} = e^{-\operatorname{Re}(N^2 - 2iNt - t^2)} = e^{-N^2+t^2} \le e^{-N^2 + \frac{\xi^2}{4}}$ para $0 \le t \le \frac{\xi}{2}$. Entonces
+\[
+\left|\int_{\gamma_{N4}} e^{-z^2}\,dz\right| = \left|\int_{0}^{\xi/2} e^{-(-N+ti)^2}\,i\,dt\right| \le \int_{0}^{\xi/2} \left|e^{-(-N+ti)^2}\right|dt \le \frac{\xi}{2}\,e^{-N^2+\frac{\xi^2}{4}} \xrightarrow[N\to\infty]{} 0.
+\]
+Igual, $\lim_N \left|\int_{\gamma_{N2}} e^{-z^2}\,dz\right| = 0$.
+\item Lado $\gamma_{N3}$: $\gamma_{N3}'(t) = -1$ y $\int_{\gamma_{N3}} e^{-z^2}\,dz = -\int_{-N}^{N} e^{-t^2}\,dt \xrightarrow[N\to\infty]{} -\sqrt{\pi}$.
+\end{itemize}
+Con todo esto, $\int_{\mathbb{R}} e^{-(x+i\xi/2)^2}\,dx = \sqrt{\pi}$ y entonces
+\[
+\hat{f}(\xi) = \mathcal{F}(e^{-x^2})(\xi) = \sqrt{\pi}\,e^{-\xi^2/4}.
+\]
+\end{ejemplo}
+
+% Cambios respecto al papel: en la cota de γ_N4 falta el factor ξ/2 (longitud del lado), y el signo de la integral sobre γ_N3 está tachado/confuso (→ √π); se ha escrito −√π para que cuadre el signo menos de delante. Los nombres de los lados salen del dibujo.
+
+\begin{nota}{Resumen de transformadas}{nota_tabla_tf}
+\[
+\begin{array}{c|c}
+f & \mathcal{F}(f)(\xi) \\ \hline
+\chi_{[-1,1]}(x) & \dfrac{2\operatorname{sen}\xi}{\xi} \\[2ex]
+e^{-|x|} & \dfrac{2}{1+\xi^2} \\[2ex]
+e^{-x^2} & \sqrt{\pi}\,e^{-\xi^2/4}
+\end{array}
+\]
+\end{nota}
+
+\subsection{Propiedades elementales}
+
+\begin{proposicion}{Proposición 2.1}{prop_2_1}
+Si $f, g \in L_1(\mathbb{R})$ y $a, b \in \mathbb{C}$, entonces $\mathcal{F}(af + bg) = a\mathcal{F}(f) + b\mathcal{F}(g)$.
+\end{proposicion}
+
+\begin{proof}
+Aplicar la linealidad de la integral.
+\end{proof}
+
+\begin{proposicion}{Proposición 2.2}{prop_2_2}
+Sea $f \in L_1(\mathbb{R})$. Entonces:
+\begin{enumerate}
+\item[(1)] $\hat{f}$ es acotada y $\sup_{\xi\in\mathbb{R}} |\hat{f}(\xi)| \le \|f\|_1$;
+\item[(2)] $\hat{f}$ es uniformemente continua;
+\item[(3)] $\lim_{|\xi|\to\infty} \hat{f}(\xi) = 0$ (Riemann--Lebesgue).
+\end{enumerate}
+\end{proposicion}
+
+\begin{proof}
+(1) Ya visto (\cref{obs:obs_tf_bien_definida}).
+
+(2) Recordemos que $T: \mathbb{R} \to \mathbb{C}$ es uniformemente continua si
+\[
+\forall \varepsilon > 0\ \exists \delta > 0 \;/\; \forall s, t \in \mathbb{R},\ |s - t| < \delta \Rightarrow |T(s) - T(t)| < \varepsilon,
+\]
+es decir, si $\forall \varepsilon > 0\ \exists \delta > 0 \;/\; \forall t, h \in \mathbb{R},\ |h| < \delta \Rightarrow |T(t+h) - T(t)| < \varepsilon$.
+
+Dado $\varepsilon > 0$, quiero $\delta > 0$ tal que para todo $\xi$ y todo $h$ con $|h| < \delta$, $|\hat{f}(\xi+h) - \hat{f}(\xi)| < \varepsilon$. Para $\xi, h \in \mathbb{R}$ tenemos
+\begin{align*}
+|\hat{f}(\xi+h) - \hat{f}(\xi)| &= \left|\int_{\mathbb{R}} f(x)e^{-i(\xi+h)x}\,dx - \int_{\mathbb{R}} f(x)e^{-i\xi x}\,dx\right| = \left|\int_{\mathbb{R}} f(x)\left(e^{-i\xi x}e^{-ihx} - e^{-i\xi x}\right)dx\right| \\
+&= \left|\int_{\mathbb{R}} f(x)e^{-i\xi x}\left(e^{-ihx} - 1\right)dx\right| \le \int_{\mathbb{R}} |f(x)|\underbrace{|e^{-i\xi x}|}_{1}|e^{-ihx} - 1|\,dx = \int_{\mathbb{R}} |f(x)||e^{-ihx} - 1|\,dx.
+\end{align*}
+Sabemos que $\lim_{t\to0} (e^{-it} - 1) = 0$: existe $\delta$ tal que $|t| < \delta \Rightarrow |e^{-it} - 1| < \frac{\varepsilon}{2(\|f\|_1 + 1)}$. Por otro lado, como $f \in L_1(\mathbb{R})$, existe $M > 0$ tal que $\int_{|x|\ge M} |f(x)|\,dx < \frac{\varepsilon}{4}$.
+
+Tomo $|h| < \frac{\delta}{M}$. Entonces
+\[
+|\hat{f}(\xi+h) - \hat{f}(\xi)| \le \int_{|x|<M} |f(x)||e^{-ihx} - 1|\,dx + \int_{|x|\ge M} |f(x)||e^{-ihx} - 1|\,dx.
+\]
+Si $|x| < M$, $|-hx| = |h||x| < \frac{\delta}{M}M = \delta$, luego $|e^{-ihx} - 1| < \frac{\varepsilon}{2(\|f\|_1+1)}$ y
+\[
+\int_{|x|<M} |f(x)||e^{-ihx} - 1|\,dx \le \frac{\varepsilon}{2(\|f\|_1+1)}\int_{\mathbb{R}} |f(x)|\,dx = \frac{\varepsilon}{2(\|f\|_1+1)}\|f\|_1 < \frac{\varepsilon}{2}.
+\]
+Además,
+\[
+\int_{|x|\ge M} |f(x)||e^{-ihx} - 1|\,dx \le \int_{|x|\ge M} |f(x)|\left(|e^{-ihx}| + 1\right)dx = 2\int_{|x|\ge M} |f(x)|\,dx \le 2\,\frac{\varepsilon}{4} = \frac{\varepsilon}{2}.
+\]
+Entonces $|\hat{f}(\xi+h) - \hat{f}(\xi)| < \varepsilon$.
+
+\textbf{05/11/2026}
+
+(3) Vimos que $\hat{\chi}_{[-1,1]}(\xi) = 2\frac{\operatorname{sen}\xi}{\xi}$. Es fácil ver que
+\[
+\hat{\chi}_{[a,b]}(\xi) = 2\,\frac{\operatorname{sen}\left(\xi\frac{b-a}{2}\right)}{\xi}\,e^{-i\frac{b+a}{2}\xi} \qquad \forall \xi \ne 0.
+\]
+Entonces
+\[
+|\hat{\chi}_{[a,b]}(\xi)| = 2\,\frac{\overbrace{\left|\operatorname{sen}\left(\xi\frac{b-a}{2}\right)\right|}^{\le 1}}{|\xi|}\underbrace{\left|e^{-i\frac{b+a}{2}\xi}\right|}_{1} \le \frac{2}{|\xi|} \xrightarrow[|\xi|\to\infty]{} 0.
+\]
+Supongamos que $\varphi$ es una función simple: existen $c_1, \dots, c_N$ e intervalos $[a_1, b_1], \dots, [a_N, b_N]$ disjuntos dos a dos tales que $\varphi = \sum_{j=1}^{N} c_j\chi_{[a_j,b_j]}$. Por la \cref{prop:prop_2_1},
+\[
+\hat{\varphi}(\xi) = \Big(\sum_{j=1}^{N} c_j\chi_{[a_j,b_j]}\Big)^\wedge(\xi) = \sum_{j=1}^{N} c_j\hat{\chi}_{[a_j,b_j]}(\xi), \qquad \lim_{|\xi|\to\infty} \hat{\varphi}(\xi) = \sum_{j=1}^{N} c_j\lim_{|\xi|\to\infty} \hat{\chi}_{[a_j,b_j]}(\xi) = 0.
+\]
+Sea ahora $f \in L_1(\mathbb{R})$. Dado $\varepsilon > 0$, existe $\varphi$ simple con $\|f - \varphi\|_1 < \frac{\varepsilon}{2}$. Como $\lim_{|\xi|\to\infty} \hat{\varphi}(\xi) = 0$, existe $M > 0$ tal que $|\xi| > M \Rightarrow |\hat{\varphi}(\xi)| < \frac{\varepsilon}{2}$. Entonces, si $|\xi| > M$,
+\[
+|\hat{f}(\xi)| = |\hat{f}(\xi) - \hat{\varphi}(\xi) + \hat{\varphi}(\xi)| \le \underbrace{|\hat{f}(\xi) - \hat{\varphi}(\xi)|}_{|(f-\varphi)^\wedge(\xi)|} + \underbrace{|\hat{\varphi}(\xi)|}_{<\varepsilon/2} < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon,
+\]
+pues $\sup_{\xi\in\mathbb{R}} |(f-\varphi)^\wedge(\xi)| \le \|f - \varphi\|_1 < \frac{\varepsilon}{2}$ por (1).
+\end{proof}
+
+% Cambios respecto al papel: en (2) la acotación de |e^{-ihx}−1| por ε/(2(‖f‖_1+1)) aparece después de elegir δ; se ha juntado al elegir δ. En (3) el papel escribe «lim_{|ξ|→0}» para φ̂ (es |ξ|→∞) y «‖f−φ‖<ε/2» sin el subíndice 1. Al final de (2) pone «|f̂(ξ+h)+f̂(ξ)|<ε» (es una resta).
+% REVISAR: en (3) «φ simple» se toma como combinación de características de intervalos (función escalonada); la densidad en L_1 de estas funciones se usa sin demostrar.
+
+\begin{definicion}{El espacio $C_0(\mathbb{R})$}{c0_r}
+\[
+C_0(\mathbb{R}) = \left\{g: \mathbb{R} \to \mathbb{C} \;/\; g \text{ continua y } \lim_{|x|\to\infty} g(x) = 0\right\}
+\]
+es un espacio vectorial. Además, si $g \in C_0(\mathbb{R})$, $\sup_{x\in\mathbb{R}} |g(x)| < \infty$, y $\|g\|_\infty = \sup_{x\in\mathbb{R}} |g(x)|$ define una norma.
+\end{definicion}
+
+\begin{observacion}{$\mathcal{F}: L_1(\mathbb{R}) \to C_0(\mathbb{R})$}{obs_f_l1_c0}
+Por las \cref{prop:prop_2_1,prop:prop_2_2}, si $f \in L_1(\mathbb{R})$ entonces $\hat{f} \in C_0(\mathbb{R})$, y
+\[
+\mathcal{F}: L_1(\mathbb{R}) \longrightarrow C_0(\mathbb{R}), \qquad f \longmapsto \hat{f}
+\]
+es una aplicación bien definida, lineal y continua. Además es inyectiva (lo veremos). ¿Es biyectiva? No: por ejemplo, a partir de
+\[
+g(x) = \begin{cases} \dfrac{1}{\log x}, & x \ge e, \\[1ex] \dfrac{x}{e}, & 0 \le x < e. \end{cases}
+\]
+(En la clase del 17/11 se completa: la extensión impar de $g$ está en $C_0(\mathbb{R})$ y no es la transformada de ninguna $f \in L_1$.)
+
+\textbf{¿$\mathcal{F}$ continua?} $\mathcal{F}: L_1(\mathbb{R}) \to C_0(\mathbb{R})$ es continua en $f_0$ si $f_n \to f_0$ implica $\mathcal{F}(f_n) \to \mathcal{F}(f_0)$. Supongamos que $f_n \to f_0$ en $L_1(\mathbb{R})$, es decir, $\|f_n - f_0\|_1 \to 0$. Por linealidad y la \cref{prop:prop_2_2} (1),
+\[
+0 \le \|\mathcal{F}(f_n) - \mathcal{F}(f_0)\|_\infty = \|\mathcal{F}(f_n - f_0)\|_\infty \le \|f_n - f_0\|_1 \longrightarrow 0.
+\]
+\end{observacion}
+
+% REVISAR: en el papel g se define para «x<e» sin decir qué pasa en x<0; se ha puesto 0≤x<e y la nota sobre el 17/11, donde se toma la extensión impar h. La continuidad de F está en el papel después del Teorema 2.3; se ha movido aquí porque es parte de esta observación.
+
+\begin{teorema}{Teorema 2.3}{thm_2_3}
+Sea $f \in L_1(\mathbb{R})$. Entonces:
+\begin{enumerate}
+\item[(1)] $\mathcal{F}\big(x \mapsto f(a+x)\big)(\xi) = e^{i\xi a}\mathcal{F}(f)(\xi)$, $a \in \mathbb{R}$;
+\item[(2)] $\mathcal{F}\big(e^{iax}f(x)\big)(\xi) = \mathcal{F}(f)(\xi - a)$, $a \in \mathbb{R}$;
+\item[(3)] $\mathcal{F}\big(f(\lambda x)\big)(\xi) = \frac{1}{\lambda}\mathcal{F}(f)\left(\frac{\xi}{\lambda}\right)$, $\lambda > 0$.
+\end{enumerate}
+\end{teorema}
+
+% REVISAR: el enunciado del Teorema 2.3 no está en el papel (solo la demostración); se ha reconstruido a partir de ella. Faltan los apartados (4) y (5) («(4), (5) iguales»).
+
+\begin{proof}
+(1) Con el cambio $u = a + x$ ($x = u - a$, $du = dx$):
+\[
+\mathcal{F}\big(x \mapsto f(a+x)\big)(\xi) = \int_{\mathbb{R}} f(a+x)e^{-i\xi x}\,dx = \int_{\mathbb{R}} f(u)e^{-i\xi(u-a)}\,du = e^{i\xi a}\int_{\mathbb{R}} f(u)e^{-i\xi u}\,du = e^{i\xi a}\mathcal{F}(f)(\xi).
+\]
+(2) $\mathcal{F}(e^{iax}f(x))(\xi) = \int_{\mathbb{R}} e^{iax}f(x)e^{-i\xi x}\,dx = \int_{\mathbb{R}} f(x)e^{-i(\xi-a)x}\,dx = \mathcal{F}(f)(\xi - a)$.
+
+(3) Con el cambio $u = \lambda x$ ($x = u/\lambda$, $du = \lambda\,dx$):
+\[
+\mathcal{F}(f(\lambda x))(\xi) = \int_{\mathbb{R}} f(\lambda x)e^{-i\xi x}\,dx = \int_{\mathbb{R}} f(u)e^{-i\xi\frac{u}{\lambda}}\frac{1}{\lambda}\,du = \frac{1}{\lambda}\int_{\mathbb{R}} f(u)e^{-i\left(\frac{\xi}{\lambda}\right)u}\,du = \frac{1}{\lambda}\mathcal{F}(f)\left(\frac{\xi}{\lambda}\right).
+\]
+(4), (5): iguales.
+\end{proof}
+
+\begin{proposicion}{Proposición 2.4}{prop_2_4}
+Si $f, g \in L_1(\mathbb{R})$, entonces $\displaystyle\int_{\mathbb{R}} \hat{f}(x)g(x)\,dx = \int_{\mathbb{R}} f(x)\hat{g}(x)\,dx$.
+\end{proposicion}
+
+\begin{proof}
+Por Fubini,
+\begin{align*}
+\int_{\mathbb{R}} \hat{f}(x)g(x)\,dx &= \int_{\mathbb{R}} \left(\int_{\mathbb{R}} f(y)e^{-ixy}\,dy\right)g(x)\,dx = \int_{\mathbb{R}}\int_{\mathbb{R}} f(y)e^{-ixy}g(x)\,dy\,dx = \int_{\mathbb{R}}\int_{\mathbb{R}} f(y)e^{-ixy}g(x)\,dx\,dy \\
+&= \int_{\mathbb{R}} f(y)\underbrace{\left(\int_{\mathbb{R}} e^{-ixy}g(x)\,dx\right)}_{\hat{g}(y)}dy = \int_{\mathbb{R}} f(y)\hat{g}(y)\,dy. \qedhere
+\end{align*}
+\end{proof}
+
+\subsection{Transformada y derivadas}
+
+Dada $f \in L_1(\mathbb{R})$ hay dos caminos: derivar y luego transformar ($f \mapsto f' \mapsto \mathcal{F}(f')$), o transformar y luego derivar ($f \mapsto \mathcal{F}(f) \mapsto \frac{d}{d\xi}\mathcal{F}(f)$). Para el primero necesito que $f$ sea derivable ($f \in C^1(\mathbb{R})$) y que $f' \in L_1$ (para poder calcular $\mathcal{F}$).
+
+\begin{teorema}{Teorema 2.5}{thm_2_5}
+\begin{enumerate}
+\item[(1)] Sea $f \in C^1(\mathbb{R})$ con $f, f' \in L_1(\mathbb{R})$. Entonces $\widehat{f'}(\xi) = (i\xi)\hat{f}(\xi)$ para todo $\xi \in \mathbb{R}$.
+\item[(2)] Sea $f \in L_1(\mathbb{R})$ con $xf(x) \in L_1(\mathbb{R})$. Entonces $\hat{f} \in C^1(\mathbb{R})$ y $\dfrac{d\hat{f}}{d\xi}(\xi) = (-i)\mathcal{F}(xf(x))(\xi)$.
+\end{enumerate}
+\end{teorema}
+
+% REVISAR: en el papel el Teorema 2.5 solo enuncia (1); el apartado (2) aparece como «(2) Necesitamos f ∈ L_1, f̂ ∈ C^1» y «Tengo f ∈ L_1, xf ∈ L_1; quiero f̂ ∈ C^1». El enunciado de (2) se ha reconstruido con eso y con la conclusión de la demostración.
+
+\begin{proof}
+(1) Por el TCD,
+\[
+\mathcal{F}(f')(\xi) = \int_{\mathbb{R}} f'(x)e^{-i\xi x}\,dx = \lim_{N\to\infty} \int_{-N}^{N} f'(x)e^{-i\xi x}\,dx.
+\]
+Integrando por partes,
+\begin{align*}
+\int_{-N}^{N} f'(x)e^{-i\xi x}\,dx &= \left[f(x)e^{-i\xi x}\right]_{x=-N}^{N} - \int_{-N}^{N} f(x)(-i\xi)e^{-i\xi x}\,dx = \left(f(N)e^{-i\xi N} - f(-N)e^{i\xi N}\right) + i\xi\int_{-N}^{N} f(x)e^{-i\xi x}\,dx.
+\end{align*}
+Además $|f(N)e^{-i\xi N}| = |f(N)||e^{-i\xi N}| = |f(N)| \to 0$, e igual $|f(-N)e^{i\xi N}| \to 0$. Entonces
+\[
+\mathcal{F}(f')(\xi) = \lim_{N\to\infty} (i\xi)\int_{-N}^{N} f(x)e^{-i\xi x}\,dx = (i\xi)\int_{\mathbb{R}} f(x)e^{-i\xi x}\,dx = (i\xi)\mathcal{F}(f)(\xi).
+\]
+
+(2) Sea $\hat{f}(\xi) = \int_{\mathbb{R}} f(x)e^{-i\xi x}\,dx$. Llamo $F(x, \xi) = f(x)e^{-i\xi x}$, de modo que $\hat{f}(\xi) = \int_{\mathbb{R}} F(x, \xi)\,dx$. Comprobamos que se cumplen las hipótesis del teorema de derivación bajo el signo integral:
+\begin{itemize}
+\item para cada $\xi$, $(x \mapsto f(x)e^{-i\xi x}) \in L_1$ (medible y acotada por $|f|$);
+\item para cada $x$, $\xi \mapsto f(x)e^{-i\xi x}$ es continua;
+\item $|F(x, \xi)| = |f(x)||e^{-i\xi x}| \le |f(x)|$ y $|f| \in L_1$;
+\item si fijo $x \in \mathbb{R}$, $\frac{d}{d\xi}\left[\xi \mapsto f(x)e^{-i\xi x}\right]$ existe y $\left|\frac{d}{d\xi}\left(f(x)e^{-i\xi x}\right)\right| \le |xf(x)|$, que es integrable.
+\end{itemize}
+Por el teorema, existe $\frac{d}{d\xi}\hat{f}$ y
+\[
+\frac{d\hat{f}}{d\xi} = \frac{d}{d\xi}\int_{\mathbb{R}} F(x, \xi)\,dx = \int_{\mathbb{R}} \frac{\partial F}{\partial\xi}(x, \xi)\,dx = \int_{\mathbb{R}} f(x)(-ix)e^{-i\xi x}\,dx = (-i)\int_{\mathbb{R}} (xf(x))e^{-i\xi x}\,dx = (-i)\mathcal{F}(xf(x))(\xi). \qedhere
+\]
+\end{proof}
+
+% REVISAR: en (1) el papel justifica f(±N)→0 con «si |h| es integrable en R, entonces lim_{|x|→∞} h(x)=0», que no es cierto en general. Aquí funciona porque f ∈ C^1 y f' ∈ L_1: f(x)=f(0)+∫_0^x f' tiene límite en ±∞, y ese límite tiene que ser 0 porque f ∈ L_1.
+
+\textbf{Pregunta:} ¿y derivadas de orden 2? Necesito $f \in C^2(\mathbb{R})$ con $f, f', f'' \in L_1(\mathbb{R})$. Entonces, por el \cref{thm:thm_2_5} (1) aplicado dos veces,
+\[
+\mathcal{F}(f'')(\xi) = \mathcal{F}((f')')(\xi) = (i\xi)\mathcal{F}(f')(\xi) = (i\xi)(i\xi)\mathcal{F}(f)(\xi) = (i\xi)^2\mathcal{F}(f)(\xi).
+\]
+
+\begin{observacion}{Decaimiento de $\hat{f}$}{obs_decaimiento}
+Si $f \in C^k(\mathbb{R})$ con $f, f', \dots, f^{(k)} \in L_1(\mathbb{R})$, sea $h(x) = \frac{1}{i^k}f^{(k)}(x)$. Entonces $\hat{h}(\xi) = \frac{1}{i^k}\widehat{f^{(k)}}(\xi) = \xi^k\hat{f}(\xi)$. Sabemos (\cref{prop:prop_2_2}) que $\hat{h}$ es uniformemente continua, acotada y $\lim_{|\xi|\to\infty} \hat{h}(\xi) = 0$.
+\end{observacion}
+
+% REVISAR: esta observación sale de la parte de arriba de la pág. 4 del 05/11, que está cortada en la foto; probablemente falta parte de una página entre la 3 y la 4.
+
+\begin{ejemplo}{Otra vez la gaussiana}{ej_gaussiana_edo}
+Sea $f(x) = e^{-x^2}$. ¿$\hat{f}(\xi)$? Llamo $g = \hat{f}$. Como $f'(x) = -2xe^{-x^2} = -2xf(x)$, por el \cref{thm:thm_2_5},
+\[
+g'(\xi) = (-i)\mathcal{F}(xf(x))(\xi) = \frac{i}{2}\mathcal{F}(-2xf(x))(\xi) = \frac{i}{2}\mathcal{F}(f')(\xi) = \frac{i}{2}(i\xi)\hat{f}(\xi) = -\frac{\xi}{2}g(\xi).
+\]
+Es decir, $g$ cumple $g'(\xi) = -\frac{1}{2}\xi g(\xi)$. Entonces
+\[
+\int \frac{g'(\xi)}{g(\xi)}\,d\xi = -\frac{1}{2}\int \xi\,d\xi \implies \log(g(\xi)) = -\frac{1}{4}\xi^2 + C \implies g(\xi) = Ke^{-\xi^2/4},
+\]
+con $K = g(0) = \hat{f}(0) = \int_{\mathbb{R}} e^{-x^2}\,dx = \sqrt{\pi}$. Luego $\hat{f}(\xi) = \sqrt{\pi}\,e^{-\xi^2/4}$, como en el \cref{ej:ej_tf_gaussiana}.
+\end{ejemplo}
