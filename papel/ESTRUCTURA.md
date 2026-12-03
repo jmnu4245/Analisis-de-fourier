@@ -25,6 +25,13 @@ Fuentes: fotos de papel en `papel/AAAA-MM-DD/` (los escaneos de WhatsApp están 
 | 19/11 | 4 (págs. 0–5) | — (sin pasar) | Convolución en $L_1(\mathbb R)$, $\widehat{f*g}=\hat f\,\hat g$, $*$ no tiene unidad; soporte, $C_0$, $C_{00}$, densidad de $C_{00}$ en $L_p$, traslaciones y su continuidad en $L_p$; $f\in L_1$, $g$ acotada $\Rightarrow f*g$ unif. continua; $f,g\in C_{00}\Rightarrow f*g\in C_{00}$; $f\in L_1$, $g\in C_0\Rightarrow f*g\in C_0$ |
 | 26/11 | 4 (págs. 0–5) | — (sin pasar) | $f*g$ con $f\in L_p$, $g\in L_q$ (Young), Teorema 2.23 (derivada de $f*g$), aproximaciones de la unidad (def. y ejemplos: $\lambda f(\lambda x)$, funciones $C^\infty$ de soporte compacto, Poisson, Gauss–Weierstraß), Teorema 2.24 con demostración (el autor anota «creo que me falta un trozo») |
 | 01/12 | 3 v2 (otra letra, solo en local) | — (sin pasar) | Final del apartado (2) del Teorema 2.24 y apartado (3) ($L_p$), con margen «01/12/26»; inversión: Teorema 2.26 ($\lim_\lambda\|f-\int\hat f(\xi)K(\xi/\lambda)e^{i\xi x}d\xi\|_1=0$), Teorema 2.27, Corolario 2.29, ecuación del calor (fórmula de inversión de la gaussiana) |
+| 03/12 | 5 v2 (otra letra, solo en local), fotos 1–3 | — (sin pasar) | Ejemplos: ecuación del calor (fin), $\hat f=1/(1+\xi^2)^2$, una ecuación integral y una EDO resueltas con la transformada; Prop. 2.30 ($f\in C^2$, $f,f',f''\in L_1\Rightarrow\hat f\in L_1$); antitransformada $\check{}$, ¿espacio donde $\mathcal F$ es biyectiva?, espacio de Schwartz $S(\mathbb R)$ |
+
+### Espacios de Hardy (`teoria/EspaciosHardy.tex`)
+
+| Día | Fotos | Sección | Contenido |
+|---|---|---|---|
+| 03/12 | fotos 4–5 de `2026-12-03/v2/` | — (sin pasar) | Tema 3: planteamiento ($\mathbb T\leftrightarrow\mathbb D$, extender $f:\mathbb T\to\mathbb C$ a $\mathbb D$), notación $z=re^{it}$, coeficientes de Fourier y convolución en $\mathbb T$, $\sum\hat f(n)r^{|n|}e^{int}$, núcleo de Poisson $P_r$ |
 
 Las fechas en negrita (`\textbf{dd/mm/aa}`) marcan en el LaTeX dónde empieza cada clase.
 
