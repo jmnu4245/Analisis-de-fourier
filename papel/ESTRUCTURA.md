@@ -17,24 +17,33 @@ Fuentes: fotos de papel en `papel/AAAA-MM-DD/` (los escaneos de WhatsApp están 
 | 15/10 | 4 PXL (hojas 0–6) | 1.12–1.14 | Repaso de Cesàro, $f_\delta$, $\sigma_N=f*F_N$, Fejér (1.18, 1.19), núcleos de sumabilidad, enunciado 1.20 |
 | 20/10 | 3 v2 | 1.14–1.15 | Demostración 1.20, Teoremas 1.21–1.24, Teorema 1.30 (incompleto) |
 | ¿22/10? | `teorema_1_33.pdf` | 1.16 | Notación del s.o.n., Teorema 1.33 con demostración |
+| 29/10 | 5 (fotos 01–04) | 1.16 | Recordatorio de $L_2$, $S_N$ como mejor aproximación, Teorema 1.36 (Bessel), Corolario 1.37, Lema 1.39, Teorema 1.38 (Riesz–Fischer), Teorema 1.40, Parseval y ejemplo con $t$ |
 
 ### Transformada de Fourier (`teoria/TransformadaFourier.tex`)
 
 | Día | Fotos | Sección | Contenido |
 |---|---|---|---|
-| 12/11 | 3 (págs. 0–3) | — (sin pasar) | EDO lineal de orden $n$ con coeficientes constantes vía $\mathcal F$; ecuación del calor ($\hat u(\xi,t)=Ke^{-\alpha\xi^2t}$, «¿volver hacia atrás?»); espacios $L_p(\Omega)$: definición, norma, $L_\infty$, observaciones; Teorema 2.9 (Hölder) y principio de su demostración (convexidad de $e^u$) |
-| 19/11 | 4 (págs. 0–5) | — (sin pasar) | Convolución en $L_1(\mathbb R)$, $\widehat{f*g}=\hat f\,\hat g$, $*$ no tiene unidad; soporte, $C_0$, $C_{00}$, densidad de $C_{00}$ en $L_p$, traslaciones y su continuidad en $L_p$; $f\in L_1$, $g$ acotada $\Rightarrow f*g$ unif. continua; $f,g\in C_{00}\Rightarrow f*g\in C_{00}$; $f\in L_1$, $g\in C_0\Rightarrow f*g\in C_0$ |
-| 26/11 | 4 (págs. 0–5) | — (sin pasar) | $f*g$ con $f\in L_p$, $g\in L_q$ (Young), Teorema 2.23 (derivada de $f*g$), aproximaciones de la unidad (def. y ejemplos: $\lambda f(\lambda x)$, funciones $C^\infty$ de soporte compacto, Poisson, Gauss–Weierstraß), Teorema 2.24 con demostración (el autor anota «creo que me falta un trozo») |
-| 01/12 | 3 v2 (otra letra, solo en local) | — (sin pasar) | Final del apartado (2) del Teorema 2.24 y apartado (3) ($L_p$), con margen «01/12/26»; inversión: Teorema 2.26 ($\lim_\lambda\|f-\int\hat f(\xi)K(\xi/\lambda)e^{i\xi x}d\xi\|_1=0$), Teorema 2.27, Corolario 2.29, ecuación del calor (fórmula de inversión de la gaussiana) |
-| 03/12 | 5 v2 (otra letra, solo en local), fotos 1–3 | — (sin pasar) | Ejemplos: ecuación del calor (fin), $\hat f=1/(1+\xi^2)^2$, una ecuación integral y una EDO resueltas con la transformada; Prop. 2.30 ($f\in C^2$, $f,f',f''\in L_1\Rightarrow\hat f\in L_1$); antitransformada $\check{}$, ¿espacio donde $\mathcal F$ es biyectiva?, espacio de Schwartz $S(\mathbb R)$ |
+| 29/10 | foto 05 | Motivación | De la serie a la integral de Fourier (motivación de la transformada) |
+| 03/11 | 5 | Definición y primeros ejemplos; Propiedades elementales | Definición de $\hat f$ en $L_1(\mathbb R)$, ejemplos ($\chi_{[-a,a]}$, $e^{-|x|}$, gaussiana por contorno), tabla, Prop. 2.1, principio de la Prop. 2.2 |
+| 05/11 | 6 | Propiedades elementales; Transformada y derivadas | Prop. 2.2 (Riemann–Lebesgue), $C_0(\mathbb R)$, Teorema 2.3, Prop. 2.4, Teorema 2.5 ($\widehat{f'}$ y $(\hat f)'$), gaussiana vía EDO |
+| 12/11 | 3 (págs. 0–3) | Transformada y derivadas; Espacios $L_p$ | EDO lineal de orden $n$ con coeficientes constantes vía $\mathcal F$; ecuación del calor ($\hat u(\xi,t)=Ke^{-\alpha\xi^2t}$, «¿volver hacia atrás?»); espacios $L_p(\Omega)$: definición, norma, $L_\infty$, observaciones; Teorema 2.9 (Hölder) y principio de su demostración (convexidad de $e^u$) |
+| 17/11 | 6 (fotos 00–05) | Espacios $L_p$; grupos; Convolución en $\mathbb R$ | Prop. 2.12 (inclusiones $L_p$), ejemplos, grupos, medida de Haar, dual, transformada en un grupo, convolución en $L_1(\mathbb R)$, Props. 2.13 y 2.14 (álgebra de Banach) |
+| 19/11 | 4 (págs. 0–5) | Convolución en $\mathbb R$; Soporte…; Convolución con acotadas y $C_0$ | Convolución en $L_1(\mathbb R)$, $\widehat{f*g}=\hat f\,\hat g$, $*$ no tiene unidad; soporte, $C_0$, $C_{00}$, densidad de $C_{00}$ en $L_p$, traslaciones y su continuidad en $L_p$; $f\in L_1$, $g$ acotada $\Rightarrow f*g$ unif. continua; $f,g\in C_{00}\Rightarrow f*g\in C_{00}$; $f\in L_1$, $g\in C_0\Rightarrow f*g\in C_0$ |
+| 26/11 | 4 (págs. 0–5) | Convolución con acotadas y $C_0$; Aproximaciones de la unidad | $f*g$ con $f\in L_p$, $g\in L_q$ (Young), Teorema 2.23 (derivada de $f*g$), aproximaciones de la unidad (def. y ejemplos: $\lambda f(\lambda x)$, funciones $C^\infty$ de soporte compacto, Poisson, Gauss–Weierstraß), Teorema 2.24 con demostración (el autor anota «creo que me falta un trozo») |
+| 01/12 | 3 v2 (otra letra, solo en local) | Aproximaciones de la unidad; Fórmula de inversión | Final del apartado (2) del Teorema 2.24 y apartado (3) ($L_p$), con margen «01/12/26»; inversión: Teorema 2.26 ($\lim_\lambda\|f-\int\hat f(\xi)K(\xi/\lambda)e^{i\xi x}d\xi\|_1=0$), Teorema 2.27, Corolario 2.29, ecuación del calor (fórmula de inversión de la gaussiana) |
+| 03/12 | 5 v2 (otra letra, solo en local), fotos 1–3 | Fórmula de inversión (final) | Ejemplos: ecuación del calor (fin), $\hat f=1/(1+\xi^2)^2$, una ecuación integral y una EDO resueltas con la transformada; Prop. 2.30 ($f\in C^2$, $f,f',f''\in L_1\Rightarrow\hat f\in L_1$); antitransformada $\bar{\mathcal F}$, ¿espacio donde $\mathcal F$ es biyectiva?, distribuciones $S'(\mathbb R)$, $\delta_0$ |
 
 ### Espacios de Hardy (`teoria/EspaciosHardy.tex`)
 
 | Día | Fotos | Sección | Contenido |
 |---|---|---|---|
-| 03/12 | fotos 4–5 de `2026-12-03/v2/` | — (sin pasar) | Tema 3: planteamiento ($\mathbb T\leftrightarrow\mathbb D$, extender $f:\mathbb T\to\mathbb C$ a $\mathbb D$), notación $z=re^{it}$, coeficientes de Fourier y convolución en $\mathbb T$, $\sum\hat f(n)r^{|n|}e^{int}$, núcleo de Poisson $P_r$ |
+| 03/12 | fotos 4–5 de `2026-12-03/v2/` | Planteamiento | Tema 3: planteamiento ($\mathbb T\leftrightarrow\mathbb D$, extender $f:\mathbb T\to\mathbb C$ a $\mathbb D$), notación $z=re^{it}$, coeficientes de Fourier y convolución en $\mathbb T$, $\sum\hat f(n)r^{|n|}e^{int}$, núcleo de Poisson $P_r$ |
 
 Las fechas en negrita (`\textbf{dd/mm/aa}`) marcan en el LaTeX dónde empieza cada clase.
+
+## Sacado de apuntes de otra persona
+
+El 01/12 y el 03/12 se han pasado de apuntes de otra persona (fotos solo en local, en `v2/`): final del Teorema 2.24, Teoremas 2.26 y 2.27, Corolario 2.29, ejemplos del 03/12, Prop. 2.30, antitransformada, distribuciones e inicio de Espacios de Hardy.
 
 ## Sacado solo de AF_1 (sin apuntes de clase)
 
@@ -65,4 +74,8 @@ Cada uno lleva una `nota` en el LaTeX que lo indica.
 10. **12/11 incompleto.** La pág. 3 termina a mitad de la demostración de Hölder (Teorema 2.9), y el 17/11 empieza en la Prop. 2.12: faltan el final de la prueba y los resultados 2.10–2.11 (¿Minkowski?). Tampoco se ve dónde están 2.6–2.8 (¿clase del 10/11, sin apuntes?).
 11. **27/10 sin apuntes.** El 22/10 acaba en el Teorema 1.33 y el 29/10 empieza en el 1.36 (Bessel): faltan 1.34 y 1.35.
 12. **Orden distinto de AF_1:** la Prop. 1.4 va tras el ejemplo $t^2$; en AF_1, tras las definiciones.
-
+13. **03/12, erratas del papel corregidas en el LaTeX:**
+   - Ejemplo 1: en $x<0$ pone $(1-x)e^{-x}$ (es $e^{x}$) y el final sin el $\frac14$ ni $|x|$ en el exponente.
+   - Ejemplo 2: pone $y=\frac{2}{\pi^{1/4}}e^{-2x^2}$; el factor correcto es $\sqrt2$.
+   - Hardy: el resultado final pone $(f*P_r)(w)$ en vez de $(f*P_r)(u)$.
+14. **03/12, cosas sin definir:** el enunciado de la Prop. 2.30 sale de la demostración; $S(\mathbb R)$ (Schwartz) y el núcleo de Poisson $P_r$ se usan sin definir.
