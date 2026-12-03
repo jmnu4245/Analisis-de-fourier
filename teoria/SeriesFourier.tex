@@ -1161,8 +1161,8 @@ $$\sup_{t \in [-1,1]} \vert{}f_n(t)\vert{} = \sup_{t \in [-1,1]} \left\vert{} \f
 
 Tomando $M_n = \frac{2}{n^2\pi^2}$, comprobamos la convergencia de la serie de cotas:
 \begin{align*}
-\sum_{\substack{n \in \mathbb{Z} \ n \neq 0}} M_n &= \sum_{n=1}^\infty M_n + \sum_{n=-\infty}^{-1} M_n = \sum_{n=1}^\infty M_n + \sum_{n=1}^\infty M_{-n} \
-&= \sum_{n=1}^\infty \frac{2}{n^2\pi^2} + \sum_{n=1}^\infty \frac{2}{n^2\pi^2} = \frac{2}{\pi^2} \underbrace{\sum_{n=1}^\infty \frac{1}{n^2}}*{\pi^2/6} + \frac{2}{\pi^2} \underbrace{\sum*{n=1}^\infty \frac{1}{n^2}}_{\pi^2/6} < \infty
+\sum_{\substack{n \in \mathbb{Z} \\ n \neq 0}} M_n &= \sum_{n=1}^\infty M_n + \sum_{n=-\infty}^{-1} M_n = \sum_{n=1}^\infty M_n + \sum_{n=1}^\infty M_{-n} \\
+&= \sum_{n=1}^\infty \frac{2}{n^2\pi^2} + \sum_{n=1}^\infty \frac{2}{n^2\pi^2} = \frac{2}{\pi^2} \underbrace{\sum_{n=1}^\infty \frac{1}{n^2}}_{\pi^2/6} + \frac{2}{\pi^2} \underbrace{\sum_{n=1}^\infty \frac{1}{n^2}}_{\pi^2/6} < \infty
 \end{align*}
 Por tanto, la sucesión de sumas parciales $(S_N(f))_N$ converge uniformemente.
 \end{ejemplo}
@@ -1183,7 +1183,7 @@ $$\lim_{\alpha \to \infty} \int_I f(t) \cos(\alpha t + \beta) dt = 0 \quad \fora
 \begin{proof}
 \textbf{Caso 1:} $\sup [a,b] \subseteq I$ y $f = \chi_{[a,b]}$.
 \begin{align*}
-\int_I f(t) \cos(\alpha t + \beta) dt &= \int_I \chi_{[a,b]}(t) \cos(\alpha t + \beta) dt = \int_a^b \cos(\alpha t + \beta) dt \
+\int_I f(t) \cos(\alpha t + \beta) dt &= \int_I \chi_{[a,b]}(t) \cos(\alpha t + \beta) dt = \int_a^b \cos(\alpha t + \beta) dt \\
 &= \left[ \frac{\sen(\alpha t + \beta)}{\alpha} \right]_a^b = \frac{\sen(\alpha b + \beta)}{\alpha} - \frac{\sen(\alpha a + \beta)}{\alpha}
 \end{align*}
 Acotando en valor absoluto:
@@ -1209,9 +1209,9 @@ $$\left\vert{} \int_I \phi(t) \cos(\alpha t + \beta) dt \right\vert{} < \frac{\v
 
 Por tanto, utilizando la desigualdad triangular:
 \begin{align*}
-\left| \int_I f(t) \cos(\alpha t + \beta) dt \right| &= \left| \int_I (f(t) - \phi(t) + \phi(t)) \cos(\alpha t + \beta) dt \right| \
-&\le \left| \int_I (f(t) - \phi(t)) \cos(\alpha t + \beta) dt \right| + \underbrace{\left| \int_I \phi(t) \cos(\alpha t + \beta) dt \right|}_{< \varepsilon/2} \
-&\le \int_I |f(t) - \phi(t)| |\cos(\alpha t + \beta)| dt + \frac{\varepsilon}{2} \
+\left| \int_I f(t) \cos(\alpha t + \beta) dt \right| &= \left| \int_I (f(t) - \phi(t) + \phi(t)) \cos(\alpha t + \beta) dt \right| \\
+&\le \left| \int_I (f(t) - \phi(t)) \cos(\alpha t + \beta) dt \right| + \underbrace{\left| \int_I \phi(t) \cos(\alpha t + \beta) dt \right|}_{< \varepsilon/2} \\
+&\le \int_I |f(t) - \phi(t)| |\cos(\alpha t + \beta)| dt + \frac{\varepsilon}{2} \\
 &\le \int_I |f(t) - \phi(t)| dt + \frac{\varepsilon}{2} < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon
 \end{align*}
 \end{proof}
@@ -1229,13 +1229,13 @@ Además, en este caso, la serie $S_n(f,t)$ converge a dicho límite.
 \begin{proof}
 Usando la convolución con el núcleo de Dirichlet $D_n(s)$:
 \begin{align*}
-S_n(f,t) &= (D_n * f)(t) = \frac{1}{2\pi} \int_{-\pi}^\pi f(t-s) D_n(s) ds \
+S_n(f,t) &= (D_n * f)(t) = \frac{1}{2\pi} \int_{-\pi}^\pi f(t-s) D_n(s) ds \\
 &= \frac{1}{2\pi} \left( \int_{-\pi}^0 f(t-s) D_n(s) ds + \int_0^\pi f(t-s) D_n(s) ds \right)
 \end{align*}
 Haciendo el cambio de variable $u = -s$ en la primera integral y usando que $D_n$ es par ($D_n(-u) = D_n(u)$):
 \begin{align*}
-S_n(f,t) &= \frac{1}{2\pi} \left( \int_0^\pi f(t+s) D_n(s) ds + \int_0^\pi f(t-s) D_n(s) ds \right) \
-&= \frac{1}{2\pi} \int_0^\pi (f(t+s) + f(t-s)) D_n(s) ds \
+S_n(f,t) &= \frac{1}{2\pi} \left( \int_0^\pi f(t+s) D_n(s) ds + \int_0^\pi f(t-s) D_n(s) ds \right) \\
+&= \frac{1}{2\pi} \int_0^\pi (f(t+s) + f(t-s)) D_n(s) ds \\
 &= \frac{1}{2\pi} \left( \int_0^\delta (f(t+s) + f(t-s)) D_n(s) ds + \int_\delta^\pi (f(t+s) + f(t-s)) D_n(s) ds \right)
 \end{align*}
 Veamos que el segundo término tiende a cero cuando $n \to \infty$:
@@ -1256,7 +1256,7 @@ Sabiendo que (*) es cierto, $S_n(f,t)$ convergerá si y solo si la integral sobr
 
 Estudiamos el comportamiento del límite aislando los valores laterales. Si sumamos y restamos $f(t+)$ y $f(t-)$, el término queda descompuesto en tres integrales. Nos enfocamos en la tercera:
 \begin{align*}
-\int_0^\delta (f(t+) + f(t-)) D_n(s) ds &= (f(t+) + f(t-)) \left( \int_0^\pi D_n(s) ds - \int_\delta^\pi D_n(s) ds \right) \
+\int_0^\delta (f(t+) + f(t-)) D_n(s) ds &= (f(t+) + f(t-)) \left( \int_0^\pi D_n(s) ds - \int_\delta^\pi D_n(s) ds \right) \\
 &= (f(t+) + f(t-)) \left( \frac{1}{2} - \frac{1}{\pi} \int_\delta^\pi \frac{\sen((n+1/2)s)}{\sen(s/2)} ds \right)
 \end{align*}
 Aplicando Riemann-Lebesgue a la última integral obtenemos que tiende a 0. Así:
@@ -1301,8 +1301,8 @@ $$\exists \lim_{n \to \infty} S_n(f,t) = \frac{f(t+) + f(t-)}{2}$$
 Por el Teorema 1.12, sabemos que $\lim_{n \to \infty} S_n(f,t) = L \iff \lim_{n \to \infty} \frac{1}{2\pi} \int_0^\delta (f(t+s) + f(t-s)) D_n(s) ds = L$.
 Descomponiendo la integral:
 \begin{align*}
-\int_0^\delta (f(t+s) + f(t-s)) D_n(s) ds &= \int_0^\delta (f(t+s) - f(t+)) D_n(s) ds \
-&\quad + \int_0^\delta (f(t-s) - f(t-)) D_n(s) ds \
+\int_0^\delta (f(t+s) + f(t-s)) D_n(s) ds &= \int_0^\delta (f(t+s) - f(t+)) D_n(s) ds \\
+&\quad + \int_0^\delta (f(t-s) - f(t-)) D_n(s) ds \\
 &\quad + \int_0^\delta (f(t+) + f(t-)) D_n(s) ds
 \end{align*}
 Reescribiendo la primera de estas tres integrales:
@@ -1593,9 +1593,10 @@ Si $f \in L_1(\mathbb{T})$ y $N \in \mathbb{N}$, se define la $N$-ésima media d
 \]
 
 \textbf{Paso 1: escribir $\sigma_N(f)$ como una convolución.} Usando $S_n(f,t) = (f * D_n)(t)$:
-\[
-\sigma_N(f,t) = \frac{1}{N+1}\sum_{n=0}^N S_n(f,t) = \frac{1}{N+1}\sum_{n=0}^N \frac{1}{2\pi}\int_{-\pi}^{\pi} f(s) D_n(t-s)\, ds = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(s) \underbrace{\frac{1}{N+1}\sum_{n=0}^N D_n(t-s)}_{F_N(t-s)} ds = (f * F_N)(t).
-\]
+\begin{align*}
+\sigma_N(f,t) &= \frac{1}{N+1}\sum_{n=0}^N S_n(f,t) = \frac{1}{N+1}\sum_{n=0}^N \frac{1}{2\pi}\int_{-\pi}^{\pi} f(s) D_n(t-s)\, ds \\
+&= \frac{1}{2\pi}\int_{-\pi}^{\pi} f(s) \underbrace{\frac{1}{N+1}\sum_{n=0}^N D_n(t-s)}_{F_N(t-s)} ds = (f * F_N)(t).
+\end{align*}
 
 \subsubsection{El núcleo de Fejér}
 

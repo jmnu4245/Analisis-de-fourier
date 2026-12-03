@@ -98,17 +98,21 @@ pues $\left|e^{-n(1-i\xi)}\right| = e^{\operatorname{Re}(-n(1-i\xi))} = e^{-n} \
 
 \begin{ejemplo}{La gaussiana $f(x) = e^{-x^2}$}{ej_tf_gaussiana}
 Primero, $\hat{f}(0) = \int_{\mathbb{R}} e^{-x^2}\,dx$. Por Fubini y pasando a polares,
-\[
-\left(\int_{\mathbb{R}} e^{-x^2}\,dx\right)^2 = \left(\int_{\mathbb{R}} e^{-x^2}\,dx\right)\left(\int_{\mathbb{R}} e^{-y^2}\,dy\right) = \int_{\mathbb{R}^2} e^{-(x^2+y^2)}\,d(x,y) = \int_{0}^{2\pi}\int_{0}^{+\infty} e^{-\rho^2}\rho\,d\rho\,d\theta = 2\pi\cdot\frac{1}{2}\left[-e^{-\rho^2}\right]_{\rho=0}^{+\infty} = \pi,
-\]
+\begin{align*}
+\left(\int_{\mathbb{R}} e^{-x^2}\,dx\right)^2 &= \left(\int_{\mathbb{R}} e^{-x^2}\,dx\right)\left(\int_{\mathbb{R}} e^{-y^2}\,dy\right) \\
+&= \int_{\mathbb{R}^2} e^{-(x^2+y^2)}\,d(x,y) = \int_{0}^{2\pi}\int_{0}^{+\infty} e^{-\rho^2}\rho\,d\rho\,d\theta \\
+&= 2\pi\cdot\frac{1}{2}\left[-e^{-\rho^2}\right]_{\rho=0}^{+\infty} = \pi,
+\end{align*}
 luego $\int_{\mathbb{R}} e^{-x^2}\,dx = \sqrt{\pi}$.
 
 \textbf{Ejercicio:} $f$ par $\Rightarrow$ $\hat{f}$ par.
 
 Como $f(x) = e^{-x^2}$ es par, basta calcular $\hat{f}(\xi)$ para $\xi > 0$. Fijamos $\xi > 0$:
-\[
-\hat{f}(\xi) = \int_{\mathbb{R}} e^{-x^2}e^{-i\xi x}\,dx = \int_{\mathbb{R}} e^{-(x^2+i\xi x)}\,dx = \int_{\mathbb{R}} e^{-(x^2+i\xi x) + \frac{\xi^2}{4} - \frac{\xi^2}{4}}\,dx = \int_{\mathbb{R}} e^{-(x+i\xi/2)^2}e^{-\xi^2/4}\,dx = e^{-\xi^2/4}\int_{\mathbb{R}} e^{-(x+i\xi/2)^2}\,dx.
-\]
+\begin{align*}
+\hat{f}(\xi) &= \int_{\mathbb{R}} e^{-x^2}e^{-i\xi x}\,dx = \int_{\mathbb{R}} e^{-(x^2+i\xi x)}\,dx \\
+&= \int_{\mathbb{R}} e^{-(x^2+i\xi x) + \frac{\xi^2}{4} - \frac{\xi^2}{4}}\,dx = \int_{\mathbb{R}} e^{-(x+i\xi/2)^2}e^{-\xi^2/4}\,dx \\
+&= e^{-\xi^2/4}\int_{\mathbb{R}} e^{-(x+i\xi/2)^2}\,dx.
+\end{align*}
 Para calcular la última integral usamos el teorema de Cauchy en el rectángulo de vértices $-N$, $N$, $N + i\frac{\xi}{2}$, $-N + i\frac{\xi}{2}$, recorrido por
 \begin{itemize}
 \item $\gamma_{N1}$: el lado superior, de $-N + i\frac{\xi}{2}$ a $N + i\frac{\xi}{2}$;
@@ -382,7 +386,10 @@ U(\xi, t) = \mathcal{F}_x(u(x, t)) = \int_{\mathbb{R}} u(x, t)e^{-i\xi x}\,dx.
 \]
 Entonces $\mathcal{F}_x\left(\frac{\partial u}{\partial t}\right) = \alpha\mathcal{F}_x\left(\frac{\partial^2 u}{\partial x^2}\right)$, donde
 \[
-\mathcal{F}_x\left(\frac{\partial u}{\partial t}\right) = \int_{\mathbb{R}} \frac{\partial u}{\partial t}(x, t)e^{-i\xi x}\,dx = \frac{\partial}{\partial t}\int_{\mathbb{R}} u(x, t)e^{-i\xi x}\,dx = \frac{\partial}{\partial t}U(\xi, t), \qquad \mathcal{F}_x\left(\frac{\partial^2 u}{\partial x^2}\right) = (i\xi)^2\mathcal{F}_x(u(x, t)) = (i\xi)^2U(\xi, t).
+\mathcal{F}_x\left(\frac{\partial u}{\partial t}\right) = \int_{\mathbb{R}} \frac{\partial u}{\partial t}(x, t)e^{-i\xi x}\,dx = \frac{\partial}{\partial t}\int_{\mathbb{R}} u(x, t)e^{-i\xi x}\,dx = \frac{\partial}{\partial t}U(\xi, t),
+\]
+\[
+\mathcal{F}_x\left(\frac{\partial^2 u}{\partial x^2}\right) = (i\xi)^2\mathcal{F}_x(u(x, t)) = (i\xi)^2U(\xi, t).
 \]
 Para cada $\xi \in \mathbb{R}$ fijo escribo $y_\xi(t) = U(\xi, t)$. Tengo
 \[
@@ -699,9 +706,11 @@ Dado $\varepsilon$, elijo $\delta$ tal que $|x_1 - x_2| < \delta \Rightarrow |f(
 \|f_{x+h} - f_x\|_p = \left(\int_{\mathbb{R}} |f_{x+h}(y) - f_x(y)|^p\,dy\right)^{1/p} = \left(\int_{\mathbb{R}} |f(y + x + h) - f(y + x)|^p\,dy\right)^{1/p} = (\ast).
 \]
 Como $\operatorname{sop} f \subseteq [-k, k]$, si $f(x + y) \ne 0$ entonces $-k \le x + y \le k$, es decir, $-k - x \le y \le k - x$: $\operatorname{sop} f_x \subseteq [-k - x, k - x]$. Igualmente $\operatorname{sop} f_{x+h} \subseteq [-k - x - h, k - x - h] \subseteq [-k - x - 1, k - x]$ (pues $0 < h < 1$). Es decir, si $y \notin [-k - x - 1, k - x]$, el integrando es cero, y
-\[
-(\ast) = \left(\int_{[-k-x-1,\,k-x]} |f(\underbrace{x + y + h}_{x_1}) - f(\underbrace{x + y}_{x_2})|^p\,dy\right)^{1/p} \le \left(\int_{[-k-x-1,\,k-x]} \left(\frac{\varepsilon}{(2k+2)^{1/p}}\right)^p dy\right)^{1/p} \le \frac{\varepsilon}{(2k+2)^{1/p}}(2k+2)^{1/p} = \varepsilon,
-\]
+\begin{align*}
+(\ast) &= \left(\int_{[-k-x-1,\,k-x]} |f(\underbrace{x + y + h}_{x_1}) - f(\underbrace{x + y}_{x_2})|^p\,dy\right)^{1/p} \\
+&\le \left(\int_{[-k-x-1,\,k-x]} \left(\frac{\varepsilon}{(2k+2)^{1/p}}\right)^p dy\right)^{1/p} \\
+&\le \frac{\varepsilon}{(2k+2)^{1/p}}(2k+2)^{1/p} = \varepsilon,
+\end{align*}
 ya que $|x_1 - x_2| = |x + y + h - (x + y)| = |h| < \delta$, luego $|f(x_1) - f(x_2)| < \frac{\varepsilon}{(2k+2)^{1/p}}$.
 
 \textit{Caso 2:} $f \in L_p(\mathbb{R})$ cualquiera. Elijo $h \in C_{00}(\mathbb{R})$ con $\|f - h\|_p < \frac{\varepsilon}{3}$ (\cref{prop:prop_c00_denso}). Por el caso anterior, existe $\delta$ tal que $|x_1 - x_2| < \delta \Rightarrow \|h_{x_1} - h_{x_2}\|_p < \frac{\varepsilon}{3}$. Entonces
@@ -731,8 +740,9 @@ $|h_x|$ es integrable y $\int_{\mathbb{R}} |h_x(y)|\,dy \le \int_{\mathbb{R}} |f
 
 (2) Veamos que $f * g$ es uniformemente continua. Tomo $\varepsilon > 0$ y, por el \cref{prop:lema_traslacion} (con $p = 1$), elijo $\delta > 0$ tal que $|x_1 - x_2| < \delta \Rightarrow \|f_{x_1} - f_{x_2}\|_1 < \frac{\varepsilon}{\|g\|_\infty}$. Con esto, si $|x_1 - x_2| < \delta$,
 \begin{align*}
-|(f * g)(x_1) - (f * g)(x_2)| &= \left|\int_{\mathbb{R}} \left(f(x_1 - y)g(y) - f(x_2 - y)g(y)\right)dy\right| \le \int_{\mathbb{R}} |f(x_1 - y) - f(x_2 - y)||g(y)|\,dy \\
-&\le \|g\|_\infty\int_{\mathbb{R}} |f_{x_1}(-y) - f_{x_2}(-y)|\,dy = \|g\|_\infty\int_{\mathbb{R}} |f_{x_1}(u) - f_{x_2}(u)|\,du = \|g\|_\infty\|f_{x_1} - f_{x_2}\|_1 \le \|g\|_\infty\frac{\varepsilon}{\|g\|_\infty} = \varepsilon. \qedhere
+|(f * g)(x_1) - (f * g)(x_2)| &= \left|\int_{\mathbb{R}} \left(f(x_1 - y)g(y) - f(x_2 - y)g(y)\right)dy\right| \\
+&\le \int_{\mathbb{R}} |f(x_1 - y) - f(x_2 - y)||g(y)|\,dy \le \|g\|_\infty\int_{\mathbb{R}} |f_{x_1}(-y) - f_{x_2}(-y)|\,dy \\
+&= \|g\|_\infty\int_{\mathbb{R}} |f_{x_1}(u) - f_{x_2}(u)|\,du = \|g\|_\infty\|f_{x_1} - f_{x_2}\|_1 \le \|g\|_\infty\frac{\varepsilon}{\|g\|_\infty} = \varepsilon. \qedhere
 \end{align*}
 \end{proof}
 
@@ -868,9 +878,11 @@ Sea $M = \sup_\lambda \|K_\lambda\|_1$.
 \textit{Obs:} si $f \in C_0(\mathbb{R})$, $f$ es uniformemente continua (ejercicio).
 
 Quiero $K_\lambda * f \to f$ uniformemente: $\sup_{x\in\mathbb{R}} |K_\lambda * f(x) - f(x)| \xrightarrow[\lambda]{} 0$, es decir, para todo $\varepsilon > 0$ existe $\lambda_0 > 0$ tal que $\lambda \ge \lambda_0 \Rightarrow |K_\lambda * f(x) - f(x)| < \varepsilon$ para todo $x$. Dado $x \in \mathbb{R}$, usando $\int_{\mathbb{R}} K_\lambda = 1$,
-\[
-|f(x) - (K_\lambda * f)(x)| = \left|f(x)\underbrace{\int_{\mathbb{R}} K_\lambda(y)\,dy}_{1} - \int_{\mathbb{R}} f(x - y)K_\lambda(y)\,dy\right| = \left|\int_{\mathbb{R}} (f(x) - f(x - y))K_\lambda(y)\,dy\right| \le \int_{\mathbb{R}} |f(x) - f(x - y)||K_\lambda(y)|\,dy.
-\]
+\begin{align*}
+|f(x) - (K_\lambda * f)(x)| &= \left|f(x)\underbrace{\int_{\mathbb{R}} K_\lambda(y)\,dy}_{1} - \int_{\mathbb{R}} f(x - y)K_\lambda(y)\,dy\right| \\
+&= \left|\int_{\mathbb{R}} (f(x) - f(x - y))K_\lambda(y)\,dy\right| \\
+&\le \int_{\mathbb{R}} |f(x) - f(x - y)||K_\lambda(y)|\,dy.
+\end{align*}
 Fijo $\varepsilon > 0$. Como $f$ es uniformemente continua, existe $\delta > 0$ tal que $|s - t| < \delta \Rightarrow |f(s) - f(t)| < \frac{\varepsilon}{2M}$. Partimos la integral (cerca de $0$ controla $f$; lejos, $K_\lambda$):
 \[
 \int_{\mathbb{R}} |f(x) - f(x - y)||K_\lambda(y)|\,dy = \int_{|y|<\delta} |f(x) - f(x - y)||K_\lambda(y)|\,dy + \int_{|y|\ge\delta} |f(x) - f(x - y)||K_\lambda(y)|\,dy.
@@ -1056,9 +1068,11 @@ Para $\frac{\partial u}{\partial t} = \alpha^2\frac{\partial^2 u}{\partial x^2}$
 \begin{enumerate}
 \item[(1)] Con la fórmula de inversión (\cref{ej:ej_calor_inversion}).
 \item[(2)] Sabemos (\cref{thm:thm_2_3} (3)) que $\mathcal{F}(h(\lambda x))(\xi) = \frac{1}{\lambda}\hat{h}\left(\frac{\xi}{\lambda}\right)$, luego $\mathcal{F}(\lambda h(\lambda x))(\xi) = \hat{h}\left(\frac{\xi}{\lambda}\right)$. Sabemos también que si $h(x) = e^{-x^2}$, $\hat{h}(\xi) = \sqrt{\pi}\,e^{-\xi^2/4}$. Con $\lambda = \frac{1}{2\alpha\sqrt{t}}$,
-\[
-\hat{g}_t(\xi) = e^{-\alpha^2\xi^2t} = \frac{1}{\sqrt{\pi}}\sqrt{\pi}\,e^{-\frac{(2\alpha\sqrt{t}\,\xi)^2}{4}} = \frac{1}{\sqrt{\pi}}\left(\sqrt{\pi}\,e^{-\frac{(\xi/\lambda)^2}{4}}\right) = \frac{1}{\sqrt{\pi}}\hat{h}\Big(\frac{\xi}{\lambda}\Big) = \frac{1}{\sqrt{\pi}}\mathcal{F}(\lambda h(\lambda x))(\xi) = \mathcal{F}\Big(\frac{\lambda}{\sqrt{\pi}}h(\lambda x)\Big)(\xi).
-\]
+\begin{align*}
+\hat{g}_t(\xi) &= e^{-\alpha^2\xi^2t} = \frac{1}{\sqrt{\pi}}\sqrt{\pi}\,e^{-\frac{(2\alpha\sqrt{t}\,\xi)^2}{4}} \\
+&= \frac{1}{\sqrt{\pi}}\left(\sqrt{\pi}\,e^{-\frac{(\xi/\lambda)^2}{4}}\right) = \frac{1}{\sqrt{\pi}}\hat{h}\Big(\frac{\xi}{\lambda}\Big) \\
+&= \frac{1}{\sqrt{\pi}}\mathcal{F}(\lambda h(\lambda x))(\xi) = \mathcal{F}\Big(\frac{\lambda}{\sqrt{\pi}}h(\lambda x)\Big)(\xi).
+\end{align*}
 Entonces
 \[
 g_t(x) = \frac{\lambda}{\sqrt{\pi}}h(\lambda x) = \frac{1}{2\alpha\sqrt{\pi t}}e^{-\left(\frac{x}{2\alpha\sqrt{t}}\right)^2} = \frac{1}{\sqrt{4\pi\alpha^2t}}e^{-\frac{x^2}{4\alpha^2t}}.
