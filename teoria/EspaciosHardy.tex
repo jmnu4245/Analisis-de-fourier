@@ -1,1 +1,62 @@
-\section{Espacios de Hardy}
+\portadaseccion{Espacios de Hardy}
+
+\subsection{Planteamiento}
+
+\textbf{03/12/2026}
+
+Una función puede estar definida en $\mathbb{T}$, $f: \mathbb{T} \to \mathbb{C}$ (análisis de Fourier), o en el disco $\mathbb{D}$, $g: \mathbb{D} \to \mathbb{C}$ (teoría de funciones holomorfas de variable compleja). ¿Qué relación hay?
+
+\textbf{Preguntas:}
+\begin{enumerate}
+\item[(1)] Dada $f: \mathbb{T} \to \mathbb{C}$, ¿puedo extenderla a $\mathbb{D}$?
+\item[(2)] Dada $g: \mathbb{D} \to \mathbb{C}$, ¿puedo extenderla a $\mathbb{T}$?
+\end{enumerate}
+Más concreto: dada $f \in L_1(\mathbb{T})$, ¿puedo definir $g: \mathbb{D} \to \mathbb{C}$ de manera que $\lim_{r\to1^-} g(rw) = f(w)$ para todo $w \in \mathbb{T}$?
+
+\begin{nota}{Notación}{nota_notacion_hardy}
+\begin{itemize}
+\item Si $z \in \mathbb{D}^\times = \mathbb{D} \setminus \{0\}$, $z = |z|\frac{z}{|z|} = rw$, con $0 < r < 1$ y $w \in \mathbb{T}$.
+\item Identifico $w \in \mathbb{T}$ con $e^{it}$, $t \in [-\pi, \pi]$. Dada $f: \mathbb{T} \to \mathbb{C}$, $\int_{-\pi}^{\pi} f(e^{it})\frac{dt}{2\pi} = \int_{\mathbb{T}} f(w)\,dw$.
+\item Coeficientes de Fourier: $\hat{f}(n) = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(t)e^{-itn}\,dt = \int_{-\pi}^{\pi} f(e^{it})e^{-int}\frac{dt}{2\pi} = \int_{\mathbb{T}} f(w)w^{-n}\,dw$.
+\item Convolución:
+\[
+(f * g)(t) = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(s)g(t - s)\,ds = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(e^{is})g(e^{i(t-s)})\,ds = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(e^{is})g(\underbrace{e^{it}}_{w}(\underbrace{e^{is}}_{u})^{-1})\,ds,
+\]
+es decir, $(f * g)(w) = \int_{\mathbb{T}} f(u)g(wu^{-1})\,du$.
+\end{itemize}
+\end{nota}
+
+\begin{nota}{La serie $\sum \hat{f}(n)z^n$}{nota_serie_fz}
+Si $f \in L_1(\mathbb{T})$, tenemos sus coeficientes de Fourier $(\hat{f}(n))_{n\in\mathbb{Z}}$ y definimos $\sum_{n\in\mathbb{Z}} \hat{f}(n)z^n$. ¿Para qué $z \in \mathbb{D}$ converge?
+\[
+\sum_{n\in\mathbb{Z}} \hat{f}(n)z^n = \sum_{n\in\mathbb{Z}} \hat{f}(n)(rw)^n = \sum_{n=-\infty}^{-1} \hat{f}(n)r^nw^n + \sum_{n=0}^{\infty} \hat{f}(n)r^nw^n.
+\]
+La primera parte no converge (en general), porque si $0 < \rho < 1$, $\sum_{n=0}^{\infty} \rho^n = \frac{1}{1-\rho}$, pero $\sum_{n=1}^{\infty} \left(\frac{1}{\rho}\right)^n$ no converge.
+\end{nota}
+
+\begin{observacion}{Con $r^{|n|}$ sí converge}{obs_serie_r_abs_n}
+Como $|\hat{f}(n)| \le \|f\|_1$ y $\sum_{n=-\infty}^{-1} r^{-n} = \sum_{k=1}^{\infty} r^k = -1 + \sum_{k=0}^{\infty} r^k$,
+\[
+\sum_{n\in\mathbb{Z}} |\hat{f}(n)r^{|n|}w^n| = \sum_{n\in\mathbb{Z}} |\hat{f}(n)|r^{|n|} \le \|f\|_1\left(\sum_{n=-\infty}^{-1} r^{-n} + \sum_{n=0}^{\infty} r^n\right) = \|f\|_1\left(-1 + 2\sum_{n=0}^{\infty} r^n\right) = \|f\|_1\left(-1 + \frac{2}{1-r}\right).
+\]
+Por tanto la serie $\sum_{n\in\mathbb{Z}} \hat{f}(n)r^{|n|}w^n = \sum_{n\in\mathbb{Z}} \hat{f}(n)|z|^{|n|}\left(\frac{z}{|z|}\right)^n$ converge absolutamente para todo $z \in \mathbb{D}$, y converge uniformemente en $r\overline{\mathbb{D}}$ para todo $0 < r < 1$.
+\end{observacion}
+
+\begin{definicion}{Integral de Poisson}{integral_poisson}
+Si $f \in L_1(\mathbb{T})$, definimos $P[f]: \mathbb{D} \to \mathbb{C}$,
+\[
+P[f](z) = \sum_{n\in\mathbb{Z}} \hat{f}(n)|z|^{|n|}\left(\frac{z}{|z|}\right)^n.
+\]
+¿Propiedades?
+\end{definicion}
+
+\begin{observacion}{$P[f]$ como convolución}{obs_poisson_convolucion}
+Escribiendo $z = ru$ con $u \in \mathbb{T}$,
+\begin{align*}
+P[f](z) &= \sum_{n\in\mathbb{Z}} \hat{f}(n)|z|^{|n|}\left(\frac{z}{|z|}\right)^n = \sum_{n\in\mathbb{Z}} \int_{\mathbb{T}} f(w)w^{-n}\,dw\,|z|^{|n|}\left(\frac{z}{|z|}\right)^n = \int_{\mathbb{T}} \sum_{n\in\mathbb{Z}} f(w)w^{-n}|z|^{|n|}\left(\frac{z}{|z|}\right)^n\,dw \\
+&= \int_{\mathbb{T}} f(w)\Big(\sum_{n\in\mathbb{Z}} r^{|n|}(uw^{-1})^n\Big)\,dw = \int_{\mathbb{T}} f(w)P_r(uw^{-1})\,dw = (f * P_r)(u),
+\end{align*}
+donde $P_r(v) = \sum_{n\in\mathbb{Z}} r^{|n|}v^n$ es el núcleo de Poisson.
+\end{observacion}
+
+% REVISAR: P_r no se define explícitamente en los apuntes (aparece en el último paso); el intercambio de suma e integral se justifica por la convergencia uniforme de la observación anterior. En el papel el resultado final pone (f*P_r)(w) en lugar de (f*P_r)(u).

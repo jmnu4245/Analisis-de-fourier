@@ -1048,3 +1048,110 @@ la solución de la ecuación del calor.
 \end{ejemplo}
 
 % Cambio respecto al papel: allí aparece «·π·» en lugar de √π en el penúltimo paso (el resultado final sí usa √π). El paso de u a f*g_t usa la inyectividad de F.
+
+\textbf{03/12/2026}
+
+\begin{ejemplo}{Ecuación del calor: $g_t$ sin la fórmula de inversión}{ej_calor_dilatacion}
+Para $\frac{\partial u}{\partial t} = \alpha^2\frac{\partial^2 u}{\partial x^2}$, $u(x, 0) = f(x)$, vimos que $\mathcal{F}_x(u(x, t))(\xi) = \hat{f}(\xi)e^{-\alpha^2\xi^2t}$ con $e^{-\alpha^2\xi^2t} = \hat{g}_t(\xi)$, y $u(x, t) = (f * g_t)(x)$. Problema: de $\hat{g}_t$, ¿$g_t$?
+\begin{enumerate}
+\item[(1)] Con la fórmula de inversión (\cref{ej:ej_calor_inversion}).
+\item[(2)] Sabemos (\cref{thm:thm_2_3} (3)) que $\mathcal{F}(h(\lambda x))(\xi) = \frac{1}{\lambda}\hat{h}\left(\frac{\xi}{\lambda}\right)$, luego $\mathcal{F}(\lambda h(\lambda x))(\xi) = \hat{h}\left(\frac{\xi}{\lambda}\right)$. Sabemos también que si $h(x) = e^{-x^2}$, $\hat{h}(\xi) = \sqrt{\pi}\,e^{-\xi^2/4}$. Con $\lambda = \frac{1}{2\alpha\sqrt{t}}$,
+\[
+\hat{g}_t(\xi) = e^{-\alpha^2\xi^2t} = \frac{1}{\sqrt{\pi}}\sqrt{\pi}\,e^{-\frac{(2\alpha\sqrt{t}\,\xi)^2}{4}} = \frac{1}{\sqrt{\pi}}\left(\sqrt{\pi}\,e^{-\frac{(\xi/\lambda)^2}{4}}\right) = \frac{1}{\sqrt{\pi}}\hat{h}\Big(\frac{\xi}{\lambda}\Big) = \frac{1}{\sqrt{\pi}}\mathcal{F}(\lambda h(\lambda x))(\xi) = \mathcal{F}\Big(\frac{\lambda}{\sqrt{\pi}}h(\lambda x)\Big)(\xi).
+\]
+Entonces
+\[
+g_t(x) = \frac{\lambda}{\sqrt{\pi}}h(\lambda x) = \frac{1}{2\alpha\sqrt{\pi t}}e^{-\left(\frac{x}{2\alpha\sqrt{t}}\right)^2} = \frac{1}{\sqrt{4\pi\alpha^2t}}e^{-\frac{x^2}{4\alpha^2t}}.
+\]
+\end{enumerate}
+\end{ejemplo}
+
+% REVISAR: el último paso (de F(g_t) = F(λh(λx)/√π) a g_t = λh(λx)/√π) usa la inyectividad de F.
+
+\begin{ejemplo}{Ejemplo 1: ¿$f$ con $\hat{f}(\xi) = \frac{1}{(1+\xi^2)^2}$?}{ej_tf_inversa_1}
+\begin{enumerate}
+\item[(1)] $f(x) = \frac{1}{2\pi}\int_{\mathbb{R}} \frac{1}{(1+\xi^2)^2}e^{i\xi x}\,d\xi$ (paciencia).
+\item[(2)] Sabemos que $g(x) = e^{-|x|} \mapsto \hat{g}(\xi) = \frac{2}{1+\xi^2}$ (\cref{ej:ej_tf_exp_abs}). Entonces
+\[
+\hat{f}(\xi) = \frac{1}{(1+\xi^2)^2} = \frac{1}{4}\cdot\frac{2}{1+\xi^2}\cdot\frac{2}{1+\xi^2} = \frac{1}{4}\hat{g}(\xi)\hat{g}(\xi) = \frac{1}{4}\widehat{g * g}(\xi) \implies f(x) = \frac{1}{4}(g * g)(x).
+\]
+Tenemos que calcular $(g * g)(x) = \int_{\mathbb{R}} e^{-|y|}e^{-|x-y|}\,dy$.
+\begin{enumerate}
+\item[(a)] $x > 0$. Para $y < 0$: $-|y| = y$, $-|x - y| = y - x$; para $0 < y < x$: $-|y| = -y$, $-|x - y| = y - x$; para $y > x$: $-|y| = -y$, $-|x - y| = x - y$. Así
+\[
+(g * g)(x) = \int_{-\infty}^{0} e^{y}e^{y-x}\,dy + \underbrace{\int_{0}^{x} e^{-y}e^{y-x}\,dy}_{e^{-x}x} + \int_{x}^{+\infty} e^{-y}e^{x-y}\,dy = \dots = (1 + x)e^{-x}.
+\]
+\item[(b)] $x < 0$: análogamente, $(g * g)(x) = (1 - x)e^{x}$.
+\end{enumerate}
+Final: $(g * g)(x) = (1 + |x|)e^{-|x|}$, y $f(x) = \frac{1}{4}(1 + |x|)e^{-|x|}$, $x \in \mathbb{R}$.
+\end{enumerate}
+\end{ejemplo}
+
+% Cambios respecto al papel: en (b) pone (1−x)e^{−x} (es e^{x}) y el resultado final «g(x) = (1+|x|)e^{−x}» sin el factor 1/4 ni el valor absoluto en el exponente.
+
+\begin{ejemplo}{Ejemplo 2: una ecuación integral}{ej_ecuacion_integral}
+Buscar $y(t)$ tal que $\int_{-\infty}^{+\infty} y(t)y(x - t)\,dt = e^{-x^2}$. Supongamos que puedo calcular la transformada de Fourier de $y$ (porque $y \in L_1$). Busco $(y * y)(x) = e^{-x^2}$:
+\[
+\mathcal{F}((y * y)(x))(\xi) = \mathcal{F}(e^{-x^2})(\xi) \implies \widehat{y * y}(\xi) = \sqrt{\pi}\,e^{-\xi^2/4} \implies \hat{y}(\xi)^2 = \sqrt{\pi}\,e^{-\xi^2/4} \implies \hat{y}(\xi) = \pi^{1/4}e^{-\xi^2/8}.
+\]
+Sabemos que $\mathcal{F}(e^{-x^2})(\xi) = \sqrt{\pi}\,e^{-\xi^2/4}$ y $\mathcal{F}(\lambda h(\lambda x))(\xi) = \hat{h}\left(\frac{\xi}{\lambda}\right)$. Con $h(x) = e^{-x^2}$ y $\lambda = \sqrt{2}$,
+\[
+\hat{y}(\xi) = \frac{\pi^{1/4}}{\sqrt{\pi}}\underbrace{\sqrt{\pi}\,e^{-\frac{(\xi/\sqrt{2})^2}{4}}}_{\hat{h}(\xi/\lambda)} = \frac{1}{\pi^{1/4}}\mathcal{F}(\sqrt{2}\,h(\sqrt{2}x))(\xi) \implies y(x) = \frac{\sqrt{2}}{\pi^{1/4}}e^{-2x^2}.
+\]
+\end{ejemplo}
+
+% Cambio respecto al papel: allí pone F(2h(λx)) y y(x) = 2e^{−2x^2}/π^{1/4}; con λ = √2 el factor es √2 (se comprueba: con y = c e^{−2x^2}, y*y = c^2(√π/2)e^{−x^2}, luego c^2 = 2/√π).
+
+\begin{ejemplo}{Ejemplo 3: una EDO}{ej_edo_3}
+$y'' + 2y' + y = xe^{-x}\chi_{[0,+\infty[}(x)$. Tomando la transformada (suponemos que podemos):
+\[
+\mathcal{F}(y'') + 2\mathcal{F}(y') + \mathcal{F}(y) = \mathcal{F}(xe^{-x}\chi_{[0,+\infty[}(x)) = \frac{1}{(1+i\xi)^2} \quad \text{(ejercicio)},
+\]
+con $\mathcal{F}(y') = i\xi\hat{y}(\xi)$ y $\mathcal{F}(y'') = -\xi^2\hat{y}(\xi)$. Entonces
+\[
+-\xi^2\hat{y} + 2i\xi\hat{y} + \hat{y} = \frac{1}{(1+i\xi)^2} \implies (1 + i\xi)^2\hat{y} = \frac{1}{(1+i\xi)^2} \implies \hat{y} = \frac{1}{(1+i\xi)^2}\cdot\frac{1}{(1+i\xi)^2} = \hat{f}(\xi)\hat{f}(\xi) = \widehat{f * f}(\xi),
+\]
+con $f(x) = xe^{-x}\chi_{[0,+\infty[}(x)$. Luego
+\[
+y(x) = (f * f)(x) = \int_{\mathbb{R}} te^{-t}\chi_{[0,+\infty[}(t)\,(x - t)e^{-(x-t)}\chi_{[0,+\infty[}(x - t)\,dt = \dots = \frac{x^3}{6}e^{-x}\chi_{[0,+\infty[}(x).
+\]
+\end{ejemplo}
+
+\begin{proposicion}{Proposición 2.30}{prop_2_30}
+Si $f \in C^2(\mathbb{R})$ y $f, f', f'' \in L_1(\mathbb{R})$, entonces $\hat{f} \in L_1(\mathbb{R})$.
+\end{proposicion}
+
+% REVISAR: el enunciado sale de la primera línea de la demostración («Basta ver: f ∈ C^2, f, f', f'' ∈ L_1 ⇒ f̂ ∈ L_1»).
+
+\begin{proof}
+Sabemos (\cref{thm:thm_2_5}) que $\mathcal{F}(f') = i\xi\hat{f}(\xi)$ y $\mathcal{F}(f'') = -\xi^2\hat{f}(\xi)$. Ahora:
+\begin{itemize}
+\item $\hat{f} \in C_0(\mathbb{R}) \Rightarrow \hat{f}\chi_{[-1,1]} \in L_1(\mathbb{R}) \Rightarrow$ existe $\int_{-1}^{1} |\hat{f}(\xi)|\,d\xi$.
+\item Si $\xi > 1$, $\hat{f}(\xi) = -\frac{1}{\xi^2}\mathcal{F}(f'')(\xi)$, luego $|\hat{f}(\xi)| = \frac{1}{\xi^2}|\mathcal{F}(f'')(\xi)| \le \frac{M}{\xi^2}$, pues $\mathcal{F}(f'') \in C_0(\mathbb{R})$ es acotada. Entonces $\int_1^{+\infty} |\hat{f}(\xi)|\,d\xi \le M\int_1^{+\infty} \frac{1}{\xi^2}\,d\xi < \infty$.
+\item Con el mismo argumento, $\int_{-\infty}^{-1} |\hat{f}(\xi)|\,d\xi$ existe.
+\end{itemize}
+Tenemos que $\int_{\mathbb{R}} |\hat{f}(\xi)|\,d\xi$ existe.
+\end{proof}
+
+\begin{definicion}{Antitransformada de Fourier}{antitransformada}
+Se define la \textbf{antitransformada de Fourier}
+\[
+\bar{\mathcal{F}}(g)(x) = \int_{\mathbb{R}} g(\xi)e^{i\xi x}\,d\xi, \qquad \bar{\mathcal{F}}: L_1(\mathbb{R}) \to C_0(\mathbb{R}).
+\]
+\end{definicion}
+
+\begin{observacion}{$\mathcal{F}$ y $\bar{\mathcal{F}}$}{obs_f_antif}
+$\mathcal{F}: L_1(\mathbb{R}) \to C_0(\mathbb{R})$ y $\bar{\mathcal{F}}: L_1(\mathbb{R}) \to C_0(\mathbb{R})$. ``Cuando todo va bien'', $\frac{1}{2\pi}\bar{\mathcal{F}}(\mathcal{F}(f)) = f$, es decir, ``$\frac{1}{2\pi}\bar{\mathcal{F}} \circ \mathcal{F} = \mathrm{Id}$'' (como $T: A \to B$ y $T^{-1}: B \to A$).
+\end{observacion}
+
+\textbf{Pregunta:} ¿cuál es el espacio para que $\mathcal{F}$ sea biyectiva? En el espacio de Schwartz $S(\mathbb{R})$, tenemos que $\xi \mapsto \xi^k\hat{f}(\xi)$ es continua (y tiende a $0$) para todo $k \in \mathbb{N}$. Entonces, para todo $k$ existe $M_k$ con $|\xi^k||\hat{f}(\xi)| \le M_k$ para todo $\xi$, es decir, $|\hat{f}(\xi)| \le \frac{M_k}{|\xi|^k}$: $\hat{f}$ se va a $0$ más rápido que $\frac{1}{\xi^k}$.
+
+% REVISAR: el espacio de Schwartz S(R) no se define en los apuntes; aparece directamente en S'(R). Se ha añadido su nombre en esta frase.
+
+\begin{definicion}{Distribuciones}{distribuciones}
+$S'(\mathbb{R}) = \{T: S(\mathbb{R}) \to \mathbb{C} \;/\; T \text{ lineal y continua}\}$ es el \textbf{espacio de distribuciones}. Se puede definir una transformada de Fourier $\mathcal{F}: S'(\mathbb{R}) \to S'(\mathbb{R})$.
+\end{definicion}
+
+\begin{ejemplo}{La delta de Dirac}{ej_delta}
+$\delta_0: S(\mathbb{R}) \to \mathbb{C}$, $f \mapsto \delta_0(f) = f(0)$. Además $\mathcal{F}(\delta_0)(\xi) = 1$ para todo $\xi$.
+\end{ejemplo}
