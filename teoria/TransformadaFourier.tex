@@ -473,3 +473,159 @@ Los apuntes del 12/11 terminan en este punto. Para acabar: la desigualdad anteri
 \end{nota}
 
 % REVISAR: en el papel, entre paréntesis, «∃E_F nulo / F(x)≠0 ∀x∉E_F», que no cuadra con lo siguiente (E_F de medida positiva); se ha omitido.
+
+\textbf{17/11/2026}
+
+\begin{observacion}{Recordatorio: el espacio $L_p(\Omega)$}{obs_lp_clases}
+Si $f, g \in \mathcal{L}_p(\Omega)$, decimos $f \sim g$ si $f = g$ a.e. Se define $L_p(\Omega) = \mathcal{L}_p(\Omega)/\!\sim$ (espacio de clases de equivalencia) con $\|[f]\|_p = \|f\|_p$.
+\end{observacion}
+
+% REVISAR: no aparecen en los apuntes 2.10 y 2.11 (¿Minkowski, L_∞?): faltan el final del 12/11 o una clase.
+
+\begin{proposicion}{Proposición 2.12}{prop_2_12}
+Sea $\Omega \subseteq \mathbb{R}^n$ de medida finita y $1 \le q < p$. Entonces $L_p(\Omega) \subseteq L_q(\Omega) \subseteq L_1(\Omega)$ y
+\[
+\|f\|_q \le m(\Omega)^{\frac{1}{q} - \frac{1}{p}}\|f\|_p.
+\]
+\end{proposicion}
+
+\begin{proof}
+Tengo $1 \le q < p$. Quiero ver que $f \in L_p(\Omega) \Rightarrow f \in L_q(\Omega)$. Defino $r = \frac{p}{q} > 1$. Entonces
+\[
+|f|^p = |f|^{p\frac{q}{q}} = (|f|^q)^{p/q} = (|f|^q)^r,
+\]
+y como $\int |f|^p$ es finita ($f \in L_p$), $\int (|f|^q)^r$ es finita: $|f|^q \in L_r(\Omega)$. Como $\Omega$ es medible (y de medida finita), $\chi_\Omega$ es integrable, luego $\chi_\Omega^{r'}$ es integrable y $\chi_\Omega \in L_{r'}(\Omega)$. Entonces, por Hölder (\cref{thm:thm_2_9}),
+\[
+\int_\Omega |f(x)|^q\,dx = \int_\Omega \underbrace{|f(x)|^q}_{L_r}\underbrace{\chi_\Omega(x)}_{L_{r'}}\,dx \le \left(\int_\Omega (|f(x)|^q)^r\,dx\right)^{1/r}\left(\int_\Omega \chi_\Omega^{r'}(x)\,dx\right)^{1/r'} = \left[\left(\int_\Omega |f(x)|^p\,dx\right)^{1/p}\right]^q m(\Omega)^{1/r'},
+\]
+usando $qr = q\frac{p}{q} = p$, $\frac{1}{r} = \frac{q}{p}$ y $\frac{1}{r'} = 1 - \frac{1}{r} = 1 - \frac{q}{p}$. Luego
+\[
+\int_\Omega |f(x)|^q\,dx \le \underbrace{\left(\left(\int_\Omega |f(x)|^p\,dx\right)^{1/p}\right)^q}_{<\infty}\underbrace{m(\Omega)^{1/r'}}_{<\infty} \implies f \in L_q(\Omega).
+\]
+Con esto,
+\[
+\left(\int_\Omega |f(x)|^q\,dx\right)^{1/q} \le \|f\|_p\,m(\Omega)^{\frac{1}{q} - \frac{1}{p}}. \qedhere
+\]
+\end{proof}
+
+\begin{ejemplo}{Inclusiones entre $L_p$}{ej_inclusiones_lp}
+\begin{enumerate}
+\item[(1)] Como $m(\mathbb{T}) < \infty$, $L_p(\mathbb{T}) \subseteq L_1(\mathbb{T})$.
+\item[(2)] $\Omega = \mathbb{R}$, $m(\mathbb{R}) = \infty$: no hay inclusiones.
+\begin{enumerate}
+\item[(a)] $f(x) = \frac{1}{x}\chi_{[1,+\infty[}(x)$: $\int_{\mathbb{R}} f(x)\,dx = \int_1^{+\infty} \frac{1}{x}\,dx = \infty$ y $\int_{\mathbb{R}} f(x)^2\,dx = \int_1^{\infty} \frac{1}{x^2}\,dx = 1$, luego $f \in L_2(\mathbb{R}) \setminus L_1(\mathbb{R})$.
+\item[(b)] $f(x) = \frac{1}{2\sqrt{1-x}}\chi_{[0,1)}(x)$: $\int_{\mathbb{R}} f(x)\,dx = \int_0^1 \frac{1}{2\sqrt{1-x}}\,dx = \left[-\sqrt{1-x}\right]_0^1 = 1$ y $\int_{\mathbb{R}} |f(x)|^2\,dx = \int_0^1 \frac{1}{4(1-x)}\,dx = \infty$, luego $f \in L_1(\mathbb{R}) \setminus L_2(\mathbb{R})$.
+\end{enumerate}
+\end{enumerate}
+\end{ejemplo}
+
+% REVISAR: la foto empieza en «Entonces L_p(T) ⊂ L_1(T)»; el apartado (1) se ha completado con la Proposición 2.12. Puede faltar el principio de esta página.
+
+\subsection{Coeficientes y transformada de Fourier en grupos}
+
+\textbf{Coeficientes de Fourier.} Si $f \in L_1(\mathbb{T})$ y $n \in \mathbb{Z}$,
+\[
+\hat{f}(n) = \int_{-\pi}^{\pi} f(t)e^{-int}\,\frac{dt}{2\pi} = \int_{-\pi}^{\pi} f(e^{it})e^{-int}\,\frac{dt}{2\pi} = \int_{\mathbb{T}} f(z)z^{-n}\,\frac{dz}{2\pi}.
+\]
+Tengo $(\hat{f}(n))_{n\in\mathbb{Z}}$, es decir, $\hat{f}: \mathbb{Z} \to \mathbb{C}$, que cumple $\lim_{|n|\to\infty} \hat{f}(n) = 0$: $L_1(\mathbb{T}) \to C_0(\mathbb{Z})$, $f \mapsto \hat{f}$.
+
+\textbf{Transformada de Fourier.} Si $f \in L_1(\mathbb{R})$ y $\xi \in \mathbb{R}$, $\hat{f}(\xi) = \int_{\mathbb{R}} f(x)e^{-i\xi x}\,dx$; $\hat{f}: \mathbb{R} \to \mathbb{C}$ es continua y $\lim_{|\xi|\to\infty} \hat{f}(\xi) = 0$: $\wedge: L_1(\mathbb{R}) \to C_0(\mathbb{R})$, $f \mapsto \hat{f}$.
+
+Lo que tienen en común:
+\begin{enumerate}
+\item[(1)] $(\mathbb{T}, \cdot)$ es un grupo abeliano con una topología para la que $(z, w) \mapsto zw^{-1}$ es continua; es compacto.
+\item[(2)] $(\mathbb{R}, +)$ es un grupo abeliano con una topología para la que $(x, y) \mapsto x - y$ es continua; es localmente compacto.
+\item[(3)] En general: un grupo $G$ abeliano, con una topología, localmente compacto. Hay una medida (integral de Haar): si $f: G \to \mathbb{C}$, $\int_G f(g)\,dg$, y con ella $L_1(G)$. Por ejemplo, para $G = \mathbb{T}$ la integral de Haar es $\int f(z)\frac{dz}{2\pi}$, y para $G = \mathbb{R}$, la de Lebesgue.
+\end{enumerate}
+
+\begin{definicion}{Grupo dual}{grupo_dual}
+Si $G$ es un grupo topológico,
+\[
+\hat{G} = \{\gamma: G \to \mathbb{T} \;/\; \gamma \text{ homomorfismo de grupos continuo}\}.
+\]
+\end{definicion}
+
+\begin{ejemplo}{Duales de $\mathbb{T}$ y $\mathbb{R}$}{ej_duales}
+\begin{enumerate}
+\item[(1)] $G = \mathbb{T}$. Para $n \in \mathbb{Z}$ definimos $\gamma_n: G \to \mathbb{T}$, $z \mapsto z^n$. Es un homomorfismo, $\gamma_n(zw) = (zw)^n = z^nw^n = \gamma_n(z)\gamma_n(w)$, y es continuo, luego $\gamma_n \in \hat{\mathbb{T}}$ para todo $n \in \mathbb{Z}$. Son los únicos que hay: $\hat{\mathbb{T}} = \{\gamma_n : n \in \mathbb{Z}\} \cong \mathbb{Z}$.
+\item[(2)] $G = \mathbb{R}$. Para $\xi \in \mathbb{R}$, $\gamma_\xi: \mathbb{R} \to \mathbb{T}$, $\gamma_\xi(x) = e^{i\xi x}$. Como $\gamma_\xi(x+y) = e^{i\xi(x+y)} = e^{i\xi x}e^{i\xi y} = \gamma_\xi(x)\gamma_\xi(y)$, es un homomorfismo de grupos y es continuo: $\gamma_\xi \in \hat{\mathbb{R}}$ para todo $\xi \in \mathbb{R}$ (y son los únicos). $\hat{\mathbb{R}} = \{\gamma_\xi : \xi \in \mathbb{R}\} \cong \mathbb{R}$.
+\end{enumerate}
+\end{ejemplo}
+
+\begin{definicion}{Transformada de Fourier en un grupo}{tf_grupo}
+Sea $G$ un grupo abeliano localmente compacto. Para cada $f \in L_1(G)$ y $\gamma \in \hat{G}$ definimos la transformada de Fourier
+\[
+\hat{f}(\gamma) = \int_G f(g)\overline{\gamma(g)}\,dg.
+\]
+Así, $\wedge: L_1(G) \to C_0(\hat{G})$, $f \mapsto \hat{f}: \hat{G} \to \mathbb{C}$, donde $C_0(\hat{G}) = \{h: \hat{G} \to \mathbb{C} \;/\; \lim h(\gamma) = 0\}$, es decir, para todo $\varepsilon > 0$ existe $K \subseteq \hat{G}$ compacto con $|h(\gamma)| < \varepsilon$ para todo $\gamma \in \hat{G} \setminus K$.
+\end{definicion}
+
+% Cambio respecto al papel: allí pone f̂: Ĝ → G (debe ser → C).
+
+\subsection{Convolución en $\mathbb{R}$}
+
+Tenemos $\mathcal{F}: L_1(\mathbb{R}) \to C_0(\mathbb{R})$, $f \mapsto \hat{f}$, \emph{no} sobreyectiva: si $g(x) = \frac{1}{\log x}$ para $x \ge e$ y $g(x) = \frac{x}{e}$ para $0 \le x < e$, y $h(x) = g(x)$ si $x \ge 0$, $h(x) = -g(-x)$ si $x < 0$, entonces $h \in C_0(\mathbb{R})$ pero no existe $f \in L_1$ con $h = \hat{f}$ (\cref{obs:obs_f_l1_c0}).
+
+\textbf{Pregunta:} ¿cuándo puedo volver? Si conozco $\hat{f}$, ¿cómo/cuándo puedo recuperar $f$? $\to$ Convolución.
+
+\begin{definicion}{Convolución en $\mathbb{R}$}{convolucion_r}
+Si $f, g \in L_1(\mathbb{R})$ se define
+\[
+(f * g)(x) = \int_{\mathbb{R}} f(x - y)g(y)\,dy.
+\]
+Esto puede no estar definido para todo $x \in \mathbb{R}$, pero sí para casi todo $x \in \mathbb{R}$.
+\end{definicion}
+
+\begin{ejemplo}{Convolución con $\chi_{[-1/2,1/2]}$}{ej_conv_chi}
+Sea $g(x) = \chi_{[-\frac12,\frac12]}(x)$. Con el cambio $x - y = u$ ($dy = -du$; $y = -\frac12 \Rightarrow u = x + \frac12$, $y = \frac12 \Rightarrow u = x - \frac12$):
+\[
+(f * \chi_{[-\frac12,\frac12]})(x) = \int_{\mathbb{R}} f(x-y)\chi_{[-\frac12,\frac12]}(y)\,dy = \int_{-1/2}^{1/2} f(x-y)\,dy = \int_{x-\frac12}^{x+\frac12} f(u)\,du,
+\]
+el promedio de $f$ alrededor de $x$.
+\end{ejemplo}
+
+\begin{proposicion}{Proposición 2.13}{prop_2_13}
+Sean $f, g \in L_1(\mathbb{R})$. Entonces:
+\begin{enumerate}
+\item[(1)] $(f * g)(x)$ está bien definida para casi todo $x \in \mathbb{R}$;
+\item[(2)] $f * g \in L_1(\mathbb{R})$;
+\item[(3)] $\|f * g\|_1 \le \|f\|_1\|g\|_1$.
+\end{enumerate}
+\end{proposicion}
+
+% REVISAR: el enunciado de la Proposición 2.13 no está en el papel; se ha reconstruido a partir de la demostración.
+
+\begin{proof}
+Quiero $f * g$ bien definida. Tomo $F: \mathbb{R} \times \mathbb{R} \to \mathbb{C}$, $(x, y) \mapsto f(x)g(y)$, medible e integrable (Fubini). Defino el difeomorfismo (biyectivo, derivable, con inversa derivable)
+\[
+\Phi: \mathbb{R} \times \mathbb{R} \to \mathbb{R} \times \mathbb{R}, \quad (s, t) \mapsto (s - t, t), \qquad |D\Phi(s, t)| = \begin{vmatrix} \frac{\partial\Phi_1}{\partial s} & \frac{\partial\Phi_1}{\partial t} \\ \frac{\partial\Phi_2}{\partial s} & \frac{\partial\Phi_2}{\partial t} \end{vmatrix} = \begin{vmatrix} 1 & -1 \\ 0 & 1 \end{vmatrix} = 1.
+\]
+Entonces $G(x, y) = F \circ \Phi \in L_1(\mathbb{R} \times \mathbb{R})$, con $G(x, y) = F(\Phi(x, y)) = F(x - y, y) = f(x - y)g(y)$, y además, por el cambio de variable,
+\[
+\int_{\mathbb{R}^2} |G(x, y)|\,d(x, y) = \int_{\mathbb{R}^2} |F(u, v)|\,d(u, v), \qquad \int_{\mathbb{R}^2} f(x - y)g(y)\,d(x, y) = \int_{\mathbb{R}^2} f(u)g(v)\,d(u, v).
+\]
+Por Fubini, existe $E \subseteq \mathbb{R}$ nulo tal que $\int_{\mathbb{R}} f(x - y)g(y)\,dy$ existe para todo $x \in \mathbb{R} \setminus E$, es decir, $(f * g)(x)$ está bien definida para todo $x \in \mathbb{R} \setminus E$. Además, la aplicación $\mathbb{R} \setminus E \to \mathbb{C}$, $x \mapsto \int_{\mathbb{R}} f(x - y)g(y)\,dy$ es integrable, luego $f * g \in L_1(\mathbb{R})$.
+
+(3)
+\begin{align*}
+\|f * g\|_1 &= \int_{\mathbb{R}} |(f * g)(x)|\,dx = \int_{\mathbb{R}} \left|\int_{\mathbb{R}} f(x - y)g(y)\,dy\right|dx \le \int_{\mathbb{R}}\left(\int_{\mathbb{R}} |f(x - y)||g(y)|\,dy\right)dx \\
+&= \int_{\mathbb{R}}\int_{\mathbb{R}} |f(u)||g(v)|\,du\,dv = \left(\int_{\mathbb{R}} |f(u)|\,du\right)\left(\int_{\mathbb{R}} |g(v)|\,dv\right) = \|f\|_1\|g\|_1. \qedhere
+\end{align*}
+\end{proof}
+
+% Cambio respecto al papel: allí F(x,y) = f(x)·g(x); se ha escrito g(y).
+
+\begin{proposicion}{Proposición 2.14}{prop_2_14}
+$(L_1(\mathbb{R}), +, *)$ es un álgebra:
+\begin{enumerate}
+\item[(1)] es un álgebra conmutativa;
+\item[(2)--(4)] \dots
+\item[(5)] es un álgebra de Banach.
+\end{enumerate}
+\end{proposicion}
+
+% REVISAR: los apartados (2)–(4) no se detallan en el papel («(2)(3)(4) (L_1(R),+,*) álgebra»); tampoco hay demostración.
+
+\begin{observacion}{La convolución no tiene unidad}{obs_conv_sin_unidad}
+No existe $u \in L_1(\mathbb{R})$ tal que $u * f = f$ para toda $f \in L_1(\mathbb{R})$. (Se ve el jueves.)
+\end{observacion}
