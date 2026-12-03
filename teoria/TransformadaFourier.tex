@@ -629,3 +629,156 @@ $(L_1(\mathbb{R}), +, *)$ es un álgebra:
 \begin{observacion}{La convolución no tiene unidad}{obs_conv_sin_unidad}
 No existe $u \in L_1(\mathbb{R})$ tal que $u * f = f$ para toda $f \in L_1(\mathbb{R})$. (Se ve el jueves.)
 \end{observacion}
+
+\textbf{19/11/2026}
+
+\begin{proposicion}{Transformada de una convolución}{prop_tf_convolucion}
+Si $f, g \in L_1(\mathbb{R})$, entonces $\widehat{f * g} = \hat{f}\cdot\hat{g}$.
+\end{proposicion}
+
+\begin{proof}
+Por Fubini y el cambio $u = x - y$ ($du = dx$):
+\begin{align*}
+\widehat{f * g}(\xi) &= \int_{\mathbb{R}} (f * g)(x)e^{-i\xi x}\,dx = \int_{\mathbb{R}}\left(\int_{\mathbb{R}} f(x-y)g(y)\,dy\right)e^{-i\xi x}\,dx = \int_{\mathbb{R}}\left(\int_{\mathbb{R}} f(x-y)g(y)e^{-i\xi x}\,dx\right)dy \\
+&= \int_{\mathbb{R}}\left(\int_{\mathbb{R}} f(x-y)e^{-i\xi(x-y)}\,dx\right)g(y)e^{-i\xi y}\,dy = \left(\int_{\mathbb{R}} f(u)e^{-i\xi u}\,du\right)\left(\int_{\mathbb{R}} g(y)e^{-i\xi y}\,dy\right) = \hat{f}(\xi)\hat{g}(\xi). \qedhere
+\end{align*}
+\end{proof}
+
+% REVISAR: la proposición no lleva número en el papel (¿2.15?).
+
+\begin{observacion}{$*$ no tiene unidad}{obs_sin_unidad_dem}
+Supongamos que existe $u \in L_1(\mathbb{R})$ con $u * f = f$ para toda $f \in L_1$. Entonces $u * u = u$, y por la \cref{prop:prop_tf_convolucion} $\hat{u}\cdot\hat{u} = \hat{u}$: para cada $\xi \in \mathbb{R}$, $\hat{u}(\xi)^2 = \hat{u}(\xi)$, luego $\hat{u}(\xi) = 0$ o $\hat{u}(\xi) = 1$. Como $\hat{u}$ es continua, $\hat{u}(\xi) = 0$ para todo $\xi$ o $\hat{u}(\xi) = 1$ para todo $\xi$.
+\begin{itemize}
+\item $\hat{u}(\xi) = 1$ para todo $\xi \in \mathbb{R}$ no puede ser, porque $\lim_{|\xi|\to\infty} \hat{u}(\xi) = 0$ (\cref{prop:prop_2_2}).
+\item Si $\hat{u}(\xi) = 0$ para todo $\xi$: para toda $f \in L_1$, $f * u = f \Rightarrow \hat{f}\hat{u} = \hat{f} \Rightarrow 0 = \hat{f} \Rightarrow f = 0$, para toda $f$. Contradicción.
+\end{itemize}
+\end{observacion}
+
+% REVISAR: el último paso (f̂ = 0 ⇒ f = 0) usa la inyectividad de F, que en la clase del 05/11 se dejó para más adelante.
+
+\textbf{Pregunta:} si $f, g \notin L_1$ (si están en otros espacios), ¿puedo hacer $f * g$? ¿En qué espacio está $f * g$?
+
+\subsection{Soporte, $C_0$, $C_{00}$ y traslaciones}
+
+\begin{definicion}{Soporte}{soporte}
+Dada $f: \mathbb{R} \to \mathbb{C}$ se define su \textbf{soporte} como $\operatorname{sop} f = \operatorname{supp} f = \overline{\{x \in \mathbb{R} : f(x) \ne 0\}}$.
+\end{definicion}
+
+\begin{definicion}{Los espacios $C_0(\mathbb{R})$ y $C_{00}(\mathbb{R})$}{c0_c00}
+\[
+C_0(\mathbb{R}) = \left\{f: \mathbb{R} \to \mathbb{C} \;/\; f \text{ continua},\ \lim_{|x|\to\infty} f(x) = 0\right\}, \qquad
+C_{00}(\mathbb{R}) = \{f: \mathbb{R} \to \mathbb{C} \;/\; f \text{ continua},\ \operatorname{sop} f \text{ compacto}\}.
+\]
+\end{definicion}
+
+\begin{proposicion}{Densidad de $C_{00}$ en $L_p$}{prop_c00_denso}
+Para todo $1 \le p < \infty$, $C_{00}(\mathbb{R})$ es denso en $L_p(\mathbb{R})$: para toda $f \in L_p$ y todo $\varepsilon > 0$ existe $g \in C_{00}(\mathbb{R})$ con $\|f - g\|_p < \varepsilon$.
+\end{proposicion}
+
+% Sin demostración en clase.
+
+\begin{definicion}{Traslación}{traslacion}
+Dada $f: \mathbb{R} \to \mathbb{C}$ y $x \in \mathbb{R}$ fijo, definimos $f_x: \mathbb{R} \to \mathbb{C}$, $f_x(y) = f(x + y)$.
+\end{definicion}
+
+\begin{observacion}{Traslación en $L_p$}{obs_traslacion_lp}
+Si $f \in L_p(\mathbb{R})$, entonces $f_x \in L_p(\mathbb{R})$ para todo $x$ y $\|f_x\|_p = \|f\|_p$ (cambio de variable).
+\end{observacion}
+
+\begin{proposicion}{Lema (continuidad de las traslaciones)}{lema_traslacion}
+Sea $f \in L_p(\mathbb{R})$, $1 \le p < \infty$. Entonces, para todo $\varepsilon > 0$ existe $\delta > 0$ tal que $|x_1 - x_2| < \delta \Rightarrow \|f_{x_1} - f_{x_2}\|_p < \varepsilon$. Es decir, la aplicación $\mathbb{R} \to L_p(\mathbb{R})$, $x \mapsto f_x$, es uniformemente continua.
+\end{proposicion}
+
+\begin{proof}
+\textit{Caso 1:} $f \in C_{00}(\mathbb{R})$, así que existe $k > 0$ con $\operatorname{sop} f \subseteq [-k, k]$.
+
+\textit{Hecho:} $f$ es uniformemente continua en $\mathbb{R}$ (ejercicio): $\forall\varepsilon > 0\ \exists\delta > 0 \;/\; |x - y| < \delta \Rightarrow |f(x) - f(y)| < \varepsilon$.
+
+Dado $\varepsilon$, elijo $\delta$ tal que $|x_1 - x_2| < \delta \Rightarrow |f(x_1) - f(x_2)| < \frac{\varepsilon}{(2k+2)^{1/p}}$. Fijamos $x \in \mathbb{R}$ y tomamos $0 < h < \min\{\delta, 1\}$. Quiero $\|f_{x+h} - f_x\|_p < \varepsilon$:
+\[
+\|f_{x+h} - f_x\|_p = \left(\int_{\mathbb{R}} |f_{x+h}(y) - f_x(y)|^p\,dy\right)^{1/p} = \left(\int_{\mathbb{R}} |f(y + x + h) - f(y + x)|^p\,dy\right)^{1/p} = (\ast).
+\]
+Como $\operatorname{sop} f \subseteq [-k, k]$, si $f(x + y) \ne 0$ entonces $-k \le x + y \le k$, es decir, $-k - x \le y \le k - x$: $\operatorname{sop} f_x \subseteq [-k - x, k - x]$. Igualmente $\operatorname{sop} f_{x+h} \subseteq [-k - x - h, k - x - h] \subseteq [-k - x - 1, k - x]$ (pues $0 < h < 1$). Es decir, si $y \notin [-k - x - 1, k - x]$, el integrando es cero, y
+\[
+(\ast) = \left(\int_{[-k-x-1,\,k-x]} |f(\underbrace{x + y + h}_{x_1}) - f(\underbrace{x + y}_{x_2})|^p\,dy\right)^{1/p} \le \left(\int_{[-k-x-1,\,k-x]} \left(\frac{\varepsilon}{(2k+2)^{1/p}}\right)^p dy\right)^{1/p} \le \frac{\varepsilon}{(2k+2)^{1/p}}(2k+2)^{1/p} = \varepsilon,
+\]
+ya que $|x_1 - x_2| = |x + y + h - (x + y)| = |h| < \delta$, luego $|f(x_1) - f(x_2)| < \frac{\varepsilon}{(2k+2)^{1/p}}$.
+
+\textit{Caso 2:} $f \in L_p(\mathbb{R})$ cualquiera. Elijo $h \in C_{00}(\mathbb{R})$ con $\|f - h\|_p < \frac{\varepsilon}{3}$ (\cref{prop:prop_c00_denso}). Por el caso anterior, existe $\delta$ tal que $|x_1 - x_2| < \delta \Rightarrow \|h_{x_1} - h_{x_2}\|_p < \frac{\varepsilon}{3}$. Entonces
+\[
+\|f_{x_1} - f_{x_2}\|_p = \|f_{x_1} - h_{x_1} + h_{x_1} - h_{x_2} + h_{x_2} - f_{x_2}\|_p \le \underbrace{\|f_{x_1} - h_{x_1}\|_p}_{\|f-h\|_p < \varepsilon/3} + \underbrace{\|h_{x_1} - h_{x_2}\|_p}_{<\varepsilon/3} + \underbrace{\|h_{x_2} - f_{x_2}\|_p}_{\|f-h\|_p < \varepsilon/3} < \varepsilon,
+\]
+pues, con el cambio $x_1 + y = u$, $\|f_{x_1} - h_{x_1}\|_p = \left(\int_{\mathbb{R}} |f(x_1 + y) - h(x_1 + y)|^p\,dy\right)^{1/p} = \left(\int_{\mathbb{R}} |f(u) - h(u)|^p\,du\right)^{1/p} = \|f - h\|_p$.
+\end{proof}
+
+% Cambio respecto al papel: allí el intervalo de integración es [−k−x−1, −x+k] y la longitud se acota por 2k+2; se ha mantenido. Solo se toma h > 0 (el caso h < 0 es simétrico).
+
+\subsection{Convolución con funciones acotadas y con $C_0$}
+
+\begin{teorema}{Convolución con una función acotada}{thm_conv_acotada}
+Si $f \in L_1(\mathbb{R})$ y $g: \mathbb{R} \to \mathbb{C}$ es acotada (medible), entonces existe $f * g$ y además es acotada y uniformemente continua, con $\|f * g\|_\infty \le \|f\|_1\|g\|_\infty$.
+\end{teorema}
+
+\begin{proof}
+(1) Comprobamos que existe $f * g$. Quiero que para todo $x$, $y \mapsto \underbrace{f(x - y)g(y)}_{h_x(y)}$ sea integrable. La función $h_x: \mathbb{R} \to \mathbb{C}$ es medible, y voy a usar que si $h$ es medible, $\varphi$ integrable y $|h(x)| \le \varphi(x)$ para todo $x$, entonces $\int |h| \le \int \varphi$. Como
+\[
+|h_x(y)| = |f(x - y)||g(y)| \le \underbrace{|f(x - y)|\|g\|_\infty}_{\text{integrable}},
+\]
+$|h_x|$ es integrable y $\int_{\mathbb{R}} |h_x(y)|\,dy \le \int_{\mathbb{R}} |f(x - y)|\|g\|_\infty\,dy$. Entonces existe $\int_{\mathbb{R}} f(x - y)g(y)\,dy$. Además
+\[
+|(f * g)(x)| \le \int_{\mathbb{R}} |f(x - y)g(y)|\,dy \le \|g\|_\infty\left(\int_{\mathbb{R}} |f(x - y)|\,dy\right) = \|g\|_\infty\int_{\mathbb{R}} |f(u)|\,du = \|g\|_\infty\|f\|_1.
+\]
+
+(2) Veamos que $f * g$ es uniformemente continua. Tomo $\varepsilon > 0$ y, por el \cref{prop:lema_traslacion} (con $p = 1$), elijo $\delta > 0$ tal que $|x_1 - x_2| < \delta \Rightarrow \|f_{x_1} - f_{x_2}\|_1 < \frac{\varepsilon}{\|g\|_\infty}$. Con esto, si $|x_1 - x_2| < \delta$,
+\begin{align*}
+|(f * g)(x_1) - (f * g)(x_2)| &= \left|\int_{\mathbb{R}} \left(f(x_1 - y)g(y) - f(x_2 - y)g(y)\right)dy\right| \le \int_{\mathbb{R}} |f(x_1 - y) - f(x_2 - y)||g(y)|\,dy \\
+&\le \|g\|_\infty\int_{\mathbb{R}} |f_{x_1}(-y) - f_{x_2}(-y)|\,dy = \|g\|_\infty\int_{\mathbb{R}} |f_{x_1}(u) - f_{x_2}(u)|\,du = \|g\|_\infty\|f_{x_1} - f_{x_2}\|_1 \le \|g\|_\infty\frac{\varepsilon}{\|g\|_\infty} = \varepsilon. \qedhere
+\end{align*}
+\end{proof}
+
+% REVISAR: el teorema no lleva número en el papel. En (2) se supone ‖g‖_∞ ≠ 0 (si g = 0 a.e. es trivial).
+
+\begin{proposicion}{Convolución en $C_{00}$}{prop_conv_c00}
+Si $f, g \in C_{00}(\mathbb{R})$, entonces $f * g$ existe y $f * g \in C_{00}(\mathbb{R})$.
+\end{proposicion}
+
+\begin{proof}
+$f \in C_{00}(\mathbb{R}) \Rightarrow f \in L_1(\mathbb{R})$, y $g \in C_{00}(\mathbb{R}) \Rightarrow g$ acotada. Por el \cref{thm:thm_conv_acotada}, $f * g$ existe y es continua. Falta ver que $\operatorname{sop}(f * g)$ es compacto.
+
+Supongamos $\operatorname{sop}(f) \subseteq [-k_1, k_1]$ y $\operatorname{sop}(g) \subseteq [-k_2, k_2]$; veamos que $\operatorname{sop}(f * g) \subseteq [-(k_1 + k_2), k_1 + k_2]$. Tengo que ver que $x \notin [-(k_1 + k_2), k_1 + k_2] \Rightarrow (f * g)(x) = 0$.
+
+(a) Supongamos $x > k_1 + k_2$. Como $g(y) = 0$ para $y \notin [-k_2, k_2]$,
+\[
+(f * g)(x) = \int_{\mathbb{R}} f(x - y)g(y)\,dy = \int_{-k_2}^{k_2} f(x - y)g(y)\,dy = 0,
+\]
+pues si $-k_2 \le y \le k_2$, $x - y > (k_1 + k_2) - k_2 = k_1$, luego $x - y \notin [-k_1, k_1]$ y $f(x - y) = 0$.
+
+(b) Con $x < -(k_1 + k_2)$: análogo.
+\end{proof}
+
+% Cambio respecto al papel: en (b) pone «x < k_1+k_2» (es x < −(k_1+k_2)); en el soporte de g, «[k_2, k_2]».
+
+\begin{observacion}{Aproximación por $C_{00}$ en $\|\cdot\|_\infty$}{obs_c00_denso_c0}
+Si $f \in C_0(\mathbb{R})$ y $\varepsilon > 0$, entonces existe $g \in C_{00}(\mathbb{R})$ con $\|f - g\|_\infty < \varepsilon$. (Idea: truncar.)
+\end{observacion}
+
+\begin{teorema}{Convolución de $L_1$ con $C_0$}{thm_conv_c0}
+Si $f \in L_1(\mathbb{R})$ y $g \in C_0(\mathbb{R})$, entonces $f * g \in C_0(\mathbb{R})$.
+\end{teorema}
+
+\begin{proof}
+Que $f * g$ está bien definida y es uniformemente continua ya lo sabemos (\cref{thm:thm_conv_acotada}, porque $g$ es acotada). Queda ver que $\lim_{|x|\to\infty} (f * g)(x) = 0$: dado $\varepsilon > 0$, existe $R > 0$ tal que $|x| > R \Rightarrow |(f * g)(x)| < \varepsilon$.
+
+Si $f_0, g_0 \in C_{00}(\mathbb{R})$, tengo
+\[
+|(f * g)(x)| = |(f * g)(x) - (f_0 * g_0)(x) + (f_0 * g_0)(x)| \le \|(f * g) - (f_0 * g_0)\|_\infty + |(f_0 * g_0)(x)|,
+\]
+y, por el \cref{thm:thm_conv_acotada},
+\begin{align*}
+\|(f * g) - (f_0 * g_0)\|_\infty &= \|(f * g) - (f_0 * g) + (f_0 * g) - (f_0 * g_0)\|_\infty = \|(f - f_0) * g + f_0 * (g - g_0)\|_\infty \\
+&\le \|(f - f_0) * g\|_\infty + \|f_0 * (g - g_0)\|_\infty \le \|f - f_0\|_1\|g\|_\infty + \|f_0\|_1\|g - g_0\|_\infty.
+\end{align*}
+Dado $\varepsilon > 0$, elijo $f_0, g_0 \in C_{00}(\mathbb{R})$ con $\|f - f_0\|_1 < \frac{\varepsilon}{2\|g\|_\infty}$ (\cref{prop:prop_c00_denso}) y $\|g - g_0\|_\infty < \frac{\varepsilon}{2\|f_0\|_1}$ (\cref{obs:obs_c00_denso_c0}). Entonces $|(f * g)(x)| < \varepsilon + |(f_0 * g_0)(x)|$ para todo $x \in \mathbb{R}$. Sabemos que $f_0 * g_0 \in C_{00}(\mathbb{R})$ (\cref{prop:prop_conv_c00}), es decir, $\operatorname{sop}(f_0 * g_0) \subseteq [-R, R]$ para algún $R$. Si $|x| > R$, $(f_0 * g_0)(x) = 0$ y entonces $|(f * g)(x)| < \varepsilon$.
+\end{proof}
+
+% Cambio respecto al papel: en la última cota pone ‖f‖_1 en lugar de ‖f_0‖_1; en la elección de g_0 sí usa ‖f_0‖_1.
