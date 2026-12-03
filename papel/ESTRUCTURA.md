@@ -18,6 +18,13 @@ Fuentes: fotos de papel en `papel/AAAA-MM-DD/` (los escaneos de WhatsApp están 
 | 20/10 | 3 v2 | 1.14–1.15 | Demostración 1.20, Teoremas 1.21–1.24, Teorema 1.30 (incompleto) |
 | ¿22/10? | `teorema_1_33.pdf` | 1.16 | Notación del s.o.n., Teorema 1.33 con demostración |
 
+### Transformada de Fourier (`teoria/TransformadaFourier.tex`)
+
+| Día | Fotos | Sección | Contenido |
+|---|---|---|---|
+| 19/11 | 4 (págs. 0–5) | — (sin pasar) | Convolución en $L_1(\mathbb R)$, $\widehat{f*g}=\hat f\,\hat g$, $*$ no tiene unidad; soporte, $C_0$, $C_{00}$, densidad de $C_{00}$ en $L_p$, traslaciones y su continuidad en $L_p$; $f\in L_1$, $g$ acotada $\Rightarrow f*g$ unif. continua; $f,g\in C_{00}\Rightarrow f*g\in C_{00}$; $f\in L_1$, $g\in C_0\Rightarrow f*g\in C_0$ |
+| 26/11 | 4 (págs. 0–5) | — (sin pasar) | $f*g$ con $f\in L_p$, $g\in L_q$ (Young), Teorema 2.23 (derivada de $f*g$), aproximaciones de la unidad (def. y ejemplos: $\lambda f(\lambda x)$, funciones $C^\infty$ de soporte compacto, Poisson, Gauss–Weierstraß), Teorema 2.24 con demostración (el autor anota «creo que me falta un trozo») |
+
 Las fechas en negrita (`\textbf{dd/mm/aa}`) marcan en el LaTeX dónde empieza cada clase.
 
 ## Sacado solo de AF_1 (sin apuntes de clase)
