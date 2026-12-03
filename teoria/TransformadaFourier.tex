@@ -1,1 +1,1296 @@
-\section{Transformada de Fourier}
+\portadaseccion{Transformada de Fourier}
+
+\subsection{Motivación}
+
+\textbf{29/10/2026}
+
+Hemos visto: si $f: \mathbb{R} \to \mathbb{C}$ es $2\pi$-periódica,
+\begin{itemize}
+\item sus coeficientes de Fourier son $\hat{f}(n) = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(t)e^{-int}\,dt$;
+\item su serie $\sum_{n\in\mathbb{Z}} \hat{f}(n)e^{int} \sim f$ ``representa a $f$''.
+\end{itemize}
+
+\textbf{Pregunta:} ¿y si $f$ \underline{no} es periódica?
+
+Sea $f: \mathbb{R} \to \mathbb{C}$ no periódica. Fijo $\ell > 0$, tomo la restricción de $f$ a $[-\ell, \ell]$ y considero su extensión $2\ell$-periódica (y su serie de Fourier).
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm, height=5cm,
+    axis lines=middle,
+    xmin=-9.5, xmax=9.5, ymin=-0.4, ymax=1.7,
+    xlabel={$x$}, ylabel={},
+    xtick={-3,3}, xticklabels={$-\ell$, $\ell$},
+    ytick=\empty,
+    samples=120,
+    axis on top,
+    legend columns=2,
+    legend style={at={(0.5,-0.12)}, anchor=north, draw=gray!50, fill=gray!5, font=\small, /tikz/every even column/.append style={column sep=0.6cm}}
+]
+    % Franja [-l, l]
+    \fill[teal!10] (axis cs:-3,-0.4) rectangle (axis cs:3,1.7);
+    % f no periódica
+    \addplot[thick, purple!80!black, domain=-9.5:9.5] {exp(-x^2/12)*(1+0.5*sin(deg(1.3*x))) + 0.04*x};
+    \addlegendentry{$f$}
+    % Extensión 2l-periódica de f|[-l,l]
+    \addplot[very thick, teal, domain=-3:3] {exp(-x^2/12)*(1+0.5*sin(deg(1.3*x))) + 0.04*x};
+    \addlegendentry{extensión $2\ell$-periódica}
+    \addplot[very thick, teal, dashed, domain=3:9, forget plot] {exp(-(x-6)^2/12)*(1+0.5*sin(deg(1.3*(x-6)))) + 0.04*(x-6)};
+    \addplot[very thick, teal, dashed, domain=-9:-3, forget plot] {exp(-(x+6)^2/12)*(1+0.5*sin(deg(1.3*(x+6)))) + 0.04*(x+6)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+Para $x \in [-\ell, \ell]$,
+\[
+f(x) = \sum_{n\in\mathbb{Z}} \left(\frac{1}{2\ell}\int_{-\ell}^{\ell} f(t)e^{-i\frac{\pi}{\ell}nt}\,dt\right)e^{i\frac{\pi}{\ell}nx}. \tag{$\ast$}
+\]
+Llamo
+\[
+h(\xi) = \left(\int_{-\ell}^{\ell} f(t)e^{-2\pi i\xi t}\,dt\right)e^{2\pi i\xi x}, \qquad \xi_n = \frac{n}{2\ell},
+\]
+de modo que $h(\xi_n) = \left(\int_{-\ell}^{\ell} f(t)e^{-i\pi\frac{n}{\ell}t}\,dt\right)e^{i\pi\frac{n}{\ell}x}$ y $\xi_{n+1} - \xi_n = \frac{1}{2\ell}$. Entonces
+\[
+(\ast) = \sum_{n\in\mathbb{Z}} (\xi_{n+1} - \xi_n)\,h(\xi_n) \xrightarrow[\ell\to\infty]{} \int_{-\infty}^{\infty} \left(\int_{-\infty}^{\infty} f(t)e^{-2\pi i\xi t}\,dt\right)e^{2\pi i\xi x}\,d\xi.
+\]
+Esto tiene ``trampas'' (no es riguroso), pero sugiere definir la transformada de Fourier.
+
+% Cambios respecto al papel: allí pone ξ_n − ξ_{n+1} = 1/(2ℓ) (signo cambiado), y en el límite e^{2πiξt} (sin el signo menos) y dx en lugar de dξ. Se ha escrito la versión coherente.
+
+\subsection{Definición y primeros ejemplos}
+
+\textbf{03/11/2026}
+
+Tenemos $f: \mathbb{R} \to \mathbb{C}$ y
+\[
+L_1(\mathbb{R}) = \Big\{f: \mathbb{R} \to \mathbb{C} \;/\; \underbrace{\int_{\mathbb{R}} |f(x)|\,dx}_{\text{integral de Lebesgue}} \text{ existe}\Big\}.
+\]
+
+\begin{definicion}{Transformada de Fourier}{transformada_fourier}
+Dada $f \in L_1(\mathbb{R})$, se define la \textbf{transformada de Fourier} de $f$ como la función $\hat{f} = \mathcal{F}(f): \mathbb{R} \to \mathbb{C}$ dada por
+\[
+\hat{f}(\xi) = \mathcal{F}(f)(\xi) = \int_{\mathbb{R}} f(x)e^{-i\xi x}\,dx.
+\]
+\end{definicion}
+
+\begin{nota}{Otras definiciones}{nota_otras_def_tf}
+Según el texto, la transformada se define de otras maneras, por ejemplo $\hat{f}(\xi) = \int_{\mathbb{R}}f(x)e^{-2\pi i\xi x}\,dx$ o $\hat{f}(\xi) = \frac{1}{\sqrt{2\pi}}\int_{\mathbb{R}}f(x)e^{-i\xi x}\,dx$ (AF\_2\_1, diapositiva 1). En la motivación del 29/10 salía la primera.
+\end{nota}
+
+\begin{nota}{Aviso}{nota_aviso_rn}
+Todo lo que vamos a hacer vale igual para funciones $f: \mathbb{R}^n \to \mathbb{C}$.
+
+\textbf{Objetivo:} intentar recuperar $f$ a partir de $\hat{f}$.
+\end{nota}
+
+\begin{observacion}{$\mathcal{F}(f)$ está bien definida y es acotada}{obs_tf_bien_definida}
+Para $\xi \in \mathbb{R}$ fijo, la función $x \mapsto f(x)e^{-i\xi x}$ es medible (producto de medibles). Además $|f(x)e^{-i\xi x}| \le |f(x)|$ y $f \in L_1(\mathbb{R})$, luego $[x \mapsto f(x)e^{-i\xi x}] \in L_1(\mathbb{R})$ para todo $\xi \in \mathbb{R}$. Además
+\[
+|\hat{f}(\xi)| = \left|\int_{\mathbb{R}} f(x)e^{-i\xi x}\,dx\right| \le \int_{\mathbb{R}} |f(x)e^{-i\xi x}|\,dx = \int_{\mathbb{R}} |f(x)|\,dx = \|f\|_1.
+\]
+Es decir, $\hat{f}$ es acotada y $\|\hat{f}\|_\infty = \sup_{\xi\in\mathbb{R}} |\hat{f}(\xi)| \le \|f\|_1$.
+\end{observacion}
+
+\textbf{Pregunta:} ¿será cierto que $\hat{f} \in L_1(\mathbb{R})$?
+
+\begin{ejemplo}{$f = \chi_{[-1,1]}$}{ej_tf_chi}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=7cm, height=4.2cm,
+    axis lines=middle,
+    xmin=-2.5, xmax=2.5, ymin=-0.3, ymax=1.5,
+    xlabel={$x$},
+    xtick={-1,1}, ytick=\empty,
+]
+    \node[left, font=\small] at (axis cs:-1,1) {$1$};
+    \node[above, font=\small] at (axis cs:1.6,1) {$\chi_{[-1,1]}$};
+    \addplot[very thick, teal] coordinates {(-2.5,0) (-1,0)};
+    \addplot[very thick, teal] coordinates {(-1,1) (1,1)};
+    \addplot[very thick, teal] coordinates {(1,0) (2.5,0)};
+    \addplot[dashed, gray] coordinates {(-1,0) (-1,1)};
+    \addplot[dashed, gray] coordinates {(1,0) (1,1)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\[
+\mathcal{F}(\chi_{[-1,1]})(\xi) = \hat{\chi}_{[-1,1]}(\xi) = \int_{\mathbb{R}} \chi_{[-1,1]}(x)e^{-i\xi x}\,dx = \int_{-1}^{1} e^{-i\xi x}\,dx.
+\]
+Diferenciamos dos casos.
+\begin{enumerate}
+\item $\xi = 0$: $\hat{\chi}_{[-1,1]}(0) = \int_{-1}^{1} 1\,dx = 2$.
+\item $\xi \ne 0$:
+\[
+\hat{\chi}_{[-1,1]}(\xi) = \int_{-1}^{1} e^{-i\xi x}\,dx = \frac{-1}{i\xi}\left[e^{-i\xi x}\right]_{x=-1}^{x=1} = \frac{-1}{i\xi}\left[e^{-i\xi} - e^{i\xi}\right] = \frac{2}{\xi}\left[\frac{e^{i\xi} - e^{-i\xi}}{2i}\right] = \frac{2}{\xi}\operatorname{sen}(\xi).
+\]
+\end{enumerate}
+Es decir,
+\[
+\hat{\chi}_{[-1,1]}(\xi) = \begin{cases} 2, & \xi = 0, \\ \dfrac{2\operatorname{sen}\xi}{\xi}, & \xi \ne 0, \end{cases} \qquad \hat{\chi}_{[-1,1]} \notin L_1(\mathbb{R}).
+\]
+Así que la respuesta a la pregunta es \emph{no}.
+
+% Figura añadida: no está en los apuntes de clase.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=11cm, height=5cm,
+    axis x line=bottom, axis y line=middle,
+    xmin=-21, xmax=21, ymin=-0.7, ymax=2.3,
+    xlabel={$\xi$}, xlabel style={at={(ticklabel* cs:1)}, anchor=west},
+    xtick={-6.2832,6.2832,-12.566,12.566,-18.850,18.850},
+    xticklabels={$-2\pi$,$2\pi$,$-4\pi$,$4\pi$,$-6\pi$,$6\pi$},
+    ytick={2}, yticklabel style={font=\small},
+    samples=400,
+    axis on top,
+    legend columns=2,
+    legend style={at={(0.5,-0.28)}, anchor=north, draw=gray!50, fill=gray!5, font=\small, /tikz/every even column/.append style={column sep=0.6cm}}
+]
+    \draw[gray!60] (axis cs:-21,0) -- (axis cs:21,0);
+    \addplot[thick, teal, domain=-21:21] {2*sin(deg(x))/x};
+    \addlegendentry{$\hat{\chi}_{[-1,1]}(\xi) = \frac{2\sin\xi}{\xi}$}
+    \addplot[dashed, gray, domain=1:21] {2/x};
+    \addlegendentry{$\pm\frac{2}{|\xi|}$}
+    \addplot[dashed, gray, domain=1:21, forget plot] {-2/x};
+    \addplot[dashed, gray, domain=-21:-1, forget plot] {-2/x};
+    \addplot[dashed, gray, domain=-21:-1, forget plot] {2/x};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+La transformada es continua y tiende a $0$ (como dirá la \cref{prop:prop_2_2}), pero lo hace como $\frac{1}{|\xi|}$, demasiado despacio: $\int_{\mathbb{R}}\big|\frac{2\operatorname{sen}\xi}{\xi}\big|\,d\xi = \infty$.
+\end{ejemplo}
+
+% Cambio respecto al papel: allí pone «χ_[-1,1] ∉ L_1(R)»; por el contexto es la transformada la que no está en L_1.
+
+\begin{ejemplo}{$f(x) = e^{-|x|}$}{ej_tf_exp_abs}
+\begin{align*}
+\hat{f}(\xi) &= \int_{\mathbb{R}} e^{-|x|}e^{-i\xi x}\,dx = \int_{-\infty}^{0} e^{x}e^{-i\xi x}\,dx + \int_{0}^{\infty} e^{-x}e^{-i\xi x}\,dx = \int_{-\infty}^{0} e^{x(1-i\xi)}\,dx + \int_{0}^{\infty} e^{-x(1+i\xi)}\,dx \\
+&= \frac{1}{1-i\xi}\underbrace{\left[e^{x(1-i\xi)}\right]_{x=-\infty}^{0}}_{1} + \frac{-1}{1+i\xi}\underbrace{\left[e^{-x(1+i\xi)}\right]_{x=0}^{+\infty}}_{-1} = \frac{1}{1-i\xi} + \frac{1}{1+i\xi} = \frac{1+i\xi + 1-i\xi}{(1-i\xi)(1+i\xi)} = \frac{2}{1+\xi^2}.
+\end{align*}
+En efecto,
+\[
+\left[e^{x(1-i\xi)}\right]_{x=-\infty}^{0} = \lim_{n\to\infty} \left[e^{x(1-i\xi)}\right]_{x=-n}^{0} = \lim_{n\to\infty} \left(1 - e^{-n(1-i\xi)}\right) = 1,
+\]
+pues $\left|e^{-n(1-i\xi)}\right| = e^{\operatorname{Re}(-n(1-i\xi))} = e^{-n} \to 0$. Del mismo modo, $\left[e^{-x(1+i\xi)}\right]_{x=0}^{\infty} = -1$. Luego
+\[
+\mathcal{F}(e^{-|x|})(\xi) = \frac{2}{1+\xi^2}.
+\]
+\end{ejemplo}
+
+\begin{ejemplo}{La gaussiana $f(x) = e^{-x^2}$}{ej_tf_gaussiana}
+Primero, $\hat{f}(0) = \int_{\mathbb{R}} e^{-x^2}\,dx$. Por Fubini y pasando a polares,
+\begin{align*}
+\left(\int_{\mathbb{R}} e^{-x^2}\,dx\right)^2 &= \left(\int_{\mathbb{R}} e^{-x^2}\,dx\right)\left(\int_{\mathbb{R}} e^{-y^2}\,dy\right) \\
+&= \int_{\mathbb{R}^2} e^{-(x^2+y^2)}\,d(x,y) = \int_{0}^{2\pi}\int_{0}^{+\infty} e^{-\rho^2}\rho\,d\rho\,d\theta \\
+&= 2\pi\cdot\frac{1}{2}\left[-e^{-\rho^2}\right]_{\rho=0}^{+\infty} = \pi,
+\end{align*}
+luego $\int_{\mathbb{R}} e^{-x^2}\,dx = \sqrt{\pi}$.
+
+\textbf{Ejercicio:} $f$ par $\Rightarrow$ $\hat{f}$ par.
+
+Como $f(x) = e^{-x^2}$ es par, basta calcular $\hat{f}(\xi)$ para $\xi > 0$. Fijamos $\xi > 0$:
+\begin{align*}
+\hat{f}(\xi) &= \int_{\mathbb{R}} e^{-x^2}e^{-i\xi x}\,dx = \int_{\mathbb{R}} e^{-(x^2+i\xi x)}\,dx \\
+&= \int_{\mathbb{R}} e^{-(x^2+i\xi x) + \frac{\xi^2}{4} - \frac{\xi^2}{4}}\,dx = \int_{\mathbb{R}} e^{-(x+i\xi/2)^2}e^{-\xi^2/4}\,dx \\
+&= e^{-\xi^2/4}\int_{\mathbb{R}} e^{-(x+i\xi/2)^2}\,dx.
+\end{align*}
+Para calcular la última integral usamos el teorema de Cauchy en el rectángulo de vértices $-N$, $N$, $N + i\frac{\xi}{2}$, $-N + i\frac{\xi}{2}$, recorrido por
+\begin{itemize}
+\item $\gamma_{N1}$: el lado superior, de $-N + i\frac{\xi}{2}$ a $N + i\frac{\xi}{2}$;
+\item $\gamma_{N2}$: el lado derecho, de $N + i\frac{\xi}{2}$ a $N$;
+\item $\gamma_{N3}(t) = -t$, $-N \le t \le N$: el lado inferior, de $N$ a $-N$;
+\item $\gamma_{N4}(t) = -N + ti$, $0 \le t \le \frac{\xi}{2}$: el lado izquierdo.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[>=latex, scale=1.1]
+    % Ejes
+    \draw[->, gray!70!black] (-3.6,0) -- (3.6,0) node[right, black] {$\operatorname{Re} z$};
+    \draw[->, gray!70!black] (0,-0.5) -- (0,1.9) node[above, black] {$\operatorname{Im} z$};
+    % Rectángulo
+    \fill[teal!8] (-3,0) rectangle (3,1.2);
+    \draw[very thick, teal!90!black] (-3,1.2) -- (3,1.2) -- (3,0) -- (-3,0) -- cycle;
+    % Flechas de orientación
+    \draw[->, very thick, teal!90!black] (-0.9,1.2) -- (-0.8,1.2);
+    \draw[->, very thick, teal!90!black] (3,0.65) -- (3,0.55);
+    \draw[->, very thick, teal!90!black] (0.9,0) -- (0.8,0);
+    \draw[->, very thick, teal!90!black] (-3,0.55) -- (-3,0.65);
+    % Nombres de los lados
+    \node[above] at (-1.6,1.2) {$\gamma_{N1}$};
+    \node[right] at (3,0.6) {$\gamma_{N2}$};
+    \node[below] at (1.6,0) {$\gamma_{N3}$};
+    \node[left] at (-3,0.6) {$\gamma_{N4}$};
+    % Vértices
+    \node[below, font=\small] at (-3,0) {$-N$};
+    \node[below, font=\small] at (3,0) {$N$};
+    \node[above right, font=\small] at (3,1.2) {$N + i\frac{\xi}{2}$};
+    \node[above left, font=\small] at (-3,1.2) {$-N + i\frac{\xi}{2}$};
+    \draw[gray!60] (-0.08,1.2) -- (0.08,1.2) node[above right, font=\small, black] {$\frac{\xi}{2}$};
+\end{tikzpicture}
+\end{center}
+Observemos que $\int_{\mathbb{R}} e^{-(x+i\xi/2)^2}\,dx = \lim_N \int_{\gamma_{N1}} e^{-z^2}\,dz$ y, como $e^{-z^2}$ es entera,
+\[
+\int_{\gamma_{N1}} e^{-z^2}\,dz + \int_{\gamma_{N2}} e^{-z^2}\,dz + \int_{\gamma_{N3}} e^{-z^2}\,dz + \int_{\gamma_{N4}} e^{-z^2}\,dz = \int_{\gamma_N} e^{-z^2}\,dz = 0,
+\]
+luego
+\[
+\int_{\mathbb{R}} e^{-(x+i\xi/2)^2}\,dx = -\lim_N \left(\int_{\gamma_{N2}} e^{-z^2}\,dz + \int_{\gamma_{N3}} e^{-z^2}\,dz + \int_{\gamma_{N4}} e^{-z^2}\,dz\right).
+\]
+\begin{itemize}
+\item Lado $\gamma_{N4}$: $\gamma_{N4}'(t) = i$ y $\left|e^{-(-N+it)^2}\right| = e^{-\operatorname{Re}((-N+it)^2)} = e^{-\operatorname{Re}(N^2 - 2iNt - t^2)} = e^{-N^2+t^2} \le e^{-N^2 + \frac{\xi^2}{4}}$ para $0 \le t \le \frac{\xi}{2}$. Entonces
+\[
+\left|\int_{\gamma_{N4}} e^{-z^2}\,dz\right| = \left|\int_{0}^{\xi/2} e^{-(-N+ti)^2}\,i\,dt\right| \le \int_{0}^{\xi/2} \left|e^{-(-N+ti)^2}\right|dt \le \frac{\xi}{2}\,e^{-N^2+\frac{\xi^2}{4}} \xrightarrow[N\to\infty]{} 0.
+\]
+Igual, $\lim_N \left|\int_{\gamma_{N2}} e^{-z^2}\,dz\right| = 0$.
+\item Lado $\gamma_{N3}$: $\gamma_{N3}'(t) = -1$ y $\int_{\gamma_{N3}} e^{-z^2}\,dz = -\int_{-N}^{N} e^{-t^2}\,dt \xrightarrow[N\to\infty]{} -\sqrt{\pi}$.
+\end{itemize}
+Con todo esto, $\int_{\mathbb{R}} e^{-(x+i\xi/2)^2}\,dx = \sqrt{\pi}$ y entonces
+\[
+\hat{f}(\xi) = \mathcal{F}(e^{-x^2})(\xi) = \sqrt{\pi}\,e^{-\xi^2/4}.
+\]
+\end{ejemplo}
+
+% Cambios respecto al papel: en la cota de γ_N4 falta el factor ξ/2 (longitud del lado), y el signo de la integral sobre γ_N3 está tachado/confuso (→ √π); se ha escrito −√π para que cuadre el signo menos de delante. Los nombres de los lados salen del dibujo.
+
+\begin{nota}{Resumen de transformadas}{nota_tabla_tf}
+\[
+\begin{array}{c|c}
+f & \mathcal{F}(f)(\xi) \\ \hline
+\chi_{[-1,1]}(x) & \dfrac{2\operatorname{sen}\xi}{\xi} \\[2ex]
+e^{-|x|} & \dfrac{2}{1+\xi^2} \\[2ex]
+e^{-x^2} & \sqrt{\pi}\,e^{-\xi^2/4}
+\end{array}
+\]
+\end{nota}
+
+\subsection{Propiedades elementales}
+
+\begin{proposicion}{Proposición 2.1}{prop_2_1}
+Si $f, g \in L_1(\mathbb{R})$ y $a, b \in \mathbb{C}$, entonces $\mathcal{F}(af + bg) = a\mathcal{F}(f) + b\mathcal{F}(g)$.
+\end{proposicion}
+
+\begin{proof}
+Aplicar la linealidad de la integral.
+\end{proof}
+
+\begin{proposicion}{Proposición 2.2}{prop_2_2}
+Sea $f \in L_1(\mathbb{R})$. Entonces:
+\begin{enumerate}
+\item[(1)] $\hat{f}$ es acotada y $\sup_{\xi\in\mathbb{R}} |\hat{f}(\xi)| \le \|f\|_1$;
+\item[(2)] $\hat{f}$ es uniformemente continua;
+\item[(3)] $\lim_{|\xi|\to\infty} \hat{f}(\xi) = 0$ (Riemann--Lebesgue).
+\end{enumerate}
+\end{proposicion}
+
+\begin{proof}
+(1) Ya visto (\cref{obs:obs_tf_bien_definida}).
+
+(2) Recordemos que $T: \mathbb{R} \to \mathbb{C}$ es uniformemente continua si
+\[
+\forall \varepsilon > 0\ \exists \delta > 0 \;/\; \forall s, t \in \mathbb{R},\ |s - t| < \delta \Rightarrow |T(s) - T(t)| < \varepsilon,
+\]
+es decir, si $\forall \varepsilon > 0\ \exists \delta > 0 \;/\; \forall t, h \in \mathbb{R},\ |h| < \delta \Rightarrow |T(t+h) - T(t)| < \varepsilon$.
+
+Dado $\varepsilon > 0$, quiero $\delta > 0$ tal que para todo $\xi$ y todo $h$ con $|h| < \delta$, $|\hat{f}(\xi+h) - \hat{f}(\xi)| < \varepsilon$. Para $\xi, h \in \mathbb{R}$ tenemos
+\begin{align*}
+|\hat{f}(\xi+h) - \hat{f}(\xi)| &= \left|\int_{\mathbb{R}} f(x)e^{-i(\xi+h)x}\,dx - \int_{\mathbb{R}} f(x)e^{-i\xi x}\,dx\right| = \left|\int_{\mathbb{R}} f(x)\left(e^{-i\xi x}e^{-ihx} - e^{-i\xi x}\right)dx\right| \\
+&= \left|\int_{\mathbb{R}} f(x)e^{-i\xi x}\left(e^{-ihx} - 1\right)dx\right| \le \int_{\mathbb{R}} |f(x)|\underbrace{|e^{-i\xi x}|}_{1}|e^{-ihx} - 1|\,dx = \int_{\mathbb{R}} |f(x)||e^{-ihx} - 1|\,dx.
+\end{align*}
+Sabemos que $\lim_{t\to0} (e^{-it} - 1) = 0$: existe $\delta$ tal que $|t| < \delta \Rightarrow |e^{-it} - 1| < \frac{\varepsilon}{2(\|f\|_1 + 1)}$. Por otro lado, como $f \in L_1(\mathbb{R})$, existe $M > 0$ tal que $\int_{|x|\ge M} |f(x)|\,dx < \frac{\varepsilon}{4}$.
+
+Tomo $|h| < \frac{\delta}{M}$. Entonces
+\[
+|\hat{f}(\xi+h) - \hat{f}(\xi)| \le \int_{|x|<M} |f(x)||e^{-ihx} - 1|\,dx + \int_{|x|\ge M} |f(x)||e^{-ihx} - 1|\,dx.
+\]
+Si $|x| < M$, $|-hx| = |h||x| < \frac{\delta}{M}M = \delta$, luego $|e^{-ihx} - 1| < \frac{\varepsilon}{2(\|f\|_1+1)}$ y
+\[
+\int_{|x|<M} |f(x)||e^{-ihx} - 1|\,dx \le \frac{\varepsilon}{2(\|f\|_1+1)}\int_{\mathbb{R}} |f(x)|\,dx = \frac{\varepsilon}{2(\|f\|_1+1)}\|f\|_1 < \frac{\varepsilon}{2}.
+\]
+Además,
+\[
+\int_{|x|\ge M} |f(x)||e^{-ihx} - 1|\,dx \le \int_{|x|\ge M} |f(x)|\left(|e^{-ihx}| + 1\right)dx = 2\int_{|x|\ge M} |f(x)|\,dx \le 2\,\frac{\varepsilon}{4} = \frac{\varepsilon}{2}.
+\]
+Entonces $|\hat{f}(\xi+h) - \hat{f}(\xi)| < \varepsilon$.
+
+\textbf{05/11/2026}
+
+(3) Vimos que $\hat{\chi}_{[-1,1]}(\xi) = 2\frac{\operatorname{sen}\xi}{\xi}$. Es fácil ver que
+\[
+\hat{\chi}_{[a,b]}(\xi) = 2\,\frac{\operatorname{sen}\left(\xi\frac{b-a}{2}\right)}{\xi}\,e^{-i\frac{b+a}{2}\xi} \qquad \forall \xi \ne 0.
+\]
+Entonces
+\[
+|\hat{\chi}_{[a,b]}(\xi)| = 2\,\frac{\overbrace{\left|\operatorname{sen}\left(\xi\frac{b-a}{2}\right)\right|}^{\le 1}}{|\xi|}\underbrace{\left|e^{-i\frac{b+a}{2}\xi}\right|}_{1} \le \frac{2}{|\xi|} \xrightarrow[|\xi|\to\infty]{} 0.
+\]
+Supongamos que $\varphi$ es una función simple: existen $c_1, \dots, c_N$ e intervalos $[a_1, b_1], \dots, [a_N, b_N]$ disjuntos dos a dos tales que $\varphi = \sum_{j=1}^{N} c_j\chi_{[a_j,b_j]}$. Por la \cref{prop:prop_2_1},
+\[
+\hat{\varphi}(\xi) = \Big(\sum_{j=1}^{N} c_j\chi_{[a_j,b_j]}\Big)^\wedge(\xi) = \sum_{j=1}^{N} c_j\hat{\chi}_{[a_j,b_j]}(\xi), \qquad \lim_{|\xi|\to\infty} \hat{\varphi}(\xi) = \sum_{j=1}^{N} c_j\lim_{|\xi|\to\infty} \hat{\chi}_{[a_j,b_j]}(\xi) = 0.
+\]
+Sea ahora $f \in L_1(\mathbb{R})$. Dado $\varepsilon > 0$, existe $\varphi$ simple con $\|f - \varphi\|_1 < \frac{\varepsilon}{2}$. Como $\lim_{|\xi|\to\infty} \hat{\varphi}(\xi) = 0$, existe $M > 0$ tal que $|\xi| > M \Rightarrow |\hat{\varphi}(\xi)| < \frac{\varepsilon}{2}$. Entonces, si $|\xi| > M$,
+\[
+|\hat{f}(\xi)| = |\hat{f}(\xi) - \hat{\varphi}(\xi) + \hat{\varphi}(\xi)| \le \underbrace{|\hat{f}(\xi) - \hat{\varphi}(\xi)|}_{|(f-\varphi)^\wedge(\xi)|} + \underbrace{|\hat{\varphi}(\xi)|}_{<\varepsilon/2} < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon,
+\]
+pues $\sup_{\xi\in\mathbb{R}} |(f-\varphi)^\wedge(\xi)| \le \|f - \varphi\|_1 < \frac{\varepsilon}{2}$ por (1).
+\end{proof}
+
+% Cambios respecto al papel: en (2) la acotación de |e^{-ihx}−1| por ε/(2(‖f‖_1+1)) aparece después de elegir δ; se ha juntado al elegir δ. En (3) el papel escribe «lim_{|ξ|→0}» para φ̂ (es |ξ|→∞) y «‖f−φ‖<ε/2» sin el subíndice 1. Al final de (2) pone «|f̂(ξ+h)+f̂(ξ)|<ε» (es una resta).
+% REVISAR: en (3) «φ simple» se toma como combinación de características de intervalos (función escalonada); la densidad en L_1 de estas funciones se usa sin demostrar.
+
+\begin{definicion}{El espacio $C_0(\mathbb{R})$}{c0_r}
+\[
+C_0(\mathbb{R}) = \left\{g: \mathbb{R} \to \mathbb{C} \;/\; g \text{ continua y } \lim_{|x|\to\infty} g(x) = 0\right\}
+\]
+es un espacio vectorial. Además, si $g \in C_0(\mathbb{R})$, $\sup_{x\in\mathbb{R}} |g(x)| < \infty$, y $\|g\|_\infty = \sup_{x\in\mathbb{R}} |g(x)|$ define una norma.
+\end{definicion}
+
+\begin{observacion}{$\mathcal{F}: L_1(\mathbb{R}) \to C_0(\mathbb{R})$}{obs_f_l1_c0}
+Por las \cref{prop:prop_2_1,prop:prop_2_2}, si $f \in L_1(\mathbb{R})$ entonces $\hat{f} \in C_0(\mathbb{R})$, y
+\[
+\mathcal{F}: L_1(\mathbb{R}) \longrightarrow C_0(\mathbb{R}), \qquad f \longmapsto \hat{f}
+\]
+es una aplicación bien definida, lineal y continua. Además es inyectiva (lo veremos). ¿Es biyectiva? No: por ejemplo, a partir de
+\[
+g(x) = \begin{cases} \dfrac{1}{\log x}, & x \ge e, \\[1ex] \dfrac{x}{e}, & 0 \le x < e. \end{cases}
+\]
+(En la clase del 17/11 se completa: la extensión impar de $g$ está en $C_0(\mathbb{R})$ y no es la transformada de ninguna $f \in L_1$.)
+
+\textbf{¿$\mathcal{F}$ continua?} $\mathcal{F}: L_1(\mathbb{R}) \to C_0(\mathbb{R})$ es continua en $f_0$ si $f_n \to f_0$ implica $\mathcal{F}(f_n) \to \mathcal{F}(f_0)$. Supongamos que $f_n \to f_0$ en $L_1(\mathbb{R})$, es decir, $\|f_n - f_0\|_1 \to 0$. Por linealidad y la \cref{prop:prop_2_2} (1),
+\[
+0 \le \|\mathcal{F}(f_n) - \mathcal{F}(f_0)\|_\infty = \|\mathcal{F}(f_n - f_0)\|_\infty \le \|f_n - f_0\|_1 \longrightarrow 0.
+\]
+\end{observacion}
+
+% REVISAR: en el papel g se define para «x<e» sin decir qué pasa en x<0; se ha puesto 0≤x<e y la nota sobre el 17/11, donde se toma la extensión impar h. La continuidad de F está en el papel después del Teorema 2.3; se ha movido aquí porque es parte de esta observación.
+
+\begin{teorema}{Teorema 2.3}{thm_2_3}
+Sea $f \in L_1(\mathbb{R})$. Entonces:
+\begin{enumerate}
+\item[(1)] $\mathcal{F}\big(x \mapsto f(a+x)\big)(\xi) = e^{i\xi a}\mathcal{F}(f)(\xi)$, $a \in \mathbb{R}$;
+\item[(2)] $\mathcal{F}\big(e^{iax}f(x)\big)(\xi) = \mathcal{F}(f)(\xi - a)$, $a \in \mathbb{R}$;
+\item[(3)] $\mathcal{F}\big(f(\lambda x)\big)(\xi) = \frac{1}{\lambda}\mathcal{F}(f)\left(\frac{\xi}{\lambda}\right)$, $\lambda > 0$.
+\end{enumerate}
+\end{teorema}
+
+% REVISAR: el enunciado del Teorema 2.3 no está en el papel (solo la demostración); se ha reconstruido a partir de ella. Faltan los apartados (4) y (5) («(4), (5) iguales»).
+
+\begin{proof}
+(1) Con el cambio $u = a + x$ ($x = u - a$, $du = dx$):
+\[
+\mathcal{F}\big(x \mapsto f(a+x)\big)(\xi) = \int_{\mathbb{R}} f(a+x)e^{-i\xi x}\,dx = \int_{\mathbb{R}} f(u)e^{-i\xi(u-a)}\,du = e^{i\xi a}\int_{\mathbb{R}} f(u)e^{-i\xi u}\,du = e^{i\xi a}\mathcal{F}(f)(\xi).
+\]
+(2) $\mathcal{F}(e^{iax}f(x))(\xi) = \int_{\mathbb{R}} e^{iax}f(x)e^{-i\xi x}\,dx = \int_{\mathbb{R}} f(x)e^{-i(\xi-a)x}\,dx = \mathcal{F}(f)(\xi - a)$.
+
+(3) Con el cambio $u = \lambda x$ ($x = u/\lambda$, $du = \lambda\,dx$):
+\[
+\mathcal{F}(f(\lambda x))(\xi) = \int_{\mathbb{R}} f(\lambda x)e^{-i\xi x}\,dx = \int_{\mathbb{R}} f(u)e^{-i\xi\frac{u}{\lambda}}\frac{1}{\lambda}\,du = \frac{1}{\lambda}\int_{\mathbb{R}} f(u)e^{-i\left(\frac{\xi}{\lambda}\right)u}\,du = \frac{1}{\lambda}\mathcal{F}(f)\left(\frac{\xi}{\lambda}\right).
+\]
+(4), (5): iguales.
+\end{proof}
+
+\begin{proposicion}{Proposición 2.4}{prop_2_4}
+Si $f, g \in L_1(\mathbb{R})$, entonces $\displaystyle\int_{\mathbb{R}} \hat{f}(x)g(x)\,dx = \int_{\mathbb{R}} f(x)\hat{g}(x)\,dx$.
+\end{proposicion}
+
+\begin{proof}
+Por Fubini,
+\begin{align*}
+\int_{\mathbb{R}} \hat{f}(x)g(x)\,dx &= \int_{\mathbb{R}} \left(\int_{\mathbb{R}} f(y)e^{-ixy}\,dy\right)g(x)\,dx = \int_{\mathbb{R}}\int_{\mathbb{R}} f(y)e^{-ixy}g(x)\,dy\,dx = \int_{\mathbb{R}}\int_{\mathbb{R}} f(y)e^{-ixy}g(x)\,dx\,dy \\
+&= \int_{\mathbb{R}} f(y)\underbrace{\left(\int_{\mathbb{R}} e^{-ixy}g(x)\,dx\right)}_{\hat{g}(y)}dy = \int_{\mathbb{R}} f(y)\hat{g}(y)\,dy. \qedhere
+\end{align*}
+\end{proof}
+
+\subsection{Transformada y derivadas}
+
+Dada $f \in L_1(\mathbb{R})$ hay dos caminos: derivar y luego transformar ($f \mapsto f' \mapsto \mathcal{F}(f')$), o transformar y luego derivar ($f \mapsto \mathcal{F}(f) \mapsto \frac{d}{d\xi}\mathcal{F}(f)$). Para el primero necesito que $f$ sea derivable ($f \in C^1(\mathbb{R})$) y que $f' \in L_1$ (para poder calcular $\mathcal{F}$).
+
+\begin{teorema}{Teorema 2.5}{thm_2_5}
+\begin{enumerate}
+\item[(1)] Sea $f \in C^1(\mathbb{R})$ con $f, f' \in L_1(\mathbb{R})$. Entonces $\widehat{f'}(\xi) = (i\xi)\hat{f}(\xi)$ para todo $\xi \in \mathbb{R}$.
+\item[(2)] Sea $f \in L_1(\mathbb{R})$ con $xf(x) \in L_1(\mathbb{R})$. Entonces $\hat{f} \in C^1(\mathbb{R})$ y $\dfrac{d\hat{f}}{d\xi}(\xi) = (-i)\mathcal{F}(xf(x))(\xi)$.
+\end{enumerate}
+\end{teorema}
+
+% REVISAR: en el papel el Teorema 2.5 solo enuncia (1); el apartado (2) aparece como «(2) Necesitamos f ∈ L_1, f̂ ∈ C^1» y «Tengo f ∈ L_1, xf ∈ L_1; quiero f̂ ∈ C^1». El enunciado de (2) se ha reconstruido con eso y con la conclusión de la demostración.
+
+\begin{proof}
+(1) Por el TCD,
+\[
+\mathcal{F}(f')(\xi) = \int_{\mathbb{R}} f'(x)e^{-i\xi x}\,dx = \lim_{N\to\infty} \int_{-N}^{N} f'(x)e^{-i\xi x}\,dx.
+\]
+Integrando por partes,
+\begin{align*}
+\int_{-N}^{N} f'(x)e^{-i\xi x}\,dx &= \left[f(x)e^{-i\xi x}\right]_{x=-N}^{N} - \int_{-N}^{N} f(x)(-i\xi)e^{-i\xi x}\,dx = \left(f(N)e^{-i\xi N} - f(-N)e^{i\xi N}\right) + i\xi\int_{-N}^{N} f(x)e^{-i\xi x}\,dx.
+\end{align*}
+Además $|f(N)e^{-i\xi N}| = |f(N)||e^{-i\xi N}| = |f(N)| \to 0$, e igual $|f(-N)e^{i\xi N}| \to 0$. Entonces
+\[
+\mathcal{F}(f')(\xi) = \lim_{N\to\infty} (i\xi)\int_{-N}^{N} f(x)e^{-i\xi x}\,dx = (i\xi)\int_{\mathbb{R}} f(x)e^{-i\xi x}\,dx = (i\xi)\mathcal{F}(f)(\xi).
+\]
+
+(2) Sea $\hat{f}(\xi) = \int_{\mathbb{R}} f(x)e^{-i\xi x}\,dx$. Llamo $F(x, \xi) = f(x)e^{-i\xi x}$, de modo que $\hat{f}(\xi) = \int_{\mathbb{R}} F(x, \xi)\,dx$. Comprobamos que se cumplen las hipótesis del teorema de derivación bajo el signo integral:
+\begin{itemize}
+\item para cada $\xi$, $(x \mapsto f(x)e^{-i\xi x}) \in L_1$ (medible y acotada por $|f|$);
+\item para cada $x$, $\xi \mapsto f(x)e^{-i\xi x}$ es continua;
+\item $|F(x, \xi)| = |f(x)||e^{-i\xi x}| \le |f(x)|$ y $|f| \in L_1$;
+\item si fijo $x \in \mathbb{R}$, $\frac{d}{d\xi}\left[\xi \mapsto f(x)e^{-i\xi x}\right]$ existe y $\left|\frac{d}{d\xi}\left(f(x)e^{-i\xi x}\right)\right| \le |xf(x)|$, que es integrable.
+\end{itemize}
+Por el teorema, existe $\frac{d}{d\xi}\hat{f}$ y
+\[
+\frac{d\hat{f}}{d\xi} = \frac{d}{d\xi}\int_{\mathbb{R}} F(x, \xi)\,dx = \int_{\mathbb{R}} \frac{\partial F}{\partial\xi}(x, \xi)\,dx = \int_{\mathbb{R}} f(x)(-ix)e^{-i\xi x}\,dx = (-i)\int_{\mathbb{R}} (xf(x))e^{-i\xi x}\,dx = (-i)\mathcal{F}(xf(x))(\xi). \qedhere
+\]
+\end{proof}
+
+% REVISAR: en (1) el papel justifica f(±N)→0 con «si |h| es integrable en R, entonces lim_{|x|→∞} h(x)=0», que no es cierto en general. Aquí funciona porque f ∈ C^1 y f' ∈ L_1: f(x)=f(0)+∫_0^x f' tiene límite en ±∞, y ese límite tiene que ser 0 porque f ∈ L_1.
+
+\textbf{Pregunta:} ¿y derivadas de orden 2? Necesito $f \in C^2(\mathbb{R})$ con $f, f', f'' \in L_1(\mathbb{R})$. Entonces, por el \cref{thm:thm_2_5} (1) aplicado dos veces,
+\[
+\mathcal{F}(f'')(\xi) = \mathcal{F}((f')')(\xi) = (i\xi)\mathcal{F}(f')(\xi) = (i\xi)(i\xi)\mathcal{F}(f)(\xi) = (i\xi)^2\mathcal{F}(f)(\xi).
+\]
+
+\begin{observacion}{Decaimiento de $\hat{f}$}{obs_decaimiento}
+Si $f \in C^k(\mathbb{R})$ con $f, f', \dots, f^{(k)} \in L_1(\mathbb{R})$, sea $h(x) = \frac{1}{i^k}f^{(k)}(x)$. Entonces $\hat{h}(\xi) = \frac{1}{i^k}\widehat{f^{(k)}}(\xi) = \xi^k\hat{f}(\xi)$. Sabemos (\cref{prop:prop_2_2}) que $\hat{h}$ es uniformemente continua, acotada y $\lim_{|\xi|\to\infty} \hat{h}(\xi) = 0$.
+\end{observacion}
+
+% REVISAR: esta observación sale de la parte de arriba de la pág. 4 del 05/11, que está cortada en la foto; probablemente falta parte de una página entre la 3 y la 4.
+
+\begin{ejemplo}{Otra vez la gaussiana}{ej_gaussiana_edo}
+Sea $f(x) = e^{-x^2}$. ¿$\hat{f}(\xi)$? Llamo $g = \hat{f}$. Como $f'(x) = -2xe^{-x^2} = -2xf(x)$, por el \cref{thm:thm_2_5},
+\[
+g'(\xi) = (-i)\mathcal{F}(xf(x))(\xi) = \frac{i}{2}\mathcal{F}(-2xf(x))(\xi) = \frac{i}{2}\mathcal{F}(f')(\xi) = \frac{i}{2}(i\xi)\hat{f}(\xi) = -\frac{\xi}{2}g(\xi).
+\]
+Es decir, $g$ cumple $g'(\xi) = -\frac{1}{2}\xi g(\xi)$. Entonces
+\[
+\int \frac{g'(\xi)}{g(\xi)}\,d\xi = -\frac{1}{2}\int \xi\,d\xi \implies \log(g(\xi)) = -\frac{1}{4}\xi^2 + C \implies g(\xi) = Ke^{-\xi^2/4},
+\]
+con $K = g(0) = \hat{f}(0) = \int_{\mathbb{R}} e^{-x^2}\,dx = \sqrt{\pi}$. Luego $\hat{f}(\xi) = \sqrt{\pi}\,e^{-\xi^2/4}$, como en el \cref{ej:ej_tf_gaussiana}.
+\end{ejemplo}
+
+\textbf{12/11/2026}
+
+% REVISAR: no hay apuntes del 10/11; entre el Teorema 2.5 y el Teorema 2.9 (Hölder) faltan los resultados 2.6–2.8.
+
+\begin{ejemplo}{EDO lineal de orden $n$ con coeficientes constantes}{ej_edo_coef_ctes}
+Tenemos la EDO $a_ny^{(n)} + a_{n-1}y^{(n-1)} + \dots + a_2y'' + a_1y' + a_0y = f$. Entonces
+\[
+\mathcal{F}(a_ny^{(n)} + \dots + a_1y' + a_0y) = \mathcal{F}(f), \qquad a_n\mathcal{F}(y^{(n)}) + \dots + a_2\mathcal{F}(y'') + a_1\mathcal{F}(y') + a_0\mathcal{F}(y) = \mathcal{F}(f).
+\]
+Sabemos que $\mathcal{F}(y^{(k)}) = (i\xi)^k\mathcal{F}(y)$ (\cref{thm:thm_2_5}), luego
+\[
+a_n(i\xi)^n\hat{y} + a_{n-1}(i\xi)^{n-1}\hat{y} + \dots + a_2(i\xi)^2\hat{y} + a_1(i\xi)\hat{y} + a_0\hat{y} = \hat{f}, \qquad \hat{y}\left(a_n(i\xi)^n + \dots + a_1(i\xi) + a_0\right) = \hat{f}.
+\]
+Entonces
+\[
+\hat{y} = \frac{\hat{f}}{a_n(i\xi)^n + \dots + a_1(i\xi) + a_0}. \qquad \text{¿$y(x)$?}
+\]
+\end{ejemplo}
+
+\begin{ejemplo}{Ecuación del calor}{ej_calor_12}
+Incógnita: $u(x, t)$, $x \in \mathbb{R}$, $t \in [0, +\infty[$, con
+\[
+\frac{\partial u}{\partial t} = \alpha\frac{\partial^2 u}{\partial x^2} \qquad (\alpha > 0).
+\]
+Vamos a tomar la transformada de Fourier respecto a la variable $x$. Para cada $t$ fijo considero
+\[
+U(\xi, t) = \mathcal{F}_x(u(x, t)) = \int_{\mathbb{R}} u(x, t)e^{-i\xi x}\,dx.
+\]
+Entonces $\mathcal{F}_x\left(\frac{\partial u}{\partial t}\right) = \alpha\mathcal{F}_x\left(\frac{\partial^2 u}{\partial x^2}\right)$, donde
+\[
+\mathcal{F}_x\left(\frac{\partial u}{\partial t}\right) = \int_{\mathbb{R}} \frac{\partial u}{\partial t}(x, t)e^{-i\xi x}\,dx = \frac{\partial}{\partial t}\int_{\mathbb{R}} u(x, t)e^{-i\xi x}\,dx = \frac{\partial}{\partial t}U(\xi, t),
+\]
+\[
+\mathcal{F}_x\left(\frac{\partial^2 u}{\partial x^2}\right) = (i\xi)^2\mathcal{F}_x(u(x, t)) = (i\xi)^2U(\xi, t).
+\]
+Para cada $\xi \in \mathbb{R}$ fijo escribo $y_\xi(t) = U(\xi, t)$. Tengo
+\[
+\frac{dy_\xi}{dt} = \alpha(i\xi)^2y_\xi = -\alpha\xi^2y_\xi,
+\]
+una EDO de variables separables, luego $y_\xi(t) = Ke^{-\alpha\xi^2t}$. Es decir, $U(\xi, t) = Ke^{-\alpha\xi^2t} = \mathcal{F}_x(u(x, t))$. ¿$u(x, t)$?
+
+Necesitamos ``volver hacia atrás'': reconstruir $f$ a partir de $\hat{f}$. Si conozco $\hat{f}$, ¿puedo recuperar $f$?
+\end{ejemplo}
+
+% Cambio respecto al papel: en la EDO de y_ξ falta el factor α (pone (iξ)^2 y_ξ = −ξ^2 y_ξ), pero la solución sí lleva α. La constante K depende de ξ (es K(ξ)); en el papel no se dice.
+
+\textbf{Idea:} intentar representar $f$ como $f * K$.
+
+\subsection{Espacios $L_p$}
+
+Tenemos $\Omega \subseteq \mathbb{R}^n$ medible. Si $f: \Omega \to \mathbb{C}$, existen $f_1, f_2: \Omega \to \mathbb{R}$ con $f = f_1 + if_2$ ($f_1 = \operatorname{Re} f$, $f_2 = \operatorname{Im} f$); $f$ es medible e integrable si $f_1$ y $f_2$ lo son.
+
+\begin{definicion}{Espacios $\mathcal{L}_p(\Omega)$}{lp_omega}
+Para $1 \le p < \infty$,
+\[
+\mathcal{L}_p(\Omega) = \{f: \Omega \to \mathbb{C} \;/\; |f|^p \text{ es integrable (Lebesgue)}\}, \qquad \|f\|_p = \left(\int_\Omega |f(x)|^p\,dx\right)^{1/p}.
+\]
+\end{definicion}
+
+Quiero que $\mathcal{L}_p(\Omega)$ sea un espacio vectorial y $\|\cdot\|_p$ una norma ($\to$ distancia $\to$ topología $\to$ convergencia):
+\begin{itemize}
+\item Espacio vectorial: (1) $f \in \mathcal{L}_p(\Omega)$, $\alpha \in \mathbb{C}$ $\Rightarrow$ $\alpha f \in \mathcal{L}_p(\Omega)$; (2) $f, g \in \mathcal{L}_p(\Omega)$ $\Rightarrow$ $f + g \in \mathcal{L}_p(\Omega)$.
+\item Norma: (a) $\|\alpha f\|_p = |\alpha|\|f\|_p$; (b) $\|f + g\|_p \le \|f\|_p + \|g\|_p$; (c) $\|f\|_p = 0 \iff f = 0$.
+\end{itemize}
+Observemos que (a)$\Rightarrow$(1) y (b)$\Rightarrow$(2). En (c), ($\Leftarrow$) es obvio ($f = 0 \Rightarrow \int |f|^p\,dx = 0$).
+
+\begin{ejemplo}{$\|f\|_p = 0$ no implica $f = 0$}{ej_norma_cero}
+Sea $\Omega = [0, 1]$ y $f: [0, 1] \to \mathbb{C}$, $f(x) = 1$ si $x \in \mathbb{Q}$ y $f(x) = 0$ si $x \notin \mathbb{Q}$. Entonces $|f(x)|^p = f(x)$, $\int_{[0,1]} |f(x)|^p\,dx = 0$ y $\|f\|_p = 0$, pero $f \ne 0$.
+\end{ejemplo}
+
+\begin{observacion}{Homogeneidad}{obs_homog_lp}
+Si $f \in \mathcal{L}_p(\Omega)$ y $\alpha \in \mathbb{C}$, entonces $\left(\int_\Omega |\alpha f(x)|^p\,dx\right)^{1/p} = |\alpha|\left(\int_\Omega |f(x)|^p\,dx\right)^{1/p}$.
+\end{observacion}
+
+\begin{nota}{$L_1$ por acotada}{nota_l1_acotada}
+Si $f \in \mathcal{L}_1(\Omega)$ y $g: \Omega \to \mathbb{C}$ es acotada (y medible), entonces
+\[
+\int_\Omega |f(x)g(x)|\,dx = \int_\Omega |f(x)||g(x)|\,dx \le \int_\Omega |f(x)|\underbrace{\sup_{y\in\Omega} |g(y)|}_{\|g\|_\infty}\,dx = \|g\|_\infty\int_\Omega |f(x)|\,dx = \|f\|_1\|g\|_\infty.
+\]
+Es decir, $fg \in \mathcal{L}_1(\Omega)$ y $\|fg\|_1 \le \|f\|_1\|g\|_\infty$.
+\end{nota}
+
+\begin{definicion}{Exponente conjugado}{exp_conjugado}
+Si $1 < p < \infty$, el \textbf{conjugado} de $p$ es el número $p'$ que cumple $\frac{1}{p} + \frac{1}{p'} = 1$ (es decir, $p' = \frac{p}{p-1}$). Notación: si $p = 1$, $p' = \infty$.
+\end{definicion}
+
+\begin{teorema}{Teorema 2.9 (Desigualdad de Hölder)}{thm_2_9}
+Sea $1 < p < \infty$, $f \in \mathcal{L}_p(\Omega)$ y $g \in \mathcal{L}_{p'}(\Omega)$. Entonces $fg \in \mathcal{L}_1(\Omega)$ y
+\[
+\int_\Omega |f(x)||g(x)|\,dx \le \left(\int_\Omega |f(x)|^p\,dx\right)^{1/p}\left(\int_\Omega |g(x)|^{p'}\,dx\right)^{1/p'}.
+\]
+\end{teorema}
+
+\begin{proof}
+Si $\|f\|_p = 0$ o $\|g\|_{p'} = 0$, entonces $f = 0$ a.e. o $g = 0$ a.e., luego $fg = 0$ a.e. y $\int_\Omega |fg| = 0$.
+
+Podemos suponer, pues, $\|f\|_p \ne 0$ y $\|g\|_{p'} \ne 0$. Defino $F, G: \Omega \to \mathbb{C}$,
+\[
+F(x) = \frac{|f(x)|}{\|f\|_p}, \qquad G(x) = \frac{|g(x)|}{\|g\|_{p'}}.
+\]
+Entonces
+\[
+\int_\Omega F(x)^p\,dx = \int_\Omega \frac{|f(x)|^p}{\|f\|_p^p}\,dx = \frac{1}{\|f\|_p^p}\int_\Omega |f(x)|^p\,dx = 1, \qquad \int_\Omega G(x)^{p'}\,dx = 1 \text{ (igual)}.
+\]
+Sean $E_F = \{x \in \Omega : F(x) \ne 0\}$ y $E_G = \{x \in \Omega : G(x) \ne 0\}$; sabemos que $m(E_F) > 0$ y $m(E_G) > 0$.
+
+\textit{Caso 1:} $E_F \cap E_G = \emptyset$. Entonces $F(x)G(x) = 0$ para todo $x \in \Omega$, luego $f(x)g(x) = 0$ para todo $x \in \Omega$, $\int_\Omega |f(x)g(x)|\,dx = 0$ y la desigualdad se cumple.
+
+\textit{Caso 2:} $E_F \cap E_G \ne \emptyset$. Entonces $\int_\Omega F(x)G(x)\,dx = \int_{E_F\cap E_G} F(x)G(x)\,dx$. Para cada $x \in E_F \cap E_G$ puedo encontrar $s, t \in \mathbb{R}$ tales que
+\[
+F(x) = e^{t/p}, \quad G(x) = e^{s/p'} \qquad (t = p\log F(x),\ s = p'\log G(x)).
+\]
+La función $h: \mathbb{R} \to \mathbb{R}$, $h(u) = e^u$, es convexa: $h(\lambda u + (1-\lambda)v) \le \lambda h(u) + (1-\lambda)h(v)$. Con $\lambda = \frac{1}{p}$, $1 - \lambda = \frac{1}{p'}$:
+\[
+h\left(\frac{1}{p}t + \frac{1}{p'}s\right) \le \frac{1}{p}h(t) + \frac{1}{p'}h(s).
+\]
+% REVISAR: la demostración se corta aquí (fin de la pág. 3 del 12/11). Lo que sigue no está en los apuntes.
+\end{proof}
+
+\begin{nota}{Demostración incompleta}{nota_holder_incompleta}
+Los apuntes del 12/11 terminan en este punto. Para acabar: la desigualdad anterior dice $F(x)G(x) = e^{t/p + s/p'} \le \frac{1}{p}F(x)^p + \frac{1}{p'}G(x)^{p'}$; integrando, $\int_\Omega FG \le \frac{1}{p} + \frac{1}{p'} = 1$, que es la desigualdad de Hölder dividida entre $\|f\|_p\|g\|_{p'}$. (Completado aquí, no copiado de clase.)
+\end{nota}
+
+% REVISAR: en el papel, entre paréntesis, «∃E_F nulo / F(x)≠0 ∀x∉E_F», que no cuadra con lo siguiente (E_F de medida positiva); se ha omitido.
+
+\textbf{17/11/2026}
+
+\begin{observacion}{Recordatorio: el espacio $L_p(\Omega)$}{obs_lp_clases}
+Si $f, g \in \mathcal{L}_p(\Omega)$, decimos $f \sim g$ si $f = g$ a.e. Se define $L_p(\Omega) = \mathcal{L}_p(\Omega)/\!\sim$ (espacio de clases de equivalencia) con $\|[f]\|_p = \|f\|_p$.
+\end{observacion}
+
+% REVISAR: no aparecen en los apuntes 2.10 y 2.11 (¿Minkowski, L_∞?): faltan el final del 12/11 o una clase.
+
+\begin{proposicion}{Proposición 2.12}{prop_2_12}
+Sea $\Omega \subseteq \mathbb{R}^n$ de medida finita y $1 \le q < p$. Entonces $L_p(\Omega) \subseteq L_q(\Omega) \subseteq L_1(\Omega)$ y
+\[
+\|f\|_q \le m(\Omega)^{\frac{1}{q} - \frac{1}{p}}\|f\|_p.
+\]
+\end{proposicion}
+
+\begin{proof}
+Tengo $1 \le q < p$. Quiero ver que $f \in L_p(\Omega) \Rightarrow f \in L_q(\Omega)$. Defino $r = \frac{p}{q} > 1$. Entonces
+\[
+|f|^p = |f|^{p\frac{q}{q}} = (|f|^q)^{p/q} = (|f|^q)^r,
+\]
+y como $\int |f|^p$ es finita ($f \in L_p$), $\int (|f|^q)^r$ es finita: $|f|^q \in L_r(\Omega)$. Como $\Omega$ es medible (y de medida finita), $\chi_\Omega$ es integrable, luego $\chi_\Omega^{r'}$ es integrable y $\chi_\Omega \in L_{r'}(\Omega)$. Entonces, por Hölder (\cref{thm:thm_2_9}),
+\[
+\int_\Omega |f(x)|^q\,dx = \int_\Omega \underbrace{|f(x)|^q}_{L_r}\underbrace{\chi_\Omega(x)}_{L_{r'}}\,dx \le \left(\int_\Omega (|f(x)|^q)^r\,dx\right)^{1/r}\left(\int_\Omega \chi_\Omega^{r'}(x)\,dx\right)^{1/r'} = \left[\left(\int_\Omega |f(x)|^p\,dx\right)^{1/p}\right]^q m(\Omega)^{1/r'},
+\]
+usando $qr = q\frac{p}{q} = p$, $\frac{1}{r} = \frac{q}{p}$ y $\frac{1}{r'} = 1 - \frac{1}{r} = 1 - \frac{q}{p}$. Luego
+\[
+\int_\Omega |f(x)|^q\,dx \le \underbrace{\left(\left(\int_\Omega |f(x)|^p\,dx\right)^{1/p}\right)^q}_{<\infty}\underbrace{m(\Omega)^{1/r'}}_{<\infty} \implies f \in L_q(\Omega).
+\]
+Con esto,
+\[
+\left(\int_\Omega |f(x)|^q\,dx\right)^{1/q} \le \|f\|_p\,m(\Omega)^{\frac{1}{q} - \frac{1}{p}}. \qedhere
+\]
+\end{proof}
+
+\begin{ejemplo}{Inclusiones entre $L_p$}{ej_inclusiones_lp}
+\begin{enumerate}
+\item[(1)] Como $m(\mathbb{T}) < \infty$, $L_p(\mathbb{T}) \subseteq L_1(\mathbb{T})$.
+\item[(2)] $\Omega = \mathbb{R}$, $m(\mathbb{R}) = \infty$: no hay inclusiones.
+\begin{enumerate}
+\item[(a)] $f(x) = \frac{1}{x}\chi_{[1,+\infty[}(x)$: $\int_{\mathbb{R}} f(x)\,dx = \int_1^{+\infty} \frac{1}{x}\,dx = \infty$ y $\int_{\mathbb{R}} f(x)^2\,dx = \int_1^{\infty} \frac{1}{x^2}\,dx = 1$, luego $f \in L_2(\mathbb{R}) \setminus L_1(\mathbb{R})$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=7cm, height=3.5cm,
+    axis lines=middle,
+    xmin=-1.5, xmax=8, ymin=-0.2, ymax=1.4,
+    xlabel={$x$}, ylabel={},
+    xtick={1}, ytick={1},
+    samples=100,
+]
+    \addplot[thick, teal, domain=1:8] {1/x};
+    \addplot[thick, teal, domain=-1.5:1] {0};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\item[(b)] $f(x) = \frac{1}{2\sqrt{1-x}}\chi_{[0,1)}(x)$: $\int_{\mathbb{R}} f(x)\,dx = \int_0^1 \frac{1}{2\sqrt{1-x}}\,dx = \left[-\sqrt{1-x}\right]_0^1 = 1$ y $\int_{\mathbb{R}} |f(x)|^2\,dx = \int_0^1 \frac{1}{4(1-x)}\,dx = \infty$, luego $f \in L_1(\mathbb{R}) \setminus L_2(\mathbb{R})$.
+\end{enumerate}
+\end{enumerate}
+\end{ejemplo}
+
+% REVISAR: la foto empieza en «Entonces L_p(T) ⊂ L_1(T)»; el apartado (1) se ha completado con la Proposición 2.12. Puede faltar el principio de esta página.
+
+\subsection{Coeficientes y transformada de Fourier en grupos}
+
+\textbf{Coeficientes de Fourier.} Si $f \in L_1(\mathbb{T})$ y $n \in \mathbb{Z}$,
+\[
+\hat{f}(n) = \int_{-\pi}^{\pi} f(t)e^{-int}\,\frac{dt}{2\pi} = \int_{-\pi}^{\pi} f(e^{it})e^{-int}\,\frac{dt}{2\pi} = \int_{\mathbb{T}} f(z)z^{-n}\,\frac{dz}{2\pi}.
+\]
+Tengo $(\hat{f}(n))_{n\in\mathbb{Z}}$, es decir, $\hat{f}: \mathbb{Z} \to \mathbb{C}$, que cumple $\lim_{|n|\to\infty} \hat{f}(n) = 0$: $L_1(\mathbb{T}) \to C_0(\mathbb{Z})$, $f \mapsto \hat{f}$.
+
+\textbf{Transformada de Fourier.} Si $f \in L_1(\mathbb{R})$ y $\xi \in \mathbb{R}$, $\hat{f}(\xi) = \int_{\mathbb{R}} f(x)e^{-i\xi x}\,dx$; $\hat{f}: \mathbb{R} \to \mathbb{C}$ es continua y $\lim_{|\xi|\to\infty} \hat{f}(\xi) = 0$: $\wedge: L_1(\mathbb{R}) \to C_0(\mathbb{R})$, $f \mapsto \hat{f}$.
+
+Lo que tienen en común:
+\begin{enumerate}
+\item[(1)] $(\mathbb{T}, \cdot)$ es un grupo abeliano con una topología para la que $(z, w) \mapsto zw^{-1}$ es continua; es compacto.
+\item[(2)] $(\mathbb{R}, +)$ es un grupo abeliano con una topología para la que $(x, y) \mapsto x - y$ es continua; es localmente compacto.
+\item[(3)] En general: un grupo $G$ abeliano, con una topología, localmente compacto. Hay una medida (integral de Haar): si $f: G \to \mathbb{C}$, $\int_G f(g)\,dg$, y con ella $L_1(G)$. Por ejemplo, para $G = \mathbb{T}$ la integral de Haar es $\int f(z)\frac{dz}{2\pi}$, y para $G = \mathbb{R}$, la de Lebesgue.
+\end{enumerate}
+
+\begin{definicion}{Grupo dual}{grupo_dual}
+Si $G$ es un grupo topológico,
+\[
+\hat{G} = \{\gamma: G \to \mathbb{T} \;/\; \gamma \text{ homomorfismo de grupos continuo}\}.
+\]
+\end{definicion}
+
+\begin{ejemplo}{Duales de $\mathbb{T}$ y $\mathbb{R}$}{ej_duales}
+\begin{enumerate}
+\item[(1)] $G = \mathbb{T}$. Para $n \in \mathbb{Z}$ definimos $\gamma_n: G \to \mathbb{T}$, $z \mapsto z^n$. Es un homomorfismo, $\gamma_n(zw) = (zw)^n = z^nw^n = \gamma_n(z)\gamma_n(w)$, y es continuo, luego $\gamma_n \in \hat{\mathbb{T}}$ para todo $n \in \mathbb{Z}$. Son los únicos que hay: $\hat{\mathbb{T}} = \{\gamma_n : n \in \mathbb{Z}\} \cong \mathbb{Z}$.
+\item[(2)] $G = \mathbb{R}$. Para $\xi \in \mathbb{R}$, $\gamma_\xi: \mathbb{R} \to \mathbb{T}$, $\gamma_\xi(x) = e^{i\xi x}$. Como $\gamma_\xi(x+y) = e^{i\xi(x+y)} = e^{i\xi x}e^{i\xi y} = \gamma_\xi(x)\gamma_\xi(y)$, es un homomorfismo de grupos y es continuo: $\gamma_\xi \in \hat{\mathbb{R}}$ para todo $\xi \in \mathbb{R}$ (y son los únicos). $\hat{\mathbb{R}} = \{\gamma_\xi : \xi \in \mathbb{R}\} \cong \mathbb{R}$.
+\end{enumerate}
+\end{ejemplo}
+
+\begin{definicion}{Transformada de Fourier en un grupo}{tf_grupo}
+Sea $G$ un grupo abeliano localmente compacto. Para cada $f \in L_1(G)$ y $\gamma \in \hat{G}$ definimos la transformada de Fourier
+\[
+\hat{f}(\gamma) = \int_G f(g)\overline{\gamma(g)}\,dg.
+\]
+Así, $\wedge: L_1(G) \to C_0(\hat{G})$, $f \mapsto \hat{f}: \hat{G} \to \mathbb{C}$, donde $C_0(\hat{G}) = \{h: \hat{G} \to \mathbb{C} \;/\; \lim h(\gamma) = 0\}$, es decir, para todo $\varepsilon > 0$ existe $K \subseteq \hat{G}$ compacto con $|h(\gamma)| < \varepsilon$ para todo $\gamma \in \hat{G} \setminus K$.
+\end{definicion}
+
+% Cambio respecto al papel: allí pone f̂: Ĝ → G (debe ser → C).
+
+\subsection{Convolución en $\mathbb{R}$}
+
+Tenemos $\mathcal{F}: L_1(\mathbb{R}) \to C_0(\mathbb{R})$, $f \mapsto \hat{f}$, \emph{no} sobreyectiva: si $g(x) = \frac{1}{\log x}$ para $x \ge e$ y $g(x) = \frac{x}{e}$ para $0 \le x < e$, y $h(x) = g(x)$ si $x \ge 0$, $h(x) = -g(-x)$ si $x < 0$, entonces $h \in C_0(\mathbb{R})$ pero no existe $f \in L_1$ con $h = \hat{f}$ (\cref{obs:obs_f_l1_c0}).
+
+\textbf{Pregunta:} ¿cuándo puedo volver? Si conozco $\hat{f}$, ¿cómo/cuándo puedo recuperar $f$? $\to$ Convolución.
+
+\begin{definicion}{Convolución en $\mathbb{R}$}{convolucion_r}
+Si $f, g \in L_1(\mathbb{R})$ se define
+\[
+(f * g)(x) = \int_{\mathbb{R}} f(x - y)g(y)\,dy.
+\]
+Esto puede no estar definido para todo $x \in \mathbb{R}$, pero sí para casi todo $x \in \mathbb{R}$.
+\end{definicion}
+
+\begin{ejemplo}{Convolución con $\chi_{[-1/2,1/2]}$}{ej_conv_chi}
+Sea $g(x) = \chi_{[-\frac12,\frac12]}(x)$. Con el cambio $x - y = u$ ($dy = -du$; $y = -\frac12 \Rightarrow u = x + \frac12$, $y = \frac12 \Rightarrow u = x - \frac12$):
+\[
+(f * \chi_{[-\frac12,\frac12]})(x) = \int_{\mathbb{R}} f(x-y)\chi_{[-\frac12,\frac12]}(y)\,dy = \int_{-1/2}^{1/2} f(x-y)\,dy = \int_{x-\frac12}^{x+\frac12} f(u)\,du,
+\]
+el promedio de $f$ alrededor de $x$.
+\end{ejemplo}
+
+\begin{proposicion}{Proposición 2.13}{prop_2_13}
+Sean $f, g \in L_1(\mathbb{R})$. Entonces:
+\begin{enumerate}
+\item[(1)] $(f * g)(x)$ está bien definida para casi todo $x \in \mathbb{R}$;
+\item[(2)] $f * g \in L_1(\mathbb{R})$;
+\item[(3)] $\|f * g\|_1 \le \|f\|_1\|g\|_1$.
+\end{enumerate}
+\end{proposicion}
+
+% REVISAR: el enunciado de la Proposición 2.13 no está en el papel; se ha reconstruido a partir de la demostración.
+
+\begin{proof}
+Quiero $f * g$ bien definida. Tomo $F: \mathbb{R} \times \mathbb{R} \to \mathbb{C}$, $(x, y) \mapsto f(x)g(y)$, medible e integrable (Fubini). Defino el difeomorfismo (biyectivo, derivable, con inversa derivable)
+\[
+\Phi: \mathbb{R} \times \mathbb{R} \to \mathbb{R} \times \mathbb{R}, \quad (s, t) \mapsto (s - t, t), \qquad |D\Phi(s, t)| = \begin{vmatrix} \frac{\partial\Phi_1}{\partial s} & \frac{\partial\Phi_1}{\partial t} \\ \frac{\partial\Phi_2}{\partial s} & \frac{\partial\Phi_2}{\partial t} \end{vmatrix} = \begin{vmatrix} 1 & -1 \\ 0 & 1 \end{vmatrix} = 1.
+\]
+Entonces $G(x, y) = F \circ \Phi \in L_1(\mathbb{R} \times \mathbb{R})$, con $G(x, y) = F(\Phi(x, y)) = F(x - y, y) = f(x - y)g(y)$, y además, por el cambio de variable,
+\[
+\int_{\mathbb{R}^2} |G(x, y)|\,d(x, y) = \int_{\mathbb{R}^2} |F(u, v)|\,d(u, v), \qquad \int_{\mathbb{R}^2} f(x - y)g(y)\,d(x, y) = \int_{\mathbb{R}^2} f(u)g(v)\,d(u, v).
+\]
+Por Fubini, existe $E \subseteq \mathbb{R}$ nulo tal que $\int_{\mathbb{R}} f(x - y)g(y)\,dy$ existe para todo $x \in \mathbb{R} \setminus E$, es decir, $(f * g)(x)$ está bien definida para todo $x \in \mathbb{R} \setminus E$. Además, la aplicación $\mathbb{R} \setminus E \to \mathbb{C}$, $x \mapsto \int_{\mathbb{R}} f(x - y)g(y)\,dy$ es integrable, luego $f * g \in L_1(\mathbb{R})$.
+
+(3)
+\begin{align*}
+\|f * g\|_1 &= \int_{\mathbb{R}} |(f * g)(x)|\,dx = \int_{\mathbb{R}} \left|\int_{\mathbb{R}} f(x - y)g(y)\,dy\right|dx \le \int_{\mathbb{R}}\left(\int_{\mathbb{R}} |f(x - y)||g(y)|\,dy\right)dx \\
+&= \int_{\mathbb{R}}\int_{\mathbb{R}} |f(u)||g(v)|\,du\,dv = \left(\int_{\mathbb{R}} |f(u)|\,du\right)\left(\int_{\mathbb{R}} |g(v)|\,dv\right) = \|f\|_1\|g\|_1. \qedhere
+\end{align*}
+\end{proof}
+
+% Cambio respecto al papel: allí F(x,y) = f(x)·g(x); se ha escrito g(y).
+
+\begin{proposicion}{Proposición 2.14}{prop_2_14}
+$(L_1(\mathbb{R}), +, *)$ es un álgebra:
+\begin{enumerate}
+\item[(1)] es un álgebra conmutativa;
+\item[(2)--(4)] \dots
+\item[(5)] es un álgebra de Banach.
+\end{enumerate}
+\end{proposicion}
+
+% REVISAR: los apartados (2)–(4) no se detallan en el papel («(2)(3)(4) (L_1(R),+,*) álgebra»); tampoco hay demostración.
+
+\begin{observacion}{La convolución no tiene unidad}{obs_conv_sin_unidad}
+No existe $u \in L_1(\mathbb{R})$ tal que $u * f = f$ para toda $f \in L_1(\mathbb{R})$. (Se ve el jueves.)
+\end{observacion}
+
+\textbf{19/11/2026}
+
+\begin{proposicion}{Transformada de una convolución}{prop_tf_convolucion}
+Si $f, g \in L_1(\mathbb{R})$, entonces $\widehat{f * g} = \hat{f}\cdot\hat{g}$.
+\end{proposicion}
+
+\begin{proof}
+Por Fubini y el cambio $u = x - y$ ($du = dx$):
+\begin{align*}
+\widehat{f * g}(\xi) &= \int_{\mathbb{R}} (f * g)(x)e^{-i\xi x}\,dx = \int_{\mathbb{R}}\left(\int_{\mathbb{R}} f(x-y)g(y)\,dy\right)e^{-i\xi x}\,dx = \int_{\mathbb{R}}\left(\int_{\mathbb{R}} f(x-y)g(y)e^{-i\xi x}\,dx\right)dy \\
+&= \int_{\mathbb{R}}\left(\int_{\mathbb{R}} f(x-y)e^{-i\xi(x-y)}\,dx\right)g(y)e^{-i\xi y}\,dy = \left(\int_{\mathbb{R}} f(u)e^{-i\xi u}\,du\right)\left(\int_{\mathbb{R}} g(y)e^{-i\xi y}\,dy\right) = \hat{f}(\xi)\hat{g}(\xi). \qedhere
+\end{align*}
+\end{proof}
+
+% REVISAR: la proposición no lleva número en el papel (¿2.15?).
+
+\begin{observacion}{$*$ no tiene unidad}{obs_sin_unidad_dem}
+Supongamos que existe $u \in L_1(\mathbb{R})$ con $u * f = f$ para toda $f \in L_1$. Entonces $u * u = u$, y por la \cref{prop:prop_tf_convolucion} $\hat{u}\cdot\hat{u} = \hat{u}$: para cada $\xi \in \mathbb{R}$, $\hat{u}(\xi)^2 = \hat{u}(\xi)$, luego $\hat{u}(\xi) = 0$ o $\hat{u}(\xi) = 1$. Como $\hat{u}$ es continua, $\hat{u}(\xi) = 0$ para todo $\xi$ o $\hat{u}(\xi) = 1$ para todo $\xi$.
+\begin{itemize}
+\item $\hat{u}(\xi) = 1$ para todo $\xi \in \mathbb{R}$ no puede ser, porque $\lim_{|\xi|\to\infty} \hat{u}(\xi) = 0$ (\cref{prop:prop_2_2}).
+\item Si $\hat{u}(\xi) = 0$ para todo $\xi$: para toda $f \in L_1$, $f * u = f \Rightarrow \hat{f}\hat{u} = \hat{f} \Rightarrow 0 = \hat{f} \Rightarrow f = 0$, para toda $f$. Contradicción.
+\end{itemize}
+\end{observacion}
+
+% REVISAR: el último paso (f̂ = 0 ⇒ f = 0) usa la inyectividad de F, que en la clase del 05/11 se dejó para más adelante.
+
+\textbf{Pregunta:} si $f, g \notin L_1$ (si están en otros espacios), ¿puedo hacer $f * g$? ¿En qué espacio está $f * g$?
+
+\subsection{Soporte, $C_0$, $C_{00}$ y traslaciones}
+
+\begin{definicion}{Soporte}{soporte}
+Dada $f: \mathbb{R} \to \mathbb{C}$ se define su \textbf{soporte} como $\operatorname{sop} f = \operatorname{supp} f = \overline{\{x \in \mathbb{R} : f(x) \ne 0\}}$.
+\end{definicion}
+
+\begin{definicion}{Los espacios $C_0(\mathbb{R})$ y $C_{00}(\mathbb{R})$}{c0_c00}
+\[
+C_0(\mathbb{R}) = \left\{f: \mathbb{R} \to \mathbb{C} \;/\; f \text{ continua},\ \lim_{|x|\to\infty} f(x) = 0\right\}, \qquad
+C_{00}(\mathbb{R}) = \{f: \mathbb{R} \to \mathbb{C} \;/\; f \text{ continua},\ \operatorname{sop} f \text{ compacto}\}.
+\]
+\end{definicion}
+
+\begin{proposicion}{Densidad de $C_{00}$ en $L_p$}{prop_c00_denso}
+Para todo $1 \le p < \infty$, $C_{00}(\mathbb{R})$ es denso en $L_p(\mathbb{R})$: para toda $f \in L_p$ y todo $\varepsilon > 0$ existe $g \in C_{00}(\mathbb{R})$ con $\|f - g\|_p < \varepsilon$.
+\end{proposicion}
+
+% Sin demostración en clase.
+
+\begin{definicion}{Traslación}{traslacion}
+Dada $f: \mathbb{R} \to \mathbb{C}$ y $x \in \mathbb{R}$ fijo, definimos $f_x: \mathbb{R} \to \mathbb{C}$, $f_x(y) = f(x + y)$.
+\end{definicion}
+
+\begin{observacion}{Traslación en $L_p$}{obs_traslacion_lp}
+Si $f \in L_p(\mathbb{R})$, entonces $f_x \in L_p(\mathbb{R})$ para todo $x$ y $\|f_x\|_p = \|f\|_p$ (cambio de variable).
+\end{observacion}
+
+\begin{proposicion}{Lema (continuidad de las traslaciones)}{lema_traslacion}
+Sea $f \in L_p(\mathbb{R})$, $1 \le p < \infty$. Entonces, para todo $\varepsilon > 0$ existe $\delta > 0$ tal que $|x_1 - x_2| < \delta \Rightarrow \|f_{x_1} - f_{x_2}\|_p < \varepsilon$. Es decir, la aplicación $\mathbb{R} \to L_p(\mathbb{R})$, $x \mapsto f_x$, es uniformemente continua.
+\end{proposicion}
+
+\begin{proof}
+\textit{Caso 1:} $f \in C_{00}(\mathbb{R})$, así que existe $k > 0$ con $\operatorname{sop} f \subseteq [-k, k]$.
+
+\textit{Hecho:} $f$ es uniformemente continua en $\mathbb{R}$ (ejercicio): $\forall\varepsilon > 0\ \exists\delta > 0 \;/\; |x - y| < \delta \Rightarrow |f(x) - f(y)| < \varepsilon$.
+
+Dado $\varepsilon$, elijo $\delta$ tal que $|x_1 - x_2| < \delta \Rightarrow |f(x_1) - f(x_2)| < \frac{\varepsilon}{(2k+2)^{1/p}}$. Fijamos $x \in \mathbb{R}$ y tomamos $0 < h < \min\{\delta, 1\}$. Quiero $\|f_{x+h} - f_x\|_p < \varepsilon$:
+\[
+\|f_{x+h} - f_x\|_p = \left(\int_{\mathbb{R}} |f_{x+h}(y) - f_x(y)|^p\,dy\right)^{1/p} = \left(\int_{\mathbb{R}} |f(y + x + h) - f(y + x)|^p\,dy\right)^{1/p} = (\ast).
+\]
+Como $\operatorname{sop} f \subseteq [-k, k]$, si $f(x + y) \ne 0$ entonces $-k \le x + y \le k$, es decir, $-k - x \le y \le k - x$: $\operatorname{sop} f_x \subseteq [-k - x, k - x]$. Igualmente $\operatorname{sop} f_{x+h} \subseteq [-k - x - h, k - x - h] \subseteq [-k - x - 1, k - x]$ (pues $0 < h < 1$). Es decir, si $y \notin [-k - x - 1, k - x]$, el integrando es cero, y
+\begin{align*}
+(\ast) &= \left(\int_{[-k-x-1,\,k-x]} |f(\underbrace{x + y + h}_{x_1}) - f(\underbrace{x + y}_{x_2})|^p\,dy\right)^{1/p} \\
+&\le \left(\int_{[-k-x-1,\,k-x]} \left(\frac{\varepsilon}{(2k+2)^{1/p}}\right)^p dy\right)^{1/p} \\
+&\le \frac{\varepsilon}{(2k+2)^{1/p}}(2k+2)^{1/p} = \varepsilon,
+\end{align*}
+ya que $|x_1 - x_2| = |x + y + h - (x + y)| = |h| < \delta$, luego $|f(x_1) - f(x_2)| < \frac{\varepsilon}{(2k+2)^{1/p}}$.
+
+\textit{Caso 2:} $f \in L_p(\mathbb{R})$ cualquiera. Elijo $h \in C_{00}(\mathbb{R})$ con $\|f - h\|_p < \frac{\varepsilon}{3}$ (\cref{prop:prop_c00_denso}). Por el caso anterior, existe $\delta$ tal que $|x_1 - x_2| < \delta \Rightarrow \|h_{x_1} - h_{x_2}\|_p < \frac{\varepsilon}{3}$. Entonces
+\[
+\|f_{x_1} - f_{x_2}\|_p = \|f_{x_1} - h_{x_1} + h_{x_1} - h_{x_2} + h_{x_2} - f_{x_2}\|_p \le \underbrace{\|f_{x_1} - h_{x_1}\|_p}_{\|f-h\|_p < \varepsilon/3} + \underbrace{\|h_{x_1} - h_{x_2}\|_p}_{<\varepsilon/3} + \underbrace{\|h_{x_2} - f_{x_2}\|_p}_{\|f-h\|_p < \varepsilon/3} < \varepsilon,
+\]
+pues, con el cambio $x_1 + y = u$, $\|f_{x_1} - h_{x_1}\|_p = \left(\int_{\mathbb{R}} |f(x_1 + y) - h(x_1 + y)|^p\,dy\right)^{1/p} = \left(\int_{\mathbb{R}} |f(u) - h(u)|^p\,du\right)^{1/p} = \|f - h\|_p$.
+\end{proof}
+
+% Cambio respecto al papel: allí el intervalo de integración es [−k−x−1, −x+k] y la longitud se acota por 2k+2; se ha mantenido. Solo se toma h > 0 (el caso h < 0 es simétrico).
+
+\subsection{Convolución con funciones acotadas y con $C_0$}
+
+\begin{teorema}{Convolución con una función acotada}{thm_conv_acotada}
+Si $f \in L_1(\mathbb{R})$ y $g: \mathbb{R} \to \mathbb{C}$ es acotada (medible), entonces existe $f * g$ y además es acotada y uniformemente continua, con $\|f * g\|_\infty \le \|f\|_1\|g\|_\infty$.
+\end{teorema}
+
+\begin{proof}
+(1) Comprobamos que existe $f * g$. Quiero que para todo $x$, $y \mapsto \underbrace{f(x - y)g(y)}_{h_x(y)}$ sea integrable. La función $h_x: \mathbb{R} \to \mathbb{C}$ es medible, y voy a usar que si $h$ es medible, $\varphi$ integrable y $|h(x)| \le \varphi(x)$ para todo $x$, entonces $\int |h| \le \int \varphi$. Como
+\[
+|h_x(y)| = |f(x - y)||g(y)| \le \underbrace{|f(x - y)|\|g\|_\infty}_{\text{integrable}},
+\]
+$|h_x|$ es integrable y $\int_{\mathbb{R}} |h_x(y)|\,dy \le \int_{\mathbb{R}} |f(x - y)|\|g\|_\infty\,dy$. Entonces existe $\int_{\mathbb{R}} f(x - y)g(y)\,dy$. Además
+\[
+|(f * g)(x)| \le \int_{\mathbb{R}} |f(x - y)g(y)|\,dy \le \|g\|_\infty\left(\int_{\mathbb{R}} |f(x - y)|\,dy\right) = \|g\|_\infty\int_{\mathbb{R}} |f(u)|\,du = \|g\|_\infty\|f\|_1.
+\]
+
+(2) Veamos que $f * g$ es uniformemente continua. Tomo $\varepsilon > 0$ y, por el \cref{prop:lema_traslacion} (con $p = 1$), elijo $\delta > 0$ tal que $|x_1 - x_2| < \delta \Rightarrow \|f_{x_1} - f_{x_2}\|_1 < \frac{\varepsilon}{\|g\|_\infty}$. Con esto, si $|x_1 - x_2| < \delta$,
+\begin{align*}
+|(f * g)(x_1) - (f * g)(x_2)| &= \left|\int_{\mathbb{R}} \left(f(x_1 - y)g(y) - f(x_2 - y)g(y)\right)dy\right| \\
+&\le \int_{\mathbb{R}} |f(x_1 - y) - f(x_2 - y)||g(y)|\,dy \le \|g\|_\infty\int_{\mathbb{R}} |f_{x_1}(-y) - f_{x_2}(-y)|\,dy \\
+&= \|g\|_\infty\int_{\mathbb{R}} |f_{x_1}(u) - f_{x_2}(u)|\,du = \|g\|_\infty\|f_{x_1} - f_{x_2}\|_1 \le \|g\|_\infty\frac{\varepsilon}{\|g\|_\infty} = \varepsilon. \qedhere
+\end{align*}
+\end{proof}
+
+% REVISAR: el teorema no lleva número en el papel. En (2) se supone ‖g‖_∞ ≠ 0 (si g = 0 a.e. es trivial).
+
+\begin{proposicion}{Convolución en $C_{00}$}{prop_conv_c00}
+Si $f, g \in C_{00}(\mathbb{R})$, entonces $f * g$ existe y $f * g \in C_{00}(\mathbb{R})$.
+\end{proposicion}
+
+\begin{proof}
+$f \in C_{00}(\mathbb{R}) \Rightarrow f \in L_1(\mathbb{R})$, y $g \in C_{00}(\mathbb{R}) \Rightarrow g$ acotada. Por el \cref{thm:thm_conv_acotada}, $f * g$ existe y es continua. Falta ver que $\operatorname{sop}(f * g)$ es compacto.
+
+Supongamos $\operatorname{sop}(f) \subseteq [-k_1, k_1]$ y $\operatorname{sop}(g) \subseteq [-k_2, k_2]$; veamos que $\operatorname{sop}(f * g) \subseteq [-(k_1 + k_2), k_1 + k_2]$. Tengo que ver que $x \notin [-(k_1 + k_2), k_1 + k_2] \Rightarrow (f * g)(x) = 0$.
+
+(a) Supongamos $x > k_1 + k_2$. Como $g(y) = 0$ para $y \notin [-k_2, k_2]$,
+\[
+(f * g)(x) = \int_{\mathbb{R}} f(x - y)g(y)\,dy = \int_{-k_2}^{k_2} f(x - y)g(y)\,dy = 0,
+\]
+pues si $-k_2 \le y \le k_2$, $x - y > (k_1 + k_2) - k_2 = k_1$, luego $x - y \notin [-k_1, k_1]$ y $f(x - y) = 0$.
+
+(b) Con $x < -(k_1 + k_2)$: análogo.
+\end{proof}
+
+% Cambio respecto al papel: en (b) pone «x < k_1+k_2» (es x < −(k_1+k_2)); en el soporte de g, «[k_2, k_2]».
+
+\begin{observacion}{Aproximación por $C_{00}$ en $\|\cdot\|_\infty$}{obs_c00_denso_c0}
+Si $f \in C_0(\mathbb{R})$ y $\varepsilon > 0$, entonces existe $g \in C_{00}(\mathbb{R})$ con $\|f - g\|_\infty < \varepsilon$. (Idea: truncar.)
+\end{observacion}
+
+\begin{teorema}{Convolución de $L_1$ con $C_0$}{thm_conv_c0}
+Si $f \in L_1(\mathbb{R})$ y $g \in C_0(\mathbb{R})$, entonces $f * g \in C_0(\mathbb{R})$.
+\end{teorema}
+
+\begin{proof}
+Que $f * g$ está bien definida y es uniformemente continua ya lo sabemos (\cref{thm:thm_conv_acotada}, porque $g$ es acotada). Queda ver que $\lim_{|x|\to\infty} (f * g)(x) = 0$: dado $\varepsilon > 0$, existe $R > 0$ tal que $|x| > R \Rightarrow |(f * g)(x)| < \varepsilon$.
+
+Si $f_0, g_0 \in C_{00}(\mathbb{R})$, tengo
+\[
+|(f * g)(x)| = |(f * g)(x) - (f_0 * g_0)(x) + (f_0 * g_0)(x)| \le \|(f * g) - (f_0 * g_0)\|_\infty + |(f_0 * g_0)(x)|,
+\]
+y, por el \cref{thm:thm_conv_acotada},
+\begin{align*}
+\|(f * g) - (f_0 * g_0)\|_\infty &= \|(f * g) - (f_0 * g) + (f_0 * g) - (f_0 * g_0)\|_\infty = \|(f - f_0) * g + f_0 * (g - g_0)\|_\infty \\
+&\le \|(f - f_0) * g\|_\infty + \|f_0 * (g - g_0)\|_\infty \le \|f - f_0\|_1\|g\|_\infty + \|f_0\|_1\|g - g_0\|_\infty.
+\end{align*}
+Dado $\varepsilon > 0$, elijo $f_0, g_0 \in C_{00}(\mathbb{R})$ con $\|f - f_0\|_1 < \frac{\varepsilon}{2\|g\|_\infty}$ (\cref{prop:prop_c00_denso}) y $\|g - g_0\|_\infty < \frac{\varepsilon}{2\|f_0\|_1}$ (\cref{obs:obs_c00_denso_c0}). Entonces $|(f * g)(x)| < \varepsilon + |(f_0 * g_0)(x)|$ para todo $x \in \mathbb{R}$. Sabemos que $f_0 * g_0 \in C_{00}(\mathbb{R})$ (\cref{prop:prop_conv_c00}), es decir, $\operatorname{sop}(f_0 * g_0) \subseteq [-R, R]$ para algún $R$. Si $|x| > R$, $(f_0 * g_0)(x) = 0$ y entonces $|(f * g)(x)| < \varepsilon$.
+\end{proof}
+
+% Cambio respecto al papel: en la última cota pone ‖f‖_1 en lugar de ‖f_0‖_1; en la elección de g_0 sí usa ‖f_0‖_1.
+
+\textbf{26/11/2026}
+
+% REVISAR: entre la clase del 19/11 y esta faltan los resultados 2.15–2.22 (entre ellos el teorema de Young, que se cita aquí). ¿Clase del 24/11?
+
+Si $f \in L_p(\mathbb{R})$ y $g \in L_q(\mathbb{R})$: (1) ¿existe $f * g$? (2) ¿en qué espacio vive $f * g$? Por ejemplo, el teorema de Young aplicado a $p$ y $q = p'$ da $\frac{1}{r} = \frac{1}{p} + \frac{1}{p'} - 1 = 0$, luego $r = \infty$.
+
+\begin{teorema}{Teorema 2.23}{thm_2_23}
+Sea $f \in L_1(\mathbb{R})$ y $g \in C^m(\mathbb{R})$ con $g^{(k)}$ acotada para todo $k \le m$. Entonces $f * g \in C^m(\mathbb{R})$ y $\dfrac{d^k(f * g)}{dx^k} = f * g^{(k)}$.
+\end{teorema}
+
+% REVISAR: en el papel la fórmula de d^k(f*g)/dx^k se queda en blanco («= »); se ha puesto f * g^{(k)}, que es lo que da la demostración.
+
+\begin{proof}
+Aplicar el teorema de derivación bajo el signo integral a $F(x, y) = f(y)g(x - y)$.
+\end{proof}
+
+\subsection{Aproximaciones de la unidad}
+
+Sabemos que $*$ no tiene unidad (\cref{obs:obs_sin_unidad_dem}): no existe $u$ con $u * f = f$ para toda $f$.
+
+\textbf{Idea:} encontrar una familia de funciones $(K_\lambda)_{\lambda\in\Lambda}$ tal que $K_\lambda * f \to f$.
+
+\begin{definicion}{Aproximación de la unidad}{aprox_unidad}
+Una \textbf{aproximación de la unidad} es una familia $\{K_\lambda\}_{\lambda\in\Lambda} \subseteq L_1(\mathbb{R})$, con $\Lambda \subseteq\, ]0, \infty[$ un conjunto de parámetros, que cumple:
+\begin{enumerate}
+\item[(1)] $\int_{\mathbb{R}} K_\lambda(x)\,dx = 1$ para todo $\lambda$;
+\item[(2)] $\sup_\lambda \|K_\lambda\|_1 < \infty$;
+\item[(3)] $\lim_{\lambda\to\infty} \int_{|x|>\delta} |K_\lambda(x)|\,dx = 0$ para todo $\delta > 0$.
+\end{enumerate}
+\end{definicion}
+
+\begin{ejemplo}{Aproximaciones de la unidad}{ej_aprox_unidad}
+\begin{enumerate}
+\item[(1)] Tomar $f \in L_1(\mathbb{R})$ con $\int_{\mathbb{R}} f(x)\,dx = 1$ y definir, para $\lambda > 0$, $K_\lambda(x) = \lambda f(\lambda x)$. Es una aproximación de la unidad:
+\begin{enumerate}
+\item[1.] $\int_{\mathbb{R}} K_\lambda(x)\,dx = \lambda\int_{\mathbb{R}} f(\lambda x)\,dx = \lambda\int_{\mathbb{R}} f(u)\frac{1}{\lambda}\,du = \int_{\mathbb{R}} f(u)\,du = 1$.
+\item[2.] $\int_{\mathbb{R}} |K_\lambda(x)|\,dx = \int_{\mathbb{R}} |\lambda f(\lambda x)|\,dx = \int_{\mathbb{R}} |f(u)|\,du = \|f\|_1$.
+\item[3.] Con $\lambda x = u$ ($dx = \frac{1}{\lambda}du$; $|x| > \delta \iff |u| > \delta\lambda$):
+\[
+\int_{|x|>\delta} |K_\lambda(x)|\,dx = \int_{|x|>\delta} |\lambda f(\lambda x)|\,dx = \int_{|u|>\lambda\delta} |f(u)|\,du \xrightarrow[\lambda\to\infty]{} 0 \quad (\lambda\delta \to \infty).
+\]
+\end{enumerate}
+Por ejemplo, $f(x) = e^{-\pi|x|^2}$ cumple $\int_{\mathbb{R}} f(x)\,dx = 1$ (consecuencia de que $\int_{\mathbb{R}} e^{-|x|^2}\,dx = \sqrt{\pi}$).
+
+\item[(2)] Funciones en $C^\infty(\mathbb{R})$ con soporte en $[-1, 1]$. Definimos
+\[
+\varphi: \mathbb{R} \to \mathbb{R}, \quad \varphi(x) = \begin{cases} e^{-1/x}, & x > 0, \\ 0, & x \le 0, \end{cases} \qquad \varphi \in C^\infty(\mathbb{R}),
+\]
+y $\psi: \mathbb{R} \to \mathbb{R}$, $\psi(x) = \varphi(1 + x)\varphi(1 - x)$, $\psi \in C^\infty(\mathbb{R})$. Si $x \notin [-1, 1]$:
+\begin{itemize}
+\item $x > 1 \Rightarrow 1 - x < 0 \Rightarrow \varphi(1 - x) = 0 \Rightarrow \psi(x) = 0$;
+\item $x < -1 \Rightarrow 1 + x < 0 \Rightarrow \varphi(1 + x) = 0 \Rightarrow \psi(x) = 0$.
+\end{itemize}
+Luego $\operatorname{sop}\psi \subseteq [-1, 1]$. Defino $h(x) = \psi(|x|^2)$: $h \in C^\infty(\mathbb{R})$ y $\operatorname{sop} h \subseteq [-1, 1]$; como es continua y de soporte compacto, $h \in L_1(\mathbb{R})$. Sea $a = \int_{\mathbb{R}} h(x)\,dx$ y defino $f(x) = \frac{1}{a}h(x)$. Obviamente $f \in L_1(\mathbb{R})$ y $\int_{\mathbb{R}} f(x)\,dx = 1$.
+
+Para cada $n \in \mathbb{N}$ defino $K_n(x) = nf(nx)$, aproximación de la identidad por (1). Cumplen $K_n(x) \ge 0$ para todo $x$ y todo $n$, $\int_{\mathbb{R}} K_n(x)\,dx = 1$ y $\operatorname{sop} K_n \subseteq [-\frac{1}{n}, \frac{1}{n}]$. Además
+\[
+\lim_{n\to\infty} K_n(x) = \begin{cases} +\infty, & x = 0, \\ 0, & x \ne 0, \end{cases} \qquad \text{``}\delta = \lim_{n\to\infty} K_n\text{''}.
+\]
+
+\item[(3)] Núcleo de Poisson ($t > 0$): $P_t(x) = \dfrac{1}{\pi}\,\dfrac{t}{t^2 + |x|^2}$.
+
+\item[(4)] Núcleo de Gauss--Weierstraß: $W_t(x) = (4\pi t)^{-1/2}e^{-\frac{|x|^2}{4t}}$, $t > 0$.
+\end{enumerate}
+\end{ejemplo}
+
+% REVISAR: el denominador del núcleo de Poisson en el papel parece «t+|x|^2» o «1+|x|^2»; se ha puesto el habitual t^2+|x|^2. En (3) y (4) el parámetro es t (con t → 0), no λ → ∞; en clase no se dice. Que a > 0 (para definir f) tampoco se justifica (ψ ≥ 0 y no es nula).
+
+\begin{teorema}{Teorema 2.24}{thm_2_24}
+Sea $\{K_\lambda\}_{\lambda\in\Lambda}$ una aproximación de la unidad. Entonces:
+\begin{enumerate}
+\item[(1)] $f \in C_0(\mathbb{R}) \Rightarrow K_\lambda * f \to f$ uniformemente;
+\item[(2)] $f \in C_{00}(\mathbb{R}) \Rightarrow K_\lambda * f \to f$ en $\|\cdot\|_p$ para todo $1 \le p \le \infty$;
+\item[(3)] $1 \le p < \infty$, $f \in L_p(\mathbb{R}) \Rightarrow K_\lambda * f \to f$ en $L_p$.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+Sea $M = \sup_\lambda \|K_\lambda\|_1$.
+
+(1) Como $K_\lambda \in L_1(\mathbb{R})$ y $f \in C_0(\mathbb{R})$, $K_\lambda * f \in C_0(\mathbb{R})$ y es uniformemente continua (\cref{thm:thm_conv_c0}).
+
+\textit{Obs:} si $f \in C_0(\mathbb{R})$, $f$ es uniformemente continua (ejercicio).
+
+Quiero $K_\lambda * f \to f$ uniformemente: $\sup_{x\in\mathbb{R}} |K_\lambda * f(x) - f(x)| \xrightarrow[\lambda]{} 0$, es decir, para todo $\varepsilon > 0$ existe $\lambda_0 > 0$ tal que $\lambda \ge \lambda_0 \Rightarrow |K_\lambda * f(x) - f(x)| < \varepsilon$ para todo $x$. Dado $x \in \mathbb{R}$, usando $\int_{\mathbb{R}} K_\lambda = 1$,
+\begin{align*}
+|f(x) - (K_\lambda * f)(x)| &= \left|f(x)\underbrace{\int_{\mathbb{R}} K_\lambda(y)\,dy}_{1} - \int_{\mathbb{R}} f(x - y)K_\lambda(y)\,dy\right| \\
+&= \left|\int_{\mathbb{R}} (f(x) - f(x - y))K_\lambda(y)\,dy\right| \\
+&\le \int_{\mathbb{R}} |f(x) - f(x - y)||K_\lambda(y)|\,dy.
+\end{align*}
+Fijo $\varepsilon > 0$. Como $f$ es uniformemente continua, existe $\delta > 0$ tal que $|s - t| < \delta \Rightarrow |f(s) - f(t)| < \frac{\varepsilon}{2M}$. Partimos la integral (cerca de $0$ controla $f$; lejos, $K_\lambda$):
+\[
+\int_{\mathbb{R}} |f(x) - f(x - y)||K_\lambda(y)|\,dy = \int_{|y|<\delta} |f(x) - f(x - y)||K_\lambda(y)|\,dy + \int_{|y|\ge\delta} |f(x) - f(x - y)||K_\lambda(y)|\,dy.
+\]
+(I) Si $|y| < \delta$, $|x - (x - y)| = |y| < \delta$, luego $|f(x) - f(x - y)| < \frac{\varepsilon}{2M}$ y
+\[
+\int_{|y|<\delta} |f(x) - f(x - y)||K_\lambda(y)|\,dy < \frac{\varepsilon}{2M}\int_{|y|<\delta} |K_\lambda(y)|\,dy \le \frac{\varepsilon}{2M}\int_{\mathbb{R}} |K_\lambda(y)|\,dy = \frac{\varepsilon}{2M}\|K_\lambda\|_1 \le \frac{\varepsilon}{2},
+\]
+cierto para todo $\lambda$.
+
+(II) $|f(x) - f(x - y)| \le |f(x)| + |f(x - y)| \le 2\|f\|_\infty$. Por la propiedad (3) de aproximación de la unidad, existe $\lambda_0$ tal que si $\lambda \ge \lambda_0$, $\int_{|y|>\delta} |K_\lambda(y)|\,dy < \frac{\varepsilon}{4\|f\|_\infty}$. Entonces
+\[
+\int_{|y|\ge\delta} |f(x) - f(x - y)||K_\lambda(y)|\,dy \le 2\|f\|_\infty\int_{|y|\ge\delta} |K_\lambda(y)|\,dy < 2\|f\|_\infty\frac{\varepsilon}{4\|f\|_\infty} = \frac{\varepsilon}{2}.
+\]
+Entonces, si $\lambda \ge \lambda_0$, $|(K_\lambda * f)(x) - f(x)| < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon$, para todo $x$.
+
+(2) Sea $f \in C_{00}(\mathbb{R})$. Por (1), $K_\lambda * f \to f$ uniformemente en $\mathbb{R}$ (el caso $p = \infty$). Quiero $K_\lambda * f \to f$ en $\|\cdot\|_p$: $\|K_\lambda * f - f\|_p \to 0$, es decir, para todo $\varepsilon > 0$ existe $\lambda_0 > 0$ tal que si $\lambda \ge \lambda_0$, $\left(\int_{\mathbb{R}} |K_\lambda * f(x) - f(x)|^p\,dx\right)^{1/p} < \varepsilon$. Como $f \in C_{00}(\mathbb{R})$, existe $R$ con $\operatorname{sop} f \subseteq [-R, R]$, y
+\[
+\int_{\mathbb{R}} |K_\lambda * f(x) - f(x)|^p\,dx = \underbrace{\int_{|x|>2R} \dots\,dx}_{\text{(II)}} + \underbrace{\int_{|x|\le 2R} \dots\,dx}_{\text{(I)}}.
+\]
+(I) Como $K_\lambda \in L_1(\mathbb{R})$ y $f \in C_{00}(\mathbb{R})$ (acotada), $K_\lambda * f \in C_0(\mathbb{R})$ es acotada, luego $K_\lambda * f - f$ es acotada y $\|K_\lambda * f - f\|_\infty < \infty$:
+\[
+\int_{[-2R,2R]} |f(x) - (K_\lambda * f)(x)|^p\,dx \le \int_{[-2R,2R]} \|f - K_\lambda * f\|_\infty^p\,dx = \|f - K_\lambda * f\|_\infty^p\cdot 4R.
+\]
+Dado $\varepsilon > 0$, por (1) existe $\lambda_0 > 0$ tal que si $\lambda \ge \lambda_0$, $\|f - K_\lambda * f\|_\infty < \frac{\varepsilon}{(8R)^{1/p}}$. Entonces $\int_{|x|\le 2R} |f(x) - K_\lambda * f(x)|^p\,dx < \frac{\varepsilon^p}{2}$.
+
+(II) Si $|x| > 2R$, $f(x) = 0$ ($x \notin [-R, R]$), luego
+\[
+\int_{|x|>2R} |f(x) - (K_\lambda * f)(x)|^p\,dx = \int_{|x|>2R} |K_\lambda * f(x)|^p\,dx.
+\]
+Miramos el integrando: para casi todo $|x| > 2R$, por Hölder ($\frac{1}{p} + \frac{1}{p'} = 1$),
+\begin{align*}
+|K_\lambda * f(x)|^p &= \left|\int_{\mathbb{R}} f(x - y)K_\lambda(y)\,dy\right|^p \le \left(\int_{\mathbb{R}} |f(x - y)||K_\lambda(y)|^{1/p}|K_\lambda(y)|^{1/p'}\,dy\right)^p \\
+&\le \left[\left(\int_{\mathbb{R}} |f(x - y)|^p|K_\lambda(y)|\,dy\right)^{1/p}\left(\int_{\mathbb{R}} |K_\lambda(y)|\,dy\right)^{1/p'}\right]^p = \|K_\lambda\|_1^{p/p'}\int_{\mathbb{R}} |f(x - y)|^p|K_\lambda(y)|\,dy.
+\end{align*}
+Entonces
+\[
+\int_{|x|>2R} |K_\lambda * f(x)|^p\,dx \le \|K_\lambda\|_1^{p/p'}\int_{|x|>2R}\int_{\mathbb{R}} |f(x - y)|^p|K_\lambda(y)|\,dy\,dx.
+\]
+Si $f(x - y) \ne 0$, entonces $x - y \in [-R, R]$: $-R \le x - y \le R$, luego $x - R \le y \le x + R$. Tomando $|x| > 2R$:
+\begin{itemize}
+\item $x > 2R \Rightarrow y \ge x - R > 2R - R = R$, es decir, $y > R$;
+\item $x < -2R \Rightarrow y \le x + R < -2R + R = -R$, es decir, $y < -R$.
+\end{itemize}
+Así que solo cuenta $|y| > R$, y por Fubini
+\[
+\int_{|x|>2R} |K_\lambda * f(x)|^p\,dx \le M^{p/p'}\int_{|y|>R}\left(\int_{|x|>2R} |f(x - y)|^p\,dx\right)|K_\lambda(y)|\,dy \le M^{p/p'}\|f\|_p^p\int_{|y|>R} |K_\lambda(y)|\,dy,
+\]
+pues $\int_{|x|>2R} |f(x - y)|^p\,dx \le \int_{\mathbb{R}} |f(x - y)|^p\,dx = \int_{\mathbb{R}} |f(u)|^p\,du = \|f\|_p^p$. Por (3) de aproximación de la unidad, existe $\lambda_1$ tal que si $\lambda \ge \lambda_1$, $\int_{|y|>R} |K_\lambda(y)|\,dy < \frac{\varepsilon^p}{2M^{p/p'}\|f\|_p^p}$. Entonces, si $\lambda \ge \lambda_1$,
+\[
+\int_{|x|>2R} |f(x) - K_\lambda * f(x)|^p\,dx < \frac{\varepsilon^p}{2}.
+\]
+Así, si $\lambda \ge \max(\lambda_0, \lambda_1)$,
+\[
+\left(\int_{\mathbb{R}} |K_\lambda * f(x) - f(x)|^p\,dx\right)^{1/p} < \left(\frac{\varepsilon^p}{2} + \frac{\varepsilon^p}{2}\right)^{1/p} = \varepsilon.
+\]
+
+\textbf{01/12/2026}
+
+(3) Sea $f \in L_p(\mathbb{R})$, $1 \le p < \infty$, y fijamos $\varepsilon > 0$. Quiero $\lambda_0$ tal que $\lambda \ge \lambda_0 \Rightarrow \|f - K_\lambda * f\|_p < \varepsilon$. Recordemos que $M = \sup_\lambda \|K_\lambda\|_1$ y que $C_{00}(\mathbb{R})$ es denso en $L_p(\mathbb{R})$ (\cref{prop:prop_c00_denso}): existe $g \in C_{00}(\mathbb{R})$ con $\|f - g\|_p < \frac{\varepsilon}{3(M+1)}$. Entonces
+\[
+\|f - K_\lambda * f\|_p = \|f - g + g - K_\lambda * g + K_\lambda * g - K_\lambda * f\|_p \le \|f - g\|_p + \|g - K_\lambda * g\|_p + \|K_\lambda * g - K_\lambda * f\|_p.
+\]
+Observemos:
+\begin{itemize}
+\item $\|f - g\|_p < \frac{\varepsilon}{3(M+1)} < \frac{\varepsilon}{3}$ (porque $M + 1 > 1$);
+\item $\|K_\lambda * g - K_\lambda * f\|_p = \|K_\lambda * (g - f)\|_p \le \|f - g\|_p\|K_\lambda\|_1 < \frac{\varepsilon}{3(M+1)}M < \frac{\varepsilon}{3}$;
+\item como $g \in C_{00}(\mathbb{R})$, sabemos que $K_\lambda * g \to g$ en $\|\cdot\|_p$ (por el apartado (2)): existe $\lambda_0$ tal que $\lambda \ge \lambda_0 \Rightarrow \|K_\lambda * g - g\|_p < \frac{\varepsilon}{3}$.
+\end{itemize}
+Con todo esto, si $\lambda \ge \lambda_0$, $\|K_\lambda * f - f\|_p < \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} = \varepsilon$.
+\end{proof}
+
+\begin{nota}{Fuentes del Teorema 2.24}{nota_fuentes_2_24}
+La demostración de (1) y (2) sale de los apuntes del 26/11, donde al final se anota «creo que me falta un trozo». Ese trozo (elegir $\lambda \ge \max(\lambda_0, \lambda_1)$) y el apartado (3) salen de otros apuntes del 01/12. En (2) se ha cambiado la cota $\frac{\varepsilon}{(2R)^{1/p}}$ del papel por $\frac{\varepsilon}{(8R)^{1/p}}$, para que la parte (I) dé $\frac{\varepsilon^p}{2}$ (la región $|x| \le 2R$ mide $4R$).
+\end{nota}
+
+% REVISAR: en (3) se usa ‖K*h‖_p ≤ ‖K‖_1‖h‖_p (Young), que no está en los apuntes que hay. Falta el resultado 2.25.
+
+\subsection{Fórmula de inversión}
+
+\textbf{Queremos:} conociendo $\hat{f}(\xi)$, poder recuperar $f(x)$. Recordemos que si $K \in L_1(\mathbb{R})$, entonces $\hat{K} \in C_0(\mathbb{R})$.
+
+\begin{teorema}{Teorema 2.26}{thm_2_26}
+Sea $K \in L_1(\mathbb{R})$ par, con $H = \frac{1}{2\pi}\hat{K} \in L_1(\mathbb{R})$ y $\int_{\mathbb{R}} H = 1$. Entonces, para toda $f \in L_1(\mathbb{R})$,
+\[
+\lim_{\lambda\to\infty} \Big\|f - \underbrace{\frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)K\Big(\frac{\xi}{\lambda}\Big)e^{i\xi x}\,d\xi}_{f * H_\lambda}\Big\|_1 = 0,
+\]
+donde $H_\lambda(x) = \lambda H(\lambda x)$.
+\end{teorema}
+
+% REVISAR: el enunciado del Teorema 2.26 no está en los apuntes, solo su «reformulación» (sin el factor 1/2π y sin hipótesis sobre K). Las hipótesis (K par, K̂ ∈ L_1) salen de la demostración; el factor 1/(2π) y la normalización ∫H = 1 se han añadido para que cuadre con el Teorema 2.27, donde ∫K̂ = 2π y aparece 1/(2π). En el papel H = K̂.
+
+\begin{proof}
+\textbf{Idea:} escribir la integral como la convolución de $f$ con una aproximación de la unidad. Considero $H = \frac{1}{2\pi}\hat{K} \in L_1(\mathbb{R})$ y $(H_\lambda)_{\lambda>0}$, $H_\lambda(x) = \lambda H(\lambda x)$, que es una aproximación de la unidad (\cref{ej:ej_aprox_unidad} (1)). Por el \cref{thm:thm_2_24}, $g * H_\lambda \xrightarrow{\|\cdot\|_1} g$ para toda $g \in L_1(\mathbb{R})$.
+
+Para cada $\lambda > 0$ defino $K_\lambda(\xi) = K\left(\frac{\xi}{\lambda}\right)$. Tomamos $f \in L_1(\mathbb{R})$: $\hat{f} \in C_0(\mathbb{R})$ es acotada y $K_\lambda \in L_1(\mathbb{R})$, luego $\hat{f}K_\lambda \in L_1(\mathbb{R})$. Además $|\hat{f}(\xi)K_\lambda(\xi)e^{i\xi x}| = |\hat{f}(\xi)K_\lambda(\xi)|$, que es integrable, luego $\hat{f}(\xi)K_\lambda(\xi)e^{i\xi x} \in L_1(\mathbb{R})$ y la integral $\int_{\mathbb{R}} \hat{f}(\xi)K\left(\frac{\xi}{\lambda}\right)e^{i\xi x}\,d\xi$ existe.
+
+Notación: para $x \in \mathbb{R}$ fijo escribo $f_x(t) = f(t + x)$. Por el \cref{thm:thm_2_3} (1) y (3) ($\widehat{K_\lambda}(\xi) = \mathcal{F}(x \mapsto K(\frac{x}{\lambda}))(\xi) = \lambda\hat{K}(\lambda\xi)$) y la \cref{prop:prop_2_4},
+\begin{align*}
+\frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)K\Big(\frac{\xi}{\lambda}\Big)e^{i\xi x}\,d\xi &= \frac{1}{2\pi}\int_{\mathbb{R}} e^{i\xi x}\hat{f}(\xi)K_\lambda(\xi)\,d\xi = \frac{1}{2\pi}\int_{\mathbb{R}} \mathcal{F}(f_x)(\xi)K_\lambda(\xi)\,d\xi = \frac{1}{2\pi}\int_{\mathbb{R}} f_x(\xi)\widehat{K_\lambda}(\xi)\,d\xi \\
+&= \int_{\mathbb{R}} f(\xi + x)\,\lambda\,\frac{1}{2\pi}\hat{K}(\lambda\xi)\,d\xi = \int_{\mathbb{R}} f(\xi + x)H_\lambda(\xi)\,d\xi.
+\end{align*}
+Con $\xi + x = y$ ($\xi = y - x$), y como $K$ par $\Rightarrow$ $H$ par (ejercicio: si $g \in L_1$ es par, $\hat{g}$ es par),
+\[
+\int_{\mathbb{R}} f(y)H_\lambda(y - x)\,dy = \int_{\mathbb{R}} f(y)H_\lambda(x - y)\,dy = f * H_\lambda \xrightarrow[\lambda\to\infty]{\|\cdot\|_1} f. \qedhere
+\]
+\end{proof}
+
+\begin{observacion}{Convergencia uniforme}{obs_inversion_uniforme}
+Si $f \in L_1(\mathbb{R}) \cap C_0(\mathbb{R})$, entonces $\frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)K\left(\frac{\xi}{\lambda}\right)e^{i\xi x}\,d\xi = f * H_\lambda(x) \to f$ uniformemente en $\mathbb{R}$ (\cref{thm:thm_2_24} (1)). Entonces, para todo $x \in \mathbb{R}$,
+\[
+f(x) = \lim_{\lambda\to\infty} \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)K\Big(\frac{\xi}{\lambda}\Big)e^{i\xi x}\,d\xi.
+\]
+\end{observacion}
+
+\begin{proposicion}{Teorema de Lebesgue}{thm_lebesgue_subsucesion}
+Si $g_n \to g$ en $\|\cdot\|_1$, existe una subsucesión $(g_{n_k})_k$ tal que $g_{n_k}(x) \to g(x)$ para casi todo $x$.
+\end{proposicion}
+
+% REVISAR: ¿es este el Teorema 2.28? En los apuntes aparece sin número, citado dentro de la demostración del 2.27.
+
+\begin{teorema}{Teorema 2.27 (Fórmula de inversión)}{thm_2_27}
+Si $f \in L_1(\mathbb{R})$ y $\hat{f} \in L_1(\mathbb{R})$, entonces
+\[
+f(x) = \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)e^{i\xi x}\,d\xi \qquad \text{para casi todo } x \in \mathbb{R}.
+\]
+\end{teorema}
+
+% REVISAR: el enunciado del Teorema 2.27 no está en los apuntes; se ha reconstruido a partir de la demostración (usa |h_n| ≤ |f̂| ∈ L_1).
+
+\begin{proof}
+Tomamos $K(x) = e^{-|x|^2}$ (par). Sabemos que $\hat{K}(\xi) = \sqrt{\pi}\,e^{-\xi^2/4}$ (\cref{ej:ej_tf_gaussiana}), luego $\hat{K} \in L_1(\mathbb{R})$. Además
+\[
+\int_{\mathbb{R}} \hat{K}(\xi)\,d\xi = \sqrt{\pi}\int_{\mathbb{R}} e^{-\xi^2/4}\,d\xi = \sqrt{\pi}\int_{\mathbb{R}} e^{-(\xi/2)^2}\,d\xi = \sqrt{\pi}\int_{\mathbb{R}} e^{-t^2}\,2\,dt = 2\sqrt{\pi}\sqrt{\pi} = 2\pi.
+\]
+Entonces, por el \cref{thm:thm_2_26}, $f = \|\cdot\|_1\text{-}\lim_{\lambda\to\infty} \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)K\left(\frac{\xi}{\lambda}\right)e^{i\xi x}\,d\xi$. Por el \cref{prop:thm_lebesgue_subsucesion}, existe $(\lambda_n)_n$ con $\lambda_n \to \infty$ y, para casi todo $x$,
+\[
+f(x) = \lim_n \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)K\Big(\frac{\xi}{\lambda_n}\Big)e^{i\xi x}\,d\xi = \lim_n \frac{1}{2\pi}\int_{\mathbb{R}} \underbrace{\hat{f}(\xi)e^{-(\xi/\lambda_n)^2}e^{i\xi x}}_{h_n(\xi)}\,d\xi.
+\]
+Tenemos: $h_n$ integrables para todo $n$; $h_n(\xi) = \hat{f}(\xi)e^{-(\xi/\lambda_n)^2}e^{i\xi x} \xrightarrow{n\to\infty} \hat{f}(\xi)e^{i\xi x}$ para todo $\xi \in \mathbb{R}$; y $|h_n(\xi)| \le |\hat{f}(\xi)| \in L_1(\mathbb{R})$. Por el TCD,
+\[
+\lim_n \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)e^{-(\xi/\lambda_n)^2}e^{i\xi x}\,d\xi = \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)e^{i\xi x}\,d\xi. \qedhere
+\]
+\end{proof}
+
+\begin{proposicion}{Corolario 2.29}{cor_2_29}
+Si $f \in L_1(\mathbb{R})$ es continua y $\hat{f} \in L_1(\mathbb{R})$, entonces $f(x) = \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)e^{i\xi x}\,d\xi$ para todo $x \in \mathbb{R}$.
+\end{proposicion}
+
+% REVISAR: el enunciado del Corolario 2.29 no está en los apuntes; se ha reconstruido a partir de la demostración. No aparece el 2.28.
+
+\begin{proof}
+Defino $g(x) = \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)e^{i\xi x}\,d\xi = \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)e^{-i\xi(-x)}\,d\xi = \frac{1}{2\pi}\mathcal{F}(\hat{f})(-x)$, luego $g \in C_0(\mathbb{R})$. Por el \cref{thm:thm_2_27}, $g = f$ a.e., y si $g, h$ son continuas con $g(x) = h(x)$ para casi todo $x$, entonces $g(x) = h(x)$ para todo $x$.
+\end{proof}
+
+\begin{ejemplo}{Ecuación del calor}{ej_calor_inversion}
+Buscamos $u(x, t)$, $x \in \mathbb{R}$, $t \ge 0$, con $\frac{\partial u}{\partial t} = \alpha^2\frac{\partial^2 u}{\partial x^2}$ y $u(x, 0) = f(x)$. Tomando la transformada de Fourier respecto a $x$ (como en el \cref{ej:ej_calor_12}),
+\[
+\mathcal{F}_x(u(x, t))(\xi) = \hat{f}(\xi)e^{-\alpha^2\xi^2t} = \hat{f}(\xi)\hat{g}_t(\xi). \qquad \text{¿$u(x, t)$? ¿$g_t(x)$?}
+\]
+Por la fórmula de inversión (suponiendo que $g_t \in L_1 \cap C$),
+\begin{align*}
+g_t(x) &= \frac{1}{2\pi}\int_{\mathbb{R}} \hat{g}_t(\xi)e^{i\xi x}\,d\xi = \frac{1}{2\pi}\int_{\mathbb{R}} e^{-\alpha^2\xi^2t}e^{i\xi x}\,d\xi = \frac{1}{2\pi}\int_{\mathbb{R}} e^{-(\alpha^2\xi^2t - i\xi x)}\,d\xi \\
+&= \frac{1}{2\pi}\int_{\mathbb{R}} e^{-\left(\alpha\sqrt{t}\,\xi - \frac{ix}{2\alpha\sqrt{t}}\right)^2}e^{-\frac{x^2}{4\alpha^2t}}\,d\xi = \frac{1}{2\pi}e^{-\frac{x^2}{4\alpha^2t}}\int_{\mathbb{R}} e^{-\left(y - \frac{ix}{2\alpha\sqrt{t}}\right)^2}\frac{dy}{\alpha\sqrt{t}} = \frac{1}{2\pi}e^{-\frac{x^2}{4\alpha^2t}}\sqrt{\pi}\,\frac{1}{\alpha\sqrt{t}},
+\end{align*}
+usando (``otro día'') que $\int_{\mathbb{R}} e^{-(y - ia)^2}\,dy = \sqrt{\pi}$. Entonces
+\[
+g_t(x) = \frac{1}{2\sqrt{\pi}\,\alpha\sqrt{t}}e^{-\frac{x^2}{4\alpha^2t}} = \frac{1}{\sqrt{4\pi\alpha^2t}}e^{-\frac{x^2}{4\alpha^2t}}.
+\]
+Entonces $\mathcal{F}_x(u(x, t))(\xi) = \hat{f}(\xi)\hat{g}_t(\xi) = \widehat{f * g_t}(\xi)$ (\cref{prop:prop_tf_convolucion}), luego
+\[
+u(x, t) = (f * g_t)(x) = \int_{\mathbb{R}} f(y)g_t(x - y)\,dy = \frac{1}{\sqrt{4\pi\alpha^2t}}\int_{\mathbb{R}} f(y)e^{-\frac{(x-y)^2}{4\alpha^2t}}\,dy,
+\]
+la solución de la ecuación del calor.
+\end{ejemplo}
+
+% Cambio respecto al papel: allí aparece «·π·» en lugar de √π en el penúltimo paso (el resultado final sí usa √π). El paso de u a f*g_t usa la inyectividad de F.
+
+\textbf{03/12/2026}
+
+\begin{ejemplo}{Ecuación del calor: $g_t$ sin la fórmula de inversión}{ej_calor_dilatacion}
+Para $\frac{\partial u}{\partial t} = \alpha^2\frac{\partial^2 u}{\partial x^2}$, $u(x, 0) = f(x)$, vimos que $\mathcal{F}_x(u(x, t))(\xi) = \hat{f}(\xi)e^{-\alpha^2\xi^2t}$ con $e^{-\alpha^2\xi^2t} = \hat{g}_t(\xi)$, y $u(x, t) = (f * g_t)(x)$. Problema: de $\hat{g}_t$, ¿$g_t$?
+\begin{enumerate}
+\item[(1)] Con la fórmula de inversión (\cref{ej:ej_calor_inversion}).
+\item[(2)] Sabemos (\cref{thm:thm_2_3} (3)) que $\mathcal{F}(h(\lambda x))(\xi) = \frac{1}{\lambda}\hat{h}\left(\frac{\xi}{\lambda}\right)$, luego $\mathcal{F}(\lambda h(\lambda x))(\xi) = \hat{h}\left(\frac{\xi}{\lambda}\right)$. Sabemos también que si $h(x) = e^{-x^2}$, $\hat{h}(\xi) = \sqrt{\pi}\,e^{-\xi^2/4}$. Con $\lambda = \frac{1}{2\alpha\sqrt{t}}$,
+\begin{align*}
+\hat{g}_t(\xi) &= e^{-\alpha^2\xi^2t} = \frac{1}{\sqrt{\pi}}\sqrt{\pi}\,e^{-\frac{(2\alpha\sqrt{t}\,\xi)^2}{4}} \\
+&= \frac{1}{\sqrt{\pi}}\left(\sqrt{\pi}\,e^{-\frac{(\xi/\lambda)^2}{4}}\right) = \frac{1}{\sqrt{\pi}}\hat{h}\Big(\frac{\xi}{\lambda}\Big) \\
+&= \frac{1}{\sqrt{\pi}}\mathcal{F}(\lambda h(\lambda x))(\xi) = \mathcal{F}\Big(\frac{\lambda}{\sqrt{\pi}}h(\lambda x)\Big)(\xi).
+\end{align*}
+Entonces
+\[
+g_t(x) = \frac{\lambda}{\sqrt{\pi}}h(\lambda x) = \frac{1}{2\alpha\sqrt{\pi t}}e^{-\left(\frac{x}{2\alpha\sqrt{t}}\right)^2} = \frac{1}{\sqrt{4\pi\alpha^2t}}e^{-\frac{x^2}{4\alpha^2t}}.
+\]
+\end{enumerate}
+\end{ejemplo}
+
+% REVISAR: el último paso (de F(g_t) = F(λh(λx)/√π) a g_t = λh(λx)/√π) usa la inyectividad de F.
+
+\begin{ejemplo}{Ejemplo 1: ¿$f$ con $\hat{f}(\xi) = \frac{1}{(1+\xi^2)^2}$?}{ej_tf_inversa_1}
+\begin{enumerate}
+\item[(1)] $f(x) = \frac{1}{2\pi}\int_{\mathbb{R}} \frac{1}{(1+\xi^2)^2}e^{i\xi x}\,d\xi$ (paciencia).
+\item[(2)] Sabemos que $g(x) = e^{-|x|} \mapsto \hat{g}(\xi) = \frac{2}{1+\xi^2}$ (\cref{ej:ej_tf_exp_abs}). Entonces
+\[
+\hat{f}(\xi) = \frac{1}{(1+\xi^2)^2} = \frac{1}{4}\cdot\frac{2}{1+\xi^2}\cdot\frac{2}{1+\xi^2} = \frac{1}{4}\hat{g}(\xi)\hat{g}(\xi) = \frac{1}{4}\widehat{g * g}(\xi) \implies f(x) = \frac{1}{4}(g * g)(x).
+\]
+Tenemos que calcular $(g * g)(x) = \int_{\mathbb{R}} e^{-|y|}e^{-|x-y|}\,dy$.
+\begin{enumerate}
+\item[(a)] $x > 0$. Para $y < 0$: $-|y| = y$, $-|x - y| = y - x$; para $0 < y < x$: $-|y| = -y$, $-|x - y| = y - x$; para $y > x$: $-|y| = -y$, $-|x - y| = x - y$. Así
+\[
+(g * g)(x) = \int_{-\infty}^{0} e^{y}e^{y-x}\,dy + \underbrace{\int_{0}^{x} e^{-y}e^{y-x}\,dy}_{e^{-x}x} + \int_{x}^{+\infty} e^{-y}e^{x-y}\,dy = \dots = (1 + x)e^{-x}.
+\]
+\item[(b)] $x < 0$: análogamente, $(g * g)(x) = (1 - x)e^{x}$.
+\end{enumerate}
+Final: $(g * g)(x) = (1 + |x|)e^{-|x|}$, y $f(x) = \frac{1}{4}(1 + |x|)e^{-|x|}$, $x \in \mathbb{R}$.
+\end{enumerate}
+\end{ejemplo}
+
+% Cambios respecto al papel: en (b) pone (1−x)e^{−x} (es e^{x}) y el resultado final «g(x) = (1+|x|)e^{−x}» sin el factor 1/4 ni el valor absoluto en el exponente.
+
+\begin{ejemplo}{Ejemplo 2: una ecuación integral}{ej_ecuacion_integral}
+Buscar $y(t)$ tal que $\int_{-\infty}^{+\infty} y(t)y(x - t)\,dt = e^{-x^2}$. Supongamos que puedo calcular la transformada de Fourier de $y$ (porque $y \in L_1$). Busco $(y * y)(x) = e^{-x^2}$:
+\[
+\mathcal{F}((y * y)(x))(\xi) = \mathcal{F}(e^{-x^2})(\xi) \implies \widehat{y * y}(\xi) = \sqrt{\pi}\,e^{-\xi^2/4} \implies \hat{y}(\xi)^2 = \sqrt{\pi}\,e^{-\xi^2/4} \implies \hat{y}(\xi) = \pi^{1/4}e^{-\xi^2/8}.
+\]
+Sabemos que $\mathcal{F}(e^{-x^2})(\xi) = \sqrt{\pi}\,e^{-\xi^2/4}$ y $\mathcal{F}(\lambda h(\lambda x))(\xi) = \hat{h}\left(\frac{\xi}{\lambda}\right)$. Con $h(x) = e^{-x^2}$ y $\lambda = \sqrt{2}$,
+\[
+\hat{y}(\xi) = \frac{\pi^{1/4}}{\sqrt{\pi}}\underbrace{\sqrt{\pi}\,e^{-\frac{(\xi/\sqrt{2})^2}{4}}}_{\hat{h}(\xi/\lambda)} = \frac{1}{\pi^{1/4}}\mathcal{F}(\sqrt{2}\,h(\sqrt{2}x))(\xi) \implies y(x) = \frac{\sqrt{2}}{\pi^{1/4}}e^{-2x^2}.
+\]
+\end{ejemplo}
+
+% Cambio respecto al papel: allí pone F(2h(λx)) y y(x) = 2e^{−2x^2}/π^{1/4}; con λ = √2 el factor es √2 (se comprueba: con y = c e^{−2x^2}, y*y = c^2(√π/2)e^{−x^2}, luego c^2 = 2/√π).
+
+\begin{ejemplo}{Ejemplo 3: una EDO}{ej_edo_3}
+$y'' + 2y' + y = xe^{-x}\chi_{[0,+\infty[}(x)$. Tomando la transformada (suponemos que podemos):
+\[
+\mathcal{F}(y'') + 2\mathcal{F}(y') + \mathcal{F}(y) = \mathcal{F}(xe^{-x}\chi_{[0,+\infty[}(x)) = \frac{1}{(1+i\xi)^2} \quad \text{(ejercicio)},
+\]
+con $\mathcal{F}(y') = i\xi\hat{y}(\xi)$ y $\mathcal{F}(y'') = -\xi^2\hat{y}(\xi)$. Entonces
+\[
+-\xi^2\hat{y} + 2i\xi\hat{y} + \hat{y} = \frac{1}{(1+i\xi)^2} \implies (1 + i\xi)^2\hat{y} = \frac{1}{(1+i\xi)^2} \implies \hat{y} = \frac{1}{(1+i\xi)^2}\cdot\frac{1}{(1+i\xi)^2} = \hat{f}(\xi)\hat{f}(\xi) = \widehat{f * f}(\xi),
+\]
+con $f(x) = xe^{-x}\chi_{[0,+\infty[}(x)$. Luego
+\[
+y(x) = (f * f)(x) = \int_{\mathbb{R}} te^{-t}\chi_{[0,+\infty[}(t)\,(x - t)e^{-(x-t)}\chi_{[0,+\infty[}(x - t)\,dt = \dots = \frac{x^3}{6}e^{-x}\chi_{[0,+\infty[}(x).
+\]
+\end{ejemplo}
+
+\begin{proposicion}{Proposición 2.30}{prop_2_30}
+Si $f \in C^2(\mathbb{R})$ y $f, f', f'' \in L_1(\mathbb{R})$, entonces $\hat{f} \in L_1(\mathbb{R})$.
+\end{proposicion}
+
+% REVISAR: el enunciado sale de la primera línea de la demostración («Basta ver: f ∈ C^2, f, f', f'' ∈ L_1 ⇒ f̂ ∈ L_1»).
+
+\begin{proof}
+Sabemos (\cref{thm:thm_2_5}) que $\mathcal{F}(f') = i\xi\hat{f}(\xi)$ y $\mathcal{F}(f'') = -\xi^2\hat{f}(\xi)$. Ahora:
+\begin{itemize}
+\item $\hat{f} \in C_0(\mathbb{R}) \Rightarrow \hat{f}\chi_{[-1,1]} \in L_1(\mathbb{R}) \Rightarrow$ existe $\int_{-1}^{1} |\hat{f}(\xi)|\,d\xi$.
+\item Si $\xi > 1$, $\hat{f}(\xi) = -\frac{1}{\xi^2}\mathcal{F}(f'')(\xi)$, luego $|\hat{f}(\xi)| = \frac{1}{\xi^2}|\mathcal{F}(f'')(\xi)| \le \frac{M}{\xi^2}$, pues $\mathcal{F}(f'') \in C_0(\mathbb{R})$ es acotada. Entonces $\int_1^{+\infty} |\hat{f}(\xi)|\,d\xi \le M\int_1^{+\infty} \frac{1}{\xi^2}\,d\xi < \infty$.
+\item Con el mismo argumento, $\int_{-\infty}^{-1} |\hat{f}(\xi)|\,d\xi$ existe.
+\end{itemize}
+Tenemos que $\int_{\mathbb{R}} |\hat{f}(\xi)|\,d\xi$ existe.
+\end{proof}
+
+\begin{definicion}{Antitransformada de Fourier}{antitransformada}
+Se define la \textbf{antitransformada de Fourier}
+\[
+\bar{\mathcal{F}}(g)(x) = \int_{\mathbb{R}} g(\xi)e^{i\xi x}\,d\xi, \qquad \bar{\mathcal{F}}: L_1(\mathbb{R}) \to C_0(\mathbb{R}).
+\]
+\end{definicion}
+
+\begin{observacion}{$\mathcal{F}$ y $\bar{\mathcal{F}}$}{obs_f_antif}
+$\mathcal{F}: L_1(\mathbb{R}) \to C_0(\mathbb{R})$ y $\bar{\mathcal{F}}: L_1(\mathbb{R}) \to C_0(\mathbb{R})$. ``Cuando todo va bien'', $\frac{1}{2\pi}\bar{\mathcal{F}}(\mathcal{F}(f)) = f$, es decir, ``$\frac{1}{2\pi}\bar{\mathcal{F}} \circ \mathcal{F} = \mathrm{Id}$'' (como $T: A \to B$ y $T^{-1}: B \to A$).
+\end{observacion}
+
+\textbf{Pregunta:} ¿cuál es el espacio para que $\mathcal{F}$ sea biyectiva? En el espacio de Schwartz $S(\mathbb{R})$, tenemos que $\xi \mapsto \xi^k\hat{f}(\xi)$ es continua (y tiende a $0$) para todo $k \in \mathbb{N}$. Entonces, para todo $k$ existe $M_k$ con $|\xi^k||\hat{f}(\xi)| \le M_k$ para todo $\xi$, es decir, $|\hat{f}(\xi)| \le \frac{M_k}{|\xi|^k}$: $\hat{f}$ se va a $0$ más rápido que $\frac{1}{\xi^k}$.
+
+% REVISAR: el espacio de Schwartz S(R) no se define en los apuntes; aparece directamente en S'(R). Se ha añadido su nombre en esta frase.
+
+\begin{definicion}{Distribuciones}{distribuciones}
+$S'(\mathbb{R}) = \{T: S(\mathbb{R}) \to \mathbb{C} \;/\; T \text{ lineal y continua}\}$ es el \textbf{espacio de distribuciones}. Se puede definir una transformada de Fourier $\mathcal{F}: S'(\mathbb{R}) \to S'(\mathbb{R})$.
+\end{definicion}
+
+\begin{ejemplo}{La delta de Dirac}{ej_delta}
+$\delta_0: S(\mathbb{R}) \to \mathbb{C}$, $f \mapsto \delta_0(f) = f(0)$. Además $\mathcal{F}(\delta_0)(\xi) = 1$ para todo $\xi$.
+\end{ejemplo}
