@@ -351,3 +351,125 @@ Es decir, $g$ cumple $g'(\xi) = -\frac{1}{2}\xi g(\xi)$. Entonces
 \]
 con $K = g(0) = \hat{f}(0) = \int_{\mathbb{R}} e^{-x^2}\,dx = \sqrt{\pi}$. Luego $\hat{f}(\xi) = \sqrt{\pi}\,e^{-\xi^2/4}$, como en el \cref{ej:ej_tf_gaussiana}.
 \end{ejemplo}
+
+\textbf{12/11/2026}
+
+% REVISAR: no hay apuntes del 10/11; entre el Teorema 2.5 y el Teorema 2.9 (Hölder) faltan los resultados 2.6–2.8.
+
+\begin{ejemplo}{EDO lineal de orden $n$ con coeficientes constantes}{ej_edo_coef_ctes}
+Tenemos la EDO $a_ny^{(n)} + a_{n-1}y^{(n-1)} + \dots + a_2y'' + a_1y' + a_0y = f$. Entonces
+\[
+\mathcal{F}(a_ny^{(n)} + \dots + a_1y' + a_0y) = \mathcal{F}(f), \qquad a_n\mathcal{F}(y^{(n)}) + \dots + a_2\mathcal{F}(y'') + a_1\mathcal{F}(y') + a_0\mathcal{F}(y) = \mathcal{F}(f).
+\]
+Sabemos que $\mathcal{F}(y^{(k)}) = (i\xi)^k\mathcal{F}(y)$ (\cref{thm:thm_2_5}), luego
+\[
+a_n(i\xi)^n\hat{y} + a_{n-1}(i\xi)^{n-1}\hat{y} + \dots + a_2(i\xi)^2\hat{y} + a_1(i\xi)\hat{y} + a_0\hat{y} = \hat{f}, \qquad \hat{y}\left(a_n(i\xi)^n + \dots + a_1(i\xi) + a_0\right) = \hat{f}.
+\]
+Entonces
+\[
+\hat{y} = \frac{\hat{f}}{a_n(i\xi)^n + \dots + a_1(i\xi) + a_0}. \qquad \text{¿$y(x)$?}
+\]
+\end{ejemplo}
+
+\begin{ejemplo}{Ecuación del calor}{ej_calor_12}
+Incógnita: $u(x, t)$, $x \in \mathbb{R}$, $t \in [0, +\infty[$, con
+\[
+\frac{\partial u}{\partial t} = \alpha\frac{\partial^2 u}{\partial x^2} \qquad (\alpha > 0).
+\]
+Vamos a tomar la transformada de Fourier respecto a la variable $x$. Para cada $t$ fijo considero
+\[
+U(\xi, t) = \mathcal{F}_x(u(x, t)) = \int_{\mathbb{R}} u(x, t)e^{-i\xi x}\,dx.
+\]
+Entonces $\mathcal{F}_x\left(\frac{\partial u}{\partial t}\right) = \alpha\mathcal{F}_x\left(\frac{\partial^2 u}{\partial x^2}\right)$, donde
+\[
+\mathcal{F}_x\left(\frac{\partial u}{\partial t}\right) = \int_{\mathbb{R}} \frac{\partial u}{\partial t}(x, t)e^{-i\xi x}\,dx = \frac{\partial}{\partial t}\int_{\mathbb{R}} u(x, t)e^{-i\xi x}\,dx = \frac{\partial}{\partial t}U(\xi, t), \qquad \mathcal{F}_x\left(\frac{\partial^2 u}{\partial x^2}\right) = (i\xi)^2\mathcal{F}_x(u(x, t)) = (i\xi)^2U(\xi, t).
+\]
+Para cada $\xi \in \mathbb{R}$ fijo escribo $y_\xi(t) = U(\xi, t)$. Tengo
+\[
+\frac{dy_\xi}{dt} = \alpha(i\xi)^2y_\xi = -\alpha\xi^2y_\xi,
+\]
+una EDO de variables separables, luego $y_\xi(t) = Ke^{-\alpha\xi^2t}$. Es decir, $U(\xi, t) = Ke^{-\alpha\xi^2t} = \mathcal{F}_x(u(x, t))$. ¿$u(x, t)$?
+
+Necesitamos ``volver hacia atrás'': reconstruir $f$ a partir de $\hat{f}$. Si conozco $\hat{f}$, ¿puedo recuperar $f$?
+\end{ejemplo}
+
+% Cambio respecto al papel: en la EDO de y_ξ falta el factor α (pone (iξ)^2 y_ξ = −ξ^2 y_ξ), pero la solución sí lleva α. La constante K depende de ξ (es K(ξ)); en el papel no se dice.
+
+\textbf{Idea:} intentar representar $f$ como $f * K$.
+
+\subsection{Espacios $L_p$}
+
+Tenemos $\Omega \subseteq \mathbb{R}^n$ medible. Si $f: \Omega \to \mathbb{C}$, existen $f_1, f_2: \Omega \to \mathbb{R}$ con $f = f_1 + if_2$ ($f_1 = \operatorname{Re} f$, $f_2 = \operatorname{Im} f$); $f$ es medible e integrable si $f_1$ y $f_2$ lo son.
+
+\begin{definicion}{Espacios $\mathcal{L}_p(\Omega)$}{lp_omega}
+Para $1 \le p < \infty$,
+\[
+\mathcal{L}_p(\Omega) = \{f: \Omega \to \mathbb{C} \;/\; |f|^p \text{ es integrable (Lebesgue)}\}, \qquad \|f\|_p = \left(\int_\Omega |f(x)|^p\,dx\right)^{1/p}.
+\]
+\end{definicion}
+
+Quiero que $\mathcal{L}_p(\Omega)$ sea un espacio vectorial y $\|\cdot\|_p$ una norma ($\to$ distancia $\to$ topología $\to$ convergencia):
+\begin{itemize}
+\item Espacio vectorial: (1) $f \in \mathcal{L}_p(\Omega)$, $\alpha \in \mathbb{C}$ $\Rightarrow$ $\alpha f \in \mathcal{L}_p(\Omega)$; (2) $f, g \in \mathcal{L}_p(\Omega)$ $\Rightarrow$ $f + g \in \mathcal{L}_p(\Omega)$.
+\item Norma: (a) $\|\alpha f\|_p = |\alpha|\|f\|_p$; (b) $\|f + g\|_p \le \|f\|_p + \|g\|_p$; (c) $\|f\|_p = 0 \iff f = 0$.
+\end{itemize}
+Observemos que (a)$\Rightarrow$(1) y (b)$\Rightarrow$(2). En (c), ($\Leftarrow$) es obvio ($f = 0 \Rightarrow \int |f|^p\,dx = 0$).
+
+\begin{ejemplo}{$\|f\|_p = 0$ no implica $f = 0$}{ej_norma_cero}
+Sea $\Omega = [0, 1]$ y $f: [0, 1] \to \mathbb{C}$, $f(x) = 1$ si $x \in \mathbb{Q}$ y $f(x) = 0$ si $x \notin \mathbb{Q}$. Entonces $|f(x)|^p = f(x)$, $\int_{[0,1]} |f(x)|^p\,dx = 0$ y $\|f\|_p = 0$, pero $f \ne 0$.
+\end{ejemplo}
+
+\begin{observacion}{Homogeneidad}{obs_homog_lp}
+Si $f \in \mathcal{L}_p(\Omega)$ y $\alpha \in \mathbb{C}$, entonces $\left(\int_\Omega |\alpha f(x)|^p\,dx\right)^{1/p} = |\alpha|\left(\int_\Omega |f(x)|^p\,dx\right)^{1/p}$.
+\end{observacion}
+
+\begin{nota}{$L_1$ por acotada}{nota_l1_acotada}
+Si $f \in \mathcal{L}_1(\Omega)$ y $g: \Omega \to \mathbb{C}$ es acotada (y medible), entonces
+\[
+\int_\Omega |f(x)g(x)|\,dx = \int_\Omega |f(x)||g(x)|\,dx \le \int_\Omega |f(x)|\underbrace{\sup_{y\in\Omega} |g(y)|}_{\|g\|_\infty}\,dx = \|g\|_\infty\int_\Omega |f(x)|\,dx = \|f\|_1\|g\|_\infty.
+\]
+Es decir, $fg \in \mathcal{L}_1(\Omega)$ y $\|fg\|_1 \le \|f\|_1\|g\|_\infty$.
+\end{nota}
+
+\begin{definicion}{Exponente conjugado}{exp_conjugado}
+Si $1 < p < \infty$, el \textbf{conjugado} de $p$ es el número $p'$ que cumple $\frac{1}{p} + \frac{1}{p'} = 1$ (es decir, $p' = \frac{p}{p-1}$). Notación: si $p = 1$, $p' = \infty$.
+\end{definicion}
+
+\begin{teorema}{Teorema 2.9 (Desigualdad de Hölder)}{thm_2_9}
+Sea $1 < p < \infty$, $f \in \mathcal{L}_p(\Omega)$ y $g \in \mathcal{L}_{p'}(\Omega)$. Entonces $fg \in \mathcal{L}_1(\Omega)$ y
+\[
+\int_\Omega |f(x)||g(x)|\,dx \le \left(\int_\Omega |f(x)|^p\,dx\right)^{1/p}\left(\int_\Omega |g(x)|^{p'}\,dx\right)^{1/p'}.
+\]
+\end{teorema}
+
+\begin{proof}
+Si $\|f\|_p = 0$ o $\|g\|_{p'} = 0$, entonces $f = 0$ a.e. o $g = 0$ a.e., luego $fg = 0$ a.e. y $\int_\Omega |fg| = 0$.
+
+Podemos suponer, pues, $\|f\|_p \ne 0$ y $\|g\|_{p'} \ne 0$. Defino $F, G: \Omega \to \mathbb{C}$,
+\[
+F(x) = \frac{|f(x)|}{\|f\|_p}, \qquad G(x) = \frac{|g(x)|}{\|g\|_{p'}}.
+\]
+Entonces
+\[
+\int_\Omega F(x)^p\,dx = \int_\Omega \frac{|f(x)|^p}{\|f\|_p^p}\,dx = \frac{1}{\|f\|_p^p}\int_\Omega |f(x)|^p\,dx = 1, \qquad \int_\Omega G(x)^{p'}\,dx = 1 \text{ (igual)}.
+\]
+Sean $E_F = \{x \in \Omega : F(x) \ne 0\}$ y $E_G = \{x \in \Omega : G(x) \ne 0\}$; sabemos que $m(E_F) > 0$ y $m(E_G) > 0$.
+
+\textit{Caso 1:} $E_F \cap E_G = \emptyset$. Entonces $F(x)G(x) = 0$ para todo $x \in \Omega$, luego $f(x)g(x) = 0$ para todo $x \in \Omega$, $\int_\Omega |f(x)g(x)|\,dx = 0$ y la desigualdad se cumple.
+
+\textit{Caso 2:} $E_F \cap E_G \ne \emptyset$. Entonces $\int_\Omega F(x)G(x)\,dx = \int_{E_F\cap E_G} F(x)G(x)\,dx$. Para cada $x \in E_F \cap E_G$ puedo encontrar $s, t \in \mathbb{R}$ tales que
+\[
+F(x) = e^{t/p}, \quad G(x) = e^{s/p'} \qquad (t = p\log F(x),\ s = p'\log G(x)).
+\]
+La función $h: \mathbb{R} \to \mathbb{R}$, $h(u) = e^u$, es convexa: $h(\lambda u + (1-\lambda)v) \le \lambda h(u) + (1-\lambda)h(v)$. Con $\lambda = \frac{1}{p}$, $1 - \lambda = \frac{1}{p'}$:
+\[
+h\left(\frac{1}{p}t + \frac{1}{p'}s\right) \le \frac{1}{p}h(t) + \frac{1}{p'}h(s).
+\]
+% REVISAR: la demostración se corta aquí (fin de la pág. 3 del 12/11). Lo que sigue no está en los apuntes.
+\end{proof}
+
+\begin{nota}{Demostración incompleta}{nota_holder_incompleta}
+Los apuntes del 12/11 terminan en este punto. Para acabar: la desigualdad anterior dice $F(x)G(x) = e^{t/p + s/p'} \le \frac{1}{p}F(x)^p + \frac{1}{p'}G(x)^{p'}$; integrando, $\int_\Omega FG \le \frac{1}{p} + \frac{1}{p'} = 1$, que es la desigualdad de Hölder dividida entre $\|f\|_p\|g\|_{p'}$. (Completado aquí, no copiado de clase.)
+\end{nota}
+
+% REVISAR: en el papel, entre paréntesis, «∃E_F nulo / F(x)≠0 ∀x∉E_F», que no cuadra con lo siguiente (E_F de medida positiva); se ha omitido.
