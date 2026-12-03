@@ -782,3 +782,269 @@ Dado $\varepsilon > 0$, elijo $f_0, g_0 \in C_{00}(\mathbb{R})$ con $\|f - f_0\|
 \end{proof}
 
 % Cambio respecto al papel: en la última cota pone ‖f‖_1 en lugar de ‖f_0‖_1; en la elección de g_0 sí usa ‖f_0‖_1.
+
+\textbf{26/11/2026}
+
+% REVISAR: entre la clase del 19/11 y esta faltan los resultados 2.15–2.22 (entre ellos el teorema de Young, que se cita aquí). ¿Clase del 24/11?
+
+Si $f \in L_p(\mathbb{R})$ y $g \in L_q(\mathbb{R})$: (1) ¿existe $f * g$? (2) ¿en qué espacio vive $f * g$? Por ejemplo, el teorema de Young aplicado a $p$ y $q = p'$ da $\frac{1}{r} = \frac{1}{p} + \frac{1}{p'} - 1 = 0$, luego $r = \infty$.
+
+\begin{teorema}{Teorema 2.23}{thm_2_23}
+Sea $f \in L_1(\mathbb{R})$ y $g \in C^m(\mathbb{R})$ con $g^{(k)}$ acotada para todo $k \le m$. Entonces $f * g \in C^m(\mathbb{R})$ y $\dfrac{d^k(f * g)}{dx^k} = f * g^{(k)}$.
+\end{teorema}
+
+% REVISAR: en el papel la fórmula de d^k(f*g)/dx^k se queda en blanco («= »); se ha puesto f * g^{(k)}, que es lo que da la demostración.
+
+\begin{proof}
+Aplicar el teorema de derivación bajo el signo integral a $F(x, y) = f(y)g(x - y)$.
+\end{proof}
+
+\subsection{Aproximaciones de la unidad}
+
+Sabemos que $*$ no tiene unidad (\cref{obs:obs_sin_unidad_dem}): no existe $u$ con $u * f = f$ para toda $f$.
+
+\textbf{Idea:} encontrar una familia de funciones $(K_\lambda)_{\lambda\in\Lambda}$ tal que $K_\lambda * f \to f$.
+
+\begin{definicion}{Aproximación de la unidad}{aprox_unidad}
+Una \textbf{aproximación de la unidad} es una familia $\{K_\lambda\}_{\lambda\in\Lambda} \subseteq L_1(\mathbb{R})$, con $\Lambda \subseteq\, ]0, \infty[$ un conjunto de parámetros, que cumple:
+\begin{enumerate}
+\item[(1)] $\int_{\mathbb{R}} K_\lambda(x)\,dx = 1$ para todo $\lambda$;
+\item[(2)] $\sup_\lambda \|K_\lambda\|_1 < \infty$;
+\item[(3)] $\lim_{\lambda\to\infty} \int_{|x|>\delta} |K_\lambda(x)|\,dx = 0$ para todo $\delta > 0$.
+\end{enumerate}
+\end{definicion}
+
+\begin{ejemplo}{Aproximaciones de la unidad}{ej_aprox_unidad}
+\begin{enumerate}
+\item[(1)] Tomar $f \in L_1(\mathbb{R})$ con $\int_{\mathbb{R}} f(x)\,dx = 1$ y definir, para $\lambda > 0$, $K_\lambda(x) = \lambda f(\lambda x)$. Es una aproximación de la unidad:
+\begin{enumerate}
+\item[1.] $\int_{\mathbb{R}} K_\lambda(x)\,dx = \lambda\int_{\mathbb{R}} f(\lambda x)\,dx = \lambda\int_{\mathbb{R}} f(u)\frac{1}{\lambda}\,du = \int_{\mathbb{R}} f(u)\,du = 1$.
+\item[2.] $\int_{\mathbb{R}} |K_\lambda(x)|\,dx = \int_{\mathbb{R}} |\lambda f(\lambda x)|\,dx = \int_{\mathbb{R}} |f(u)|\,du = \|f\|_1$.
+\item[3.] Con $\lambda x = u$ ($dx = \frac{1}{\lambda}du$; $|x| > \delta \iff |u| > \delta\lambda$):
+\[
+\int_{|x|>\delta} |K_\lambda(x)|\,dx = \int_{|x|>\delta} |\lambda f(\lambda x)|\,dx = \int_{|u|>\lambda\delta} |f(u)|\,du \xrightarrow[\lambda\to\infty]{} 0 \quad (\lambda\delta \to \infty).
+\]
+\end{enumerate}
+Por ejemplo, $f(x) = e^{-\pi|x|^2}$ cumple $\int_{\mathbb{R}} f(x)\,dx = 1$ (consecuencia de que $\int_{\mathbb{R}} e^{-|x|^2}\,dx = \sqrt{\pi}$).
+
+\item[(2)] Funciones en $C^\infty(\mathbb{R})$ con soporte en $[-1, 1]$. Definimos
+\[
+\varphi: \mathbb{R} \to \mathbb{R}, \quad \varphi(x) = \begin{cases} e^{-1/x}, & x > 0, \\ 0, & x \le 0, \end{cases} \qquad \varphi \in C^\infty(\mathbb{R}),
+\]
+y $\psi: \mathbb{R} \to \mathbb{R}$, $\psi(x) = \varphi(1 + x)\varphi(1 - x)$, $\psi \in C^\infty(\mathbb{R})$. Si $x \notin [-1, 1]$:
+\begin{itemize}
+\item $x > 1 \Rightarrow 1 - x < 0 \Rightarrow \varphi(1 - x) = 0 \Rightarrow \psi(x) = 0$;
+\item $x < -1 \Rightarrow 1 + x < 0 \Rightarrow \varphi(1 + x) = 0 \Rightarrow \psi(x) = 0$.
+\end{itemize}
+Luego $\operatorname{sop}\psi \subseteq [-1, 1]$. Defino $h(x) = \psi(|x|^2)$: $h \in C^\infty(\mathbb{R})$ y $\operatorname{sop} h \subseteq [-1, 1]$; como es continua y de soporte compacto, $h \in L_1(\mathbb{R})$. Sea $a = \int_{\mathbb{R}} h(x)\,dx$ y defino $f(x) = \frac{1}{a}h(x)$. Obviamente $f \in L_1(\mathbb{R})$ y $\int_{\mathbb{R}} f(x)\,dx = 1$.
+
+Para cada $n \in \mathbb{N}$ defino $K_n(x) = nf(nx)$, aproximación de la identidad por (1). Cumplen $K_n(x) \ge 0$ para todo $x$ y todo $n$, $\int_{\mathbb{R}} K_n(x)\,dx = 1$ y $\operatorname{sop} K_n \subseteq [-\frac{1}{n}, \frac{1}{n}]$. Además
+\[
+\lim_{n\to\infty} K_n(x) = \begin{cases} +\infty, & x = 0, \\ 0, & x \ne 0, \end{cases} \qquad \text{``}\delta = \lim_{n\to\infty} K_n\text{''}.
+\]
+
+\item[(3)] Núcleo de Poisson ($t > 0$): $P_t(x) = \dfrac{1}{\pi}\,\dfrac{t}{t^2 + |x|^2}$.
+
+\item[(4)] Núcleo de Gauss--Weierstraß: $W_t(x) = (4\pi t)^{-1/2}e^{-\frac{|x|^2}{4t}}$, $t > 0$.
+\end{enumerate}
+\end{ejemplo}
+
+% REVISAR: el denominador del núcleo de Poisson en el papel parece «t+|x|^2» o «1+|x|^2»; se ha puesto el habitual t^2+|x|^2. En (3) y (4) el parámetro es t (con t → 0), no λ → ∞; en clase no se dice. Que a > 0 (para definir f) tampoco se justifica (ψ ≥ 0 y no es nula).
+
+\begin{teorema}{Teorema 2.24}{thm_2_24}
+Sea $\{K_\lambda\}_{\lambda\in\Lambda}$ una aproximación de la unidad. Entonces:
+\begin{enumerate}
+\item[(1)] $f \in C_0(\mathbb{R}) \Rightarrow K_\lambda * f \to f$ uniformemente;
+\item[(2)] $f \in C_{00}(\mathbb{R}) \Rightarrow K_\lambda * f \to f$ en $\|\cdot\|_p$ para todo $1 \le p \le \infty$;
+\item[(3)] $1 \le p < \infty$, $f \in L_p(\mathbb{R}) \Rightarrow K_\lambda * f \to f$ en $L_p$.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+Sea $M = \sup_\lambda \|K_\lambda\|_1$.
+
+(1) Como $K_\lambda \in L_1(\mathbb{R})$ y $f \in C_0(\mathbb{R})$, $K_\lambda * f \in C_0(\mathbb{R})$ y es uniformemente continua (\cref{thm:thm_conv_c0}).
+
+\textit{Obs:} si $f \in C_0(\mathbb{R})$, $f$ es uniformemente continua (ejercicio).
+
+Quiero $K_\lambda * f \to f$ uniformemente: $\sup_{x\in\mathbb{R}} |K_\lambda * f(x) - f(x)| \xrightarrow[\lambda]{} 0$, es decir, para todo $\varepsilon > 0$ existe $\lambda_0 > 0$ tal que $\lambda \ge \lambda_0 \Rightarrow |K_\lambda * f(x) - f(x)| < \varepsilon$ para todo $x$. Dado $x \in \mathbb{R}$, usando $\int_{\mathbb{R}} K_\lambda = 1$,
+\[
+|f(x) - (K_\lambda * f)(x)| = \left|f(x)\underbrace{\int_{\mathbb{R}} K_\lambda(y)\,dy}_{1} - \int_{\mathbb{R}} f(x - y)K_\lambda(y)\,dy\right| = \left|\int_{\mathbb{R}} (f(x) - f(x - y))K_\lambda(y)\,dy\right| \le \int_{\mathbb{R}} |f(x) - f(x - y)||K_\lambda(y)|\,dy.
+\]
+Fijo $\varepsilon > 0$. Como $f$ es uniformemente continua, existe $\delta > 0$ tal que $|s - t| < \delta \Rightarrow |f(s) - f(t)| < \frac{\varepsilon}{2M}$. Partimos la integral (cerca de $0$ controla $f$; lejos, $K_\lambda$):
+\[
+\int_{\mathbb{R}} |f(x) - f(x - y)||K_\lambda(y)|\,dy = \int_{|y|<\delta} |f(x) - f(x - y)||K_\lambda(y)|\,dy + \int_{|y|\ge\delta} |f(x) - f(x - y)||K_\lambda(y)|\,dy.
+\]
+(I) Si $|y| < \delta$, $|x - (x - y)| = |y| < \delta$, luego $|f(x) - f(x - y)| < \frac{\varepsilon}{2M}$ y
+\[
+\int_{|y|<\delta} |f(x) - f(x - y)||K_\lambda(y)|\,dy < \frac{\varepsilon}{2M}\int_{|y|<\delta} |K_\lambda(y)|\,dy \le \frac{\varepsilon}{2M}\int_{\mathbb{R}} |K_\lambda(y)|\,dy = \frac{\varepsilon}{2M}\|K_\lambda\|_1 \le \frac{\varepsilon}{2},
+\]
+cierto para todo $\lambda$.
+
+(II) $|f(x) - f(x - y)| \le |f(x)| + |f(x - y)| \le 2\|f\|_\infty$. Por la propiedad (3) de aproximación de la unidad, existe $\lambda_0$ tal que si $\lambda \ge \lambda_0$, $\int_{|y|>\delta} |K_\lambda(y)|\,dy < \frac{\varepsilon}{4\|f\|_\infty}$. Entonces
+\[
+\int_{|y|\ge\delta} |f(x) - f(x - y)||K_\lambda(y)|\,dy \le 2\|f\|_\infty\int_{|y|\ge\delta} |K_\lambda(y)|\,dy < 2\|f\|_\infty\frac{\varepsilon}{4\|f\|_\infty} = \frac{\varepsilon}{2}.
+\]
+Entonces, si $\lambda \ge \lambda_0$, $|(K_\lambda * f)(x) - f(x)| < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon$, para todo $x$.
+
+(2) Sea $f \in C_{00}(\mathbb{R})$. Por (1), $K_\lambda * f \to f$ uniformemente en $\mathbb{R}$ (el caso $p = \infty$). Quiero $K_\lambda * f \to f$ en $\|\cdot\|_p$: $\|K_\lambda * f - f\|_p \to 0$, es decir, para todo $\varepsilon > 0$ existe $\lambda_0 > 0$ tal que si $\lambda \ge \lambda_0$, $\left(\int_{\mathbb{R}} |K_\lambda * f(x) - f(x)|^p\,dx\right)^{1/p} < \varepsilon$. Como $f \in C_{00}(\mathbb{R})$, existe $R$ con $\operatorname{sop} f \subseteq [-R, R]$, y
+\[
+\int_{\mathbb{R}} |K_\lambda * f(x) - f(x)|^p\,dx = \underbrace{\int_{|x|>2R} \dots\,dx}_{\text{(II)}} + \underbrace{\int_{|x|\le 2R} \dots\,dx}_{\text{(I)}}.
+\]
+(I) Como $K_\lambda \in L_1(\mathbb{R})$ y $f \in C_{00}(\mathbb{R})$ (acotada), $K_\lambda * f \in C_0(\mathbb{R})$ es acotada, luego $K_\lambda * f - f$ es acotada y $\|K_\lambda * f - f\|_\infty < \infty$:
+\[
+\int_{[-2R,2R]} |f(x) - (K_\lambda * f)(x)|^p\,dx \le \int_{[-2R,2R]} \|f - K_\lambda * f\|_\infty^p\,dx = \|f - K_\lambda * f\|_\infty^p\cdot 4R.
+\]
+Dado $\varepsilon > 0$, por (1) existe $\lambda_0 > 0$ tal que si $\lambda \ge \lambda_0$, $\|f - K_\lambda * f\|_\infty < \frac{\varepsilon}{(8R)^{1/p}}$. Entonces $\int_{|x|\le 2R} |f(x) - K_\lambda * f(x)|^p\,dx < \frac{\varepsilon^p}{2}$.
+
+(II) Si $|x| > 2R$, $f(x) = 0$ ($x \notin [-R, R]$), luego
+\[
+\int_{|x|>2R} |f(x) - (K_\lambda * f)(x)|^p\,dx = \int_{|x|>2R} |K_\lambda * f(x)|^p\,dx.
+\]
+Miramos el integrando: para casi todo $|x| > 2R$, por Hölder ($\frac{1}{p} + \frac{1}{p'} = 1$),
+\begin{align*}
+|K_\lambda * f(x)|^p &= \left|\int_{\mathbb{R}} f(x - y)K_\lambda(y)\,dy\right|^p \le \left(\int_{\mathbb{R}} |f(x - y)||K_\lambda(y)|^{1/p}|K_\lambda(y)|^{1/p'}\,dy\right)^p \\
+&\le \left[\left(\int_{\mathbb{R}} |f(x - y)|^p|K_\lambda(y)|\,dy\right)^{1/p}\left(\int_{\mathbb{R}} |K_\lambda(y)|\,dy\right)^{1/p'}\right]^p = \|K_\lambda\|_1^{p/p'}\int_{\mathbb{R}} |f(x - y)|^p|K_\lambda(y)|\,dy.
+\end{align*}
+Entonces
+\[
+\int_{|x|>2R} |K_\lambda * f(x)|^p\,dx \le \|K_\lambda\|_1^{p/p'}\int_{|x|>2R}\int_{\mathbb{R}} |f(x - y)|^p|K_\lambda(y)|\,dy\,dx.
+\]
+Si $f(x - y) \ne 0$, entonces $x - y \in [-R, R]$: $-R \le x - y \le R$, luego $x - R \le y \le x + R$. Tomando $|x| > 2R$:
+\begin{itemize}
+\item $x > 2R \Rightarrow y \ge x - R > 2R - R = R$, es decir, $y > R$;
+\item $x < -2R \Rightarrow y \le x + R < -2R + R = -R$, es decir, $y < -R$.
+\end{itemize}
+Así que solo cuenta $|y| > R$, y por Fubini
+\[
+\int_{|x|>2R} |K_\lambda * f(x)|^p\,dx \le M^{p/p'}\int_{|y|>R}\left(\int_{|x|>2R} |f(x - y)|^p\,dx\right)|K_\lambda(y)|\,dy \le M^{p/p'}\|f\|_p^p\int_{|y|>R} |K_\lambda(y)|\,dy,
+\]
+pues $\int_{|x|>2R} |f(x - y)|^p\,dx \le \int_{\mathbb{R}} |f(x - y)|^p\,dx = \int_{\mathbb{R}} |f(u)|^p\,du = \|f\|_p^p$. Por (3) de aproximación de la unidad, existe $\lambda_1$ tal que si $\lambda \ge \lambda_1$, $\int_{|y|>R} |K_\lambda(y)|\,dy < \frac{\varepsilon^p}{2M^{p/p'}\|f\|_p^p}$. Entonces, si $\lambda \ge \lambda_1$,
+\[
+\int_{|x|>2R} |f(x) - K_\lambda * f(x)|^p\,dx < \frac{\varepsilon^p}{2}.
+\]
+Así, si $\lambda \ge \max(\lambda_0, \lambda_1)$,
+\[
+\left(\int_{\mathbb{R}} |K_\lambda * f(x) - f(x)|^p\,dx\right)^{1/p} < \left(\frac{\varepsilon^p}{2} + \frac{\varepsilon^p}{2}\right)^{1/p} = \varepsilon.
+\]
+
+\textbf{01/12/2026}
+
+(3) Sea $f \in L_p(\mathbb{R})$, $1 \le p < \infty$, y fijamos $\varepsilon > 0$. Quiero $\lambda_0$ tal que $\lambda \ge \lambda_0 \Rightarrow \|f - K_\lambda * f\|_p < \varepsilon$. Recordemos que $M = \sup_\lambda \|K_\lambda\|_1$ y que $C_{00}(\mathbb{R})$ es denso en $L_p(\mathbb{R})$ (\cref{prop:prop_c00_denso}): existe $g \in C_{00}(\mathbb{R})$ con $\|f - g\|_p < \frac{\varepsilon}{3(M+1)}$. Entonces
+\[
+\|f - K_\lambda * f\|_p = \|f - g + g - K_\lambda * g + K_\lambda * g - K_\lambda * f\|_p \le \|f - g\|_p + \|g - K_\lambda * g\|_p + \|K_\lambda * g - K_\lambda * f\|_p.
+\]
+Observemos:
+\begin{itemize}
+\item $\|f - g\|_p < \frac{\varepsilon}{3(M+1)} < \frac{\varepsilon}{3}$ (porque $M + 1 > 1$);
+\item $\|K_\lambda * g - K_\lambda * f\|_p = \|K_\lambda * (g - f)\|_p \le \|f - g\|_p\|K_\lambda\|_1 < \frac{\varepsilon}{3(M+1)}M < \frac{\varepsilon}{3}$;
+\item como $g \in C_{00}(\mathbb{R})$, sabemos que $K_\lambda * g \to g$ en $\|\cdot\|_p$ (por el apartado (2)): existe $\lambda_0$ tal que $\lambda \ge \lambda_0 \Rightarrow \|K_\lambda * g - g\|_p < \frac{\varepsilon}{3}$.
+\end{itemize}
+Con todo esto, si $\lambda \ge \lambda_0$, $\|K_\lambda * f - f\|_p < \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} = \varepsilon$.
+\end{proof}
+
+\begin{nota}{Fuentes del Teorema 2.24}{nota_fuentes_2_24}
+La demostración de (1) y (2) sale de los apuntes del 26/11, donde al final se anota «creo que me falta un trozo». Ese trozo (elegir $\lambda \ge \max(\lambda_0, \lambda_1)$) y el apartado (3) salen de otros apuntes del 01/12. En (2) se ha cambiado la cota $\frac{\varepsilon}{(2R)^{1/p}}$ del papel por $\frac{\varepsilon}{(8R)^{1/p}}$, para que la parte (I) dé $\frac{\varepsilon^p}{2}$ (la región $|x| \le 2R$ mide $4R$).
+\end{nota}
+
+% REVISAR: en (3) se usa ‖K*h‖_p ≤ ‖K‖_1‖h‖_p (Young), que no está en los apuntes que hay. Falta el resultado 2.25.
+
+\subsection{Fórmula de inversión}
+
+\textbf{Queremos:} conociendo $\hat{f}(\xi)$, poder recuperar $f(x)$. Recordemos que si $K \in L_1(\mathbb{R})$, entonces $\hat{K} \in C_0(\mathbb{R})$.
+
+\begin{teorema}{Teorema 2.26}{thm_2_26}
+Sea $K \in L_1(\mathbb{R})$ par, con $H = \frac{1}{2\pi}\hat{K} \in L_1(\mathbb{R})$ y $\int_{\mathbb{R}} H = 1$. Entonces, para toda $f \in L_1(\mathbb{R})$,
+\[
+\lim_{\lambda\to\infty} \Big\|f - \underbrace{\frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)K\Big(\frac{\xi}{\lambda}\Big)e^{i\xi x}\,d\xi}_{f * H_\lambda}\Big\|_1 = 0,
+\]
+donde $H_\lambda(x) = \lambda H(\lambda x)$.
+\end{teorema}
+
+% REVISAR: el enunciado del Teorema 2.26 no está en los apuntes, solo su «reformulación» (sin el factor 1/2π y sin hipótesis sobre K). Las hipótesis (K par, K̂ ∈ L_1) salen de la demostración; el factor 1/(2π) y la normalización ∫H = 1 se han añadido para que cuadre con el Teorema 2.27, donde ∫K̂ = 2π y aparece 1/(2π). En el papel H = K̂.
+
+\begin{proof}
+\textbf{Idea:} escribir la integral como la convolución de $f$ con una aproximación de la unidad. Considero $H = \frac{1}{2\pi}\hat{K} \in L_1(\mathbb{R})$ y $(H_\lambda)_{\lambda>0}$, $H_\lambda(x) = \lambda H(\lambda x)$, que es una aproximación de la unidad (\cref{ej:ej_aprox_unidad} (1)). Por el \cref{thm:thm_2_24}, $g * H_\lambda \xrightarrow{\|\cdot\|_1} g$ para toda $g \in L_1(\mathbb{R})$.
+
+Para cada $\lambda > 0$ defino $K_\lambda(\xi) = K\left(\frac{\xi}{\lambda}\right)$. Tomamos $f \in L_1(\mathbb{R})$: $\hat{f} \in C_0(\mathbb{R})$ es acotada y $K_\lambda \in L_1(\mathbb{R})$, luego $\hat{f}K_\lambda \in L_1(\mathbb{R})$. Además $|\hat{f}(\xi)K_\lambda(\xi)e^{i\xi x}| = |\hat{f}(\xi)K_\lambda(\xi)|$, que es integrable, luego $\hat{f}(\xi)K_\lambda(\xi)e^{i\xi x} \in L_1(\mathbb{R})$ y la integral $\int_{\mathbb{R}} \hat{f}(\xi)K\left(\frac{\xi}{\lambda}\right)e^{i\xi x}\,d\xi$ existe.
+
+Notación: para $x \in \mathbb{R}$ fijo escribo $f_x(t) = f(t + x)$. Por el \cref{thm:thm_2_3} (1) y (3) ($\widehat{K_\lambda}(\xi) = \mathcal{F}(x \mapsto K(\frac{x}{\lambda}))(\xi) = \lambda\hat{K}(\lambda\xi)$) y la \cref{prop:prop_2_4},
+\begin{align*}
+\frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)K\Big(\frac{\xi}{\lambda}\Big)e^{i\xi x}\,d\xi &= \frac{1}{2\pi}\int_{\mathbb{R}} e^{i\xi x}\hat{f}(\xi)K_\lambda(\xi)\,d\xi = \frac{1}{2\pi}\int_{\mathbb{R}} \mathcal{F}(f_x)(\xi)K_\lambda(\xi)\,d\xi = \frac{1}{2\pi}\int_{\mathbb{R}} f_x(\xi)\widehat{K_\lambda}(\xi)\,d\xi \\
+&= \int_{\mathbb{R}} f(\xi + x)\,\lambda\,\frac{1}{2\pi}\hat{K}(\lambda\xi)\,d\xi = \int_{\mathbb{R}} f(\xi + x)H_\lambda(\xi)\,d\xi.
+\end{align*}
+Con $\xi + x = y$ ($\xi = y - x$), y como $K$ par $\Rightarrow$ $H$ par (ejercicio: si $g \in L_1$ es par, $\hat{g}$ es par),
+\[
+\int_{\mathbb{R}} f(y)H_\lambda(y - x)\,dy = \int_{\mathbb{R}} f(y)H_\lambda(x - y)\,dy = f * H_\lambda \xrightarrow[\lambda\to\infty]{\|\cdot\|_1} f. \qedhere
+\]
+\end{proof}
+
+\begin{observacion}{Convergencia uniforme}{obs_inversion_uniforme}
+Si $f \in L_1(\mathbb{R}) \cap C_0(\mathbb{R})$, entonces $\frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)K\left(\frac{\xi}{\lambda}\right)e^{i\xi x}\,d\xi = f * H_\lambda(x) \to f$ uniformemente en $\mathbb{R}$ (\cref{thm:thm_2_24} (1)). Entonces, para todo $x \in \mathbb{R}$,
+\[
+f(x) = \lim_{\lambda\to\infty} \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)K\Big(\frac{\xi}{\lambda}\Big)e^{i\xi x}\,d\xi.
+\]
+\end{observacion}
+
+\begin{proposicion}{Teorema de Lebesgue}{thm_lebesgue_subsucesion}
+Si $g_n \to g$ en $\|\cdot\|_1$, existe una subsucesión $(g_{n_k})_k$ tal que $g_{n_k}(x) \to g(x)$ para casi todo $x$.
+\end{proposicion}
+
+% REVISAR: ¿es este el Teorema 2.28? En los apuntes aparece sin número, citado dentro de la demostración del 2.27.
+
+\begin{teorema}{Teorema 2.27 (Fórmula de inversión)}{thm_2_27}
+Si $f \in L_1(\mathbb{R})$ y $\hat{f} \in L_1(\mathbb{R})$, entonces
+\[
+f(x) = \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)e^{i\xi x}\,d\xi \qquad \text{para casi todo } x \in \mathbb{R}.
+\]
+\end{teorema}
+
+% REVISAR: el enunciado del Teorema 2.27 no está en los apuntes; se ha reconstruido a partir de la demostración (usa |h_n| ≤ |f̂| ∈ L_1).
+
+\begin{proof}
+Tomamos $K(x) = e^{-|x|^2}$ (par). Sabemos que $\hat{K}(\xi) = \sqrt{\pi}\,e^{-\xi^2/4}$ (\cref{ej:ej_tf_gaussiana}), luego $\hat{K} \in L_1(\mathbb{R})$. Además
+\[
+\int_{\mathbb{R}} \hat{K}(\xi)\,d\xi = \sqrt{\pi}\int_{\mathbb{R}} e^{-\xi^2/4}\,d\xi = \sqrt{\pi}\int_{\mathbb{R}} e^{-(\xi/2)^2}\,d\xi = \sqrt{\pi}\int_{\mathbb{R}} e^{-t^2}\,2\,dt = 2\sqrt{\pi}\sqrt{\pi} = 2\pi.
+\]
+Entonces, por el \cref{thm:thm_2_26}, $f = \|\cdot\|_1\text{-}\lim_{\lambda\to\infty} \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)K\left(\frac{\xi}{\lambda}\right)e^{i\xi x}\,d\xi$. Por el \cref{prop:thm_lebesgue_subsucesion}, existe $(\lambda_n)_n$ con $\lambda_n \to \infty$ y, para casi todo $x$,
+\[
+f(x) = \lim_n \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)K\Big(\frac{\xi}{\lambda_n}\Big)e^{i\xi x}\,d\xi = \lim_n \frac{1}{2\pi}\int_{\mathbb{R}} \underbrace{\hat{f}(\xi)e^{-(\xi/\lambda_n)^2}e^{i\xi x}}_{h_n(\xi)}\,d\xi.
+\]
+Tenemos: $h_n$ integrables para todo $n$; $h_n(\xi) = \hat{f}(\xi)e^{-(\xi/\lambda_n)^2}e^{i\xi x} \xrightarrow{n\to\infty} \hat{f}(\xi)e^{i\xi x}$ para todo $\xi \in \mathbb{R}$; y $|h_n(\xi)| \le |\hat{f}(\xi)| \in L_1(\mathbb{R})$. Por el TCD,
+\[
+\lim_n \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)e^{-(\xi/\lambda_n)^2}e^{i\xi x}\,d\xi = \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)e^{i\xi x}\,d\xi. \qedhere
+\]
+\end{proof}
+
+\begin{proposicion}{Corolario 2.29}{cor_2_29}
+Si $f \in L_1(\mathbb{R})$ es continua y $\hat{f} \in L_1(\mathbb{R})$, entonces $f(x) = \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)e^{i\xi x}\,d\xi$ para todo $x \in \mathbb{R}$.
+\end{proposicion}
+
+% REVISAR: el enunciado del Corolario 2.29 no está en los apuntes; se ha reconstruido a partir de la demostración. No aparece el 2.28.
+
+\begin{proof}
+Defino $g(x) = \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)e^{i\xi x}\,d\xi = \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)e^{-i\xi(-x)}\,d\xi = \frac{1}{2\pi}\mathcal{F}(\hat{f})(-x)$, luego $g \in C_0(\mathbb{R})$. Por el \cref{thm:thm_2_27}, $g = f$ a.e., y si $g, h$ son continuas con $g(x) = h(x)$ para casi todo $x$, entonces $g(x) = h(x)$ para todo $x$.
+\end{proof}
+
+\begin{ejemplo}{Ecuación del calor}{ej_calor_inversion}
+Buscamos $u(x, t)$, $x \in \mathbb{R}$, $t \ge 0$, con $\frac{\partial u}{\partial t} = \alpha^2\frac{\partial^2 u}{\partial x^2}$ y $u(x, 0) = f(x)$. Tomando la transformada de Fourier respecto a $x$ (como en el \cref{ej:ej_calor_12}),
+\[
+\mathcal{F}_x(u(x, t))(\xi) = \hat{f}(\xi)e^{-\alpha^2\xi^2t} = \hat{f}(\xi)\hat{g}_t(\xi). \qquad \text{¿$u(x, t)$? ¿$g_t(x)$?}
+\]
+Por la fórmula de inversión (suponiendo que $g_t \in L_1 \cap C$),
+\begin{align*}
+g_t(x) &= \frac{1}{2\pi}\int_{\mathbb{R}} \hat{g}_t(\xi)e^{i\xi x}\,d\xi = \frac{1}{2\pi}\int_{\mathbb{R}} e^{-\alpha^2\xi^2t}e^{i\xi x}\,d\xi = \frac{1}{2\pi}\int_{\mathbb{R}} e^{-(\alpha^2\xi^2t - i\xi x)}\,d\xi \\
+&= \frac{1}{2\pi}\int_{\mathbb{R}} e^{-\left(\alpha\sqrt{t}\,\xi - \frac{ix}{2\alpha\sqrt{t}}\right)^2}e^{-\frac{x^2}{4\alpha^2t}}\,d\xi = \frac{1}{2\pi}e^{-\frac{x^2}{4\alpha^2t}}\int_{\mathbb{R}} e^{-\left(y - \frac{ix}{2\alpha\sqrt{t}}\right)^2}\frac{dy}{\alpha\sqrt{t}} = \frac{1}{2\pi}e^{-\frac{x^2}{4\alpha^2t}}\sqrt{\pi}\,\frac{1}{\alpha\sqrt{t}},
+\end{align*}
+usando (``otro día'') que $\int_{\mathbb{R}} e^{-(y - ia)^2}\,dy = \sqrt{\pi}$. Entonces
+\[
+g_t(x) = \frac{1}{2\sqrt{\pi}\,\alpha\sqrt{t}}e^{-\frac{x^2}{4\alpha^2t}} = \frac{1}{\sqrt{4\pi\alpha^2t}}e^{-\frac{x^2}{4\alpha^2t}}.
+\]
+Entonces $\mathcal{F}_x(u(x, t))(\xi) = \hat{f}(\xi)\hat{g}_t(\xi) = \widehat{f * g_t}(\xi)$ (\cref{prop:prop_tf_convolucion}), luego
+\[
+u(x, t) = (f * g_t)(x) = \int_{\mathbb{R}} f(y)g_t(x - y)\,dy = \frac{1}{\sqrt{4\pi\alpha^2t}}\int_{\mathbb{R}} f(y)e^{-\frac{(x-y)^2}{4\alpha^2t}}\,dy,
+\]
+la solución de la ecuación del calor.
+\end{ejemplo}
+
+% Cambio respecto al papel: allí aparece «·π·» en lugar de √π en el penúltimo paso (el resultado final sí usa √π). El paso de u a f*g_t usa la inyectividad de F.
