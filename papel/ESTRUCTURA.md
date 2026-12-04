@@ -60,7 +60,7 @@ Cada uno lleva una `nota` en el LaTeX que lo indica.
 
 1. **Falta la clase del 17/09.** Confirmado: el 15/09 no hubo clase y el 17/09 sí. Su contenido (principio de la forma compleja, Euler, $n\ge1$) está en el LaTeX pero no hay fotos: faltan las págs. 1–2 del cuaderno. Pendiente de subir `papel/2026-09-17/`.
 2. **Hueco tras el 20/10.** La prueba del Teorema 1.30 queda en "continuará". `teorema_1_33.pdf` no tiene fecha. Falta el 22/10.
-3. **13/10 sin apuntes.** El 15/10 repite Cesàro del 8/10. Probablemente no hubo clase.
+3. **13/10: no hubo clase** (confirmado). El 15/10 repite Cesàro del 8/10.
 4. **En AF_1 y nunca en clase:** Teorema 1.10 (no convergencia en $L_1$), Corolarios 1.15 y 1.16, condición de Hölder y variación acotada. Desde el 14/11 están en el LaTeX con una `nota` (solo enunciados).
 5. **Línea ilegible del 20/10:** "$\varepsilon_n\in\{1,-1\}\Rightarrow\sum\varepsilon_n/n^3\dots$ HR escrita". Está copiada literal.
 6. **Cambios respecto al papel:**
