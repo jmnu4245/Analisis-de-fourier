@@ -58,7 +58,7 @@ Cada uno lleva una `nota` en el LaTeX que lo indica.
 
 ## Lo que no cuadra
 
-1. **Hueco entre el 10/09 y el 18/09.** El principio de la forma compleja (Euler, $n\ge1$) está en el LaTeX pero en ninguna foto. Faltan las págs. 1–2 del cuaderno escaneado. ¿Hubo clase el 15 o el 17/09?
+1. **Falta la clase del 17/09.** Confirmado: el 15/09 no hubo clase y el 17/09 sí. Su contenido (principio de la forma compleja, Euler, $n\ge1$) está en el LaTeX pero no hay fotos: faltan las págs. 1–2 del cuaderno. Pendiente de subir `papel/2026-09-17/`.
 2. **Hueco tras el 20/10.** La prueba del Teorema 1.30 queda en "continuará". `teorema_1_33.pdf` no tiene fecha. Falta el 22/10.
 3. **13/10 sin apuntes.** El 15/10 repite Cesàro del 8/10. Probablemente no hubo clase.
 4. **En AF_1 y nunca en clase:** Teorema 1.10 (no convergencia en $L_1$), Corolarios 1.15 y 1.16, condición de Hölder y variación acotada. Desde el 14/11 están en el LaTeX con una `nota` (solo enunciados).
@@ -73,8 +73,8 @@ Cada uno lleva una `nota` en el LaTeX que lo indica.
    - Notas al margen "Creo, no lo he copiado" y "valdría con N?".
 8. **Teorema 2.24, entre el 26/11 y el 01/12.** En las hojas del 26/11 la prueba de (2) acaba con «creo que me falta un trozo». La primera foto del 01/12 (apuntes de otra persona) tiene ese final y el apartado (3) completo: hay que combinar las dos fuentes.
 9. **01/12: faltan resultados.** Se salta del Teorema 2.27 al Corolario 2.29: no aparece el 2.28 (puede que sea el teorema de Lebesgue citado al pie de la foto 2, «si $g_n\to g$ en $\|\cdot\|_1$ hay una subsucesión que converge c.t.p.»). El 2.25 (densidad de $\mathcal D(\mathbb R)$ en $L_p$) no sale en clase: está solo en AF_2 (diap. 21/21) y se ha añadido solo con enunciado. Sigue sin confirmarse que el teorema de Lebesgue sea el 2.28: AF_2 acaba en el 2.25.
-10. **12/11 incompleto.** La pág. 3 termina a mitad de la demostración de Hölder (Teorema 2.9), y el 17/11 empieza en la Prop. 2.12: falta el final de la prueba (completado en el LaTeX con una `nota`). Los resultados 2.6–2.8 y 2.10–2.11 no están en las fotos: se han añadido con los enunciados de AF_2 (2.6 y 2.8: diap. 5/21 y 6/21; 2.7 es el apartado (2) del antiguo Teorema 2.5; 2.10 Minkowski: diap. 8/21; 2.11 $L_p$ Banach: diap. 10/21), sin demostración salvo la inducción de 2.6. No hay fotos del 10/11.
-11. **27/10 sin apuntes.** El 22/10 acaba en el Teorema 1.33 y el 29/10 empieza en el 1.36 (Bessel): faltan 1.34 y 1.35 (están en el LaTeX solo con el enunciado de AF_1 y una `nota`).
+10. **12/11 incompleto.** La pág. 3 termina a mitad de la demostración de Hölder (Teorema 2.9), y el 17/11 empieza en la Prop. 2.12: falta el final de la prueba (completado en el LaTeX con una `nota`). Los resultados 2.6–2.8 y 2.10–2.11 no están en las fotos: se han añadido con los enunciados de AF_2 (2.6 y 2.8: diap. 5/21 y 6/21; 2.7 es el apartado (2) del antiguo Teorema 2.5; 2.10 Minkowski: diap. 8/21; 2.11 $L_p$ Banach: diap. 10/21), sin demostración salvo la inducción de 2.6. El 10/11 no hubo clase (confirmado), así que 2.6–2.8 no estaban en un día perdido: en clase solo se vio $k=2$ (05/11).
+11. **27/10: no hubo clase** (confirmado). El 22/10 acaba en el Teorema 1.33 y el 29/10 empieza en el 1.36 (Bessel): 1.34 y 1.35 no se dieron en un día perdido: están en el LaTeX solo con el enunciado de AF_1 (diap. 50) y una `nota`, o se vieron el 22/10 o no se vieron.
 12. **Orden distinto de AF_1:** la Prop. 1.4 va tras el ejemplo $t^2$; en AF_1, tras las definiciones.
 13. **03/12, erratas del papel corregidas en el LaTeX:**
    - Ejemplo 1: en $x<0$ pone $(1-x)e^{-x}$ (es $e^{x}$) y el final sin el $\frac14$ ni $|x|$ en el exponente.
