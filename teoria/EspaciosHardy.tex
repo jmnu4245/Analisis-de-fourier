@@ -51,12 +51,12 @@ P[f](z) = \sum_{n\in\mathbb{Z}} \hat{f}(n)|z|^{|n|}\left(\frac{z}{|z|}\right)^n.
 \end{definicion}
 
 \begin{observacion}{$P[f]$ como convolución}{obs_poisson_convolucion}
-Escribiendo $z = ru$ con $u \in \mathbb{T}$,
+Llamamos \textbf{núcleo de Poisson} a $P_r(v) = \sum_{n\in\mathbb{Z}} r^{|n|}v^n$ ($0 \le r < 1$, $v \in \mathbb{T}$). Escribiendo $z = ru$ con $u \in \mathbb{T}$,
 \begin{align*}
 P[f](z) &= \sum_{n\in\mathbb{Z}} \hat{f}(n)|z|^{|n|}\left(\frac{z}{|z|}\right)^n = \sum_{n\in\mathbb{Z}} \int_{\mathbb{T}} f(w)w^{-n}\,dw\,|z|^{|n|}\left(\frac{z}{|z|}\right)^n = \int_{\mathbb{T}} \sum_{n\in\mathbb{Z}} f(w)w^{-n}|z|^{|n|}\left(\frac{z}{|z|}\right)^n\,dw \\
 &= \int_{\mathbb{T}} f(w)\Big(\sum_{n\in\mathbb{Z}} r^{|n|}(uw^{-1})^n\Big)\,dw = \int_{\mathbb{T}} f(w)P_r(uw^{-1})\,dw = (f * P_r)(u),
 \end{align*}
-donde $P_r(v) = \sum_{n\in\mathbb{Z}} r^{|n|}v^n$ es el núcleo de Poisson.
+donde $P_r$ es el núcleo de Poisson definido arriba.
 \end{observacion}
 
-% REVISAR: P_r no se define explícitamente en los apuntes (aparece en el último paso); el intercambio de suma e integral se justifica por la convergencia uniforme de la observación anterior. En el papel el resultado final pone (f*P_r)(w) en lugar de (f*P_r)(u).
+% REVISAR: P_r no se define explícitamente en los apuntes (aparece en el último paso); la definición se ha puesto al principio de la observación, copiada de ese último paso; el intercambio de suma e integral se justifica por la convergencia uniforme de la observación anterior. En el papel el resultado final pone (f*P_r)(w) en lugar de (f*P_r)(u).

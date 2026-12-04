@@ -406,16 +406,11 @@ Por Fubini,
 Dada $f \in L_1(\mathbb{R})$ hay dos caminos: derivar y luego transformar ($f \mapsto f' \mapsto \mathcal{F}(f')$), o transformar y luego derivar ($f \mapsto \mathcal{F}(f) \mapsto \frac{d}{d\xi}\mathcal{F}(f)$). Para el primero necesito que $f$ sea derivable ($f \in C^1(\mathbb{R})$) y que $f' \in L_1$ (para poder calcular $\mathcal{F}$).
 
 \begin{teorema}{Teorema 2.5}{thm_2_5}
-\begin{enumerate}
-\item[(1)] Sea $f \in C^1(\mathbb{R})$ con $f, f' \in L_1(\mathbb{R})$. Entonces $\widehat{f'}(\xi) = (i\xi)\hat{f}(\xi)$ para todo $\xi \in \mathbb{R}$.
-\item[(2)] Sea $f \in L_1(\mathbb{R})$ con $xf(x) \in L_1(\mathbb{R})$. Entonces $\hat{f} \in C^1(\mathbb{R})$ y $\dfrac{d\hat{f}}{d\xi}(\xi) = (-i)\mathcal{F}(xf(x))(\xi)$.
-\end{enumerate}
+Sea $f \in C^1(\mathbb{R})$ con $f, f' \in L_1(\mathbb{R})$. Entonces $\widehat{f'}(\xi) = (i\xi)\hat{f}(\xi)$ para todo $\xi \in \mathbb{R}$.
 \end{teorema}
 
-% REVISAR: en el papel el Teorema 2.5 solo enuncia (1); el apartado (2) aparece como «(2) Necesitamos f ∈ L_1, f̂ ∈ C^1» y «Tengo f ∈ L_1, xf ∈ L_1; quiero f̂ ∈ C^1». El enunciado de (2) se ha reconstruido con eso y con la conclusión de la demostración.
-
 \begin{proof}
-(1) Por el TCD,
+Por el TCD,
 \[
 \mathcal{F}(f')(\xi) = \int_{\mathbb{R}} f'(x)e^{-i\xi x}\,dx = \lim_{N\to\infty} \int_{-N}^{N} f'(x)e^{-i\xi x}\,dx.
 \]
@@ -427,8 +422,39 @@ Además $|f(N)e^{-i\xi N}| = |f(N)||e^{-i\xi N}| = |f(N)| \to 0$, e igual $|f(-N
 \[
 \mathcal{F}(f')(\xi) = \lim_{N\to\infty} (i\xi)\int_{-N}^{N} f(x)e^{-i\xi x}\,dx = (i\xi)\int_{\mathbb{R}} f(x)e^{-i\xi x}\,dx = (i\xi)\mathcal{F}(f)(\xi).
 \]
+\end{proof}
 
-(2) Sea $\hat{f}(\xi) = \int_{\mathbb{R}} f(x)e^{-i\xi x}\,dx$. Llamo $F(x, \xi) = f(x)e^{-i\xi x}$, de modo que $\hat{f}(\xi) = \int_{\mathbb{R}} F(x, \xi)\,dx$. Comprobamos que se cumplen las hipótesis del teorema de derivación bajo el signo integral:
+% REVISAR: en (1) el papel justifica f(±N)→0 con «si |h| es integrable en R, entonces lim_{|x|→∞} h(x)=0», que no es cierto en general. Aquí funciona porque f ∈ C^1 y f' ∈ L_1: f(x)=f(0)+∫_0^x f' tiene límite en ±∞, y ese límite tiene que ser 0 porque f ∈ L_1.
+
+\textbf{Pregunta:} ¿y derivadas de orden 2? Necesito $f \in C^2(\mathbb{R})$ con $f, f', f'' \in L_1(\mathbb{R})$. Entonces, por el \cref{thm:thm_2_5} (1) aplicado dos veces,
+\[
+\mathcal{F}(f'')(\xi) = \mathcal{F}((f')')(\xi) = (i\xi)\mathcal{F}(f')(\xi) = (i\xi)(i\xi)\mathcal{F}(f)(\xi) = (i\xi)^2\mathcal{F}(f)(\xi).
+\]
+
+\begin{proposicion}{Proposición 2.6}{prop_2_6}
+Sea $f \in C^m(\mathbb{R})$ tal que $f, f', \dots, f^{(m)} \in L_1(\mathbb{R})$. Entonces, para cada $k \le m$, $\widehat{f^{(k)}}(\xi) = (i\xi)^k\hat{f}(\xi)$ para todo $\xi \in \mathbb{R}$. En particular, $\xi \mapsto \xi^k\hat{f}(\xi)$ está acotada para todo $k \le m$.
+\end{proposicion}
+
+\begin{proof}
+Por inducción en $k$, aplicando el \cref{thm:thm_2_5} a $f^{(k-1)}$: $\widehat{f^{(k)}} = (i\xi)\widehat{f^{(k-1)}} = (i\xi)^k\hat{f}$. La acotación de $\xi^k\hat{f}$ sale de que $\widehat{f^{(k)}}$ es acotada (\cref{prop:prop_2_2}).
+\end{proof}
+
+% REVISAR: en clase solo se vio k = 2 (arriba). El enunciado general es el de la Proposición 2.6 de AF_2 (diap. 5/21), que no trae demostración; la prueba por inducción es mía.
+
+\begin{observacion}{Decaimiento de $\hat{f}$}{obs_decaimiento}
+Si $f \in C^k(\mathbb{R})$ con $f, f', \dots, f^{(k)} \in L_1(\mathbb{R})$, sea $h(x) = \frac{1}{i^k}f^{(k)}(x)$. Entonces $\hat{h}(\xi) = \frac{1}{i^k}\widehat{f^{(k)}}(\xi) = \xi^k\hat{f}(\xi)$. Sabemos (\cref{prop:prop_2_2}) que $\hat{h}$ es uniformemente continua, acotada y $\lim_{|\xi|\to\infty} \hat{h}(\xi) = 0$.
+\end{observacion}
+
+% REVISAR: esta observación sale de la parte de arriba de la pág. 4 del 05/11, que está cortada en la foto; probablemente falta parte de una página entre la 3 y la 4.
+
+\begin{teorema}{Teorema 2.7}{thm_2_7}
+Sea $f \in L_1(\mathbb{R})$ con $xf(x) \in L_1(\mathbb{R})$. Entonces $\hat{f} \in C^1(\mathbb{R})$ y $\dfrac{d\hat{f}}{d\xi}(\xi) = (-i)\mathcal{F}(xf(x))(\xi)$.
+\end{teorema}
+
+% REVISAR: en el papel este resultado se escribe como el apartado (2) del Teorema 2.5 («(2) Necesitamos f ∈ L_1, f̂ ∈ C^1»). Aquí va como Teorema 2.7, que es su número en AF_2 (diap. 6/21). Se ha colocado tras la Proposición 2.6 para mantener el orden de numeración; en clase se veía justo después de (1).
+
+\begin{proof}
+Sea $\hat{f}(\xi) = \int_{\mathbb{R}} f(x)e^{-i\xi x}\,dx$. Llamo $F(x, \xi) = f(x)e^{-i\xi x}$, de modo que $\hat{f}(\xi) = \int_{\mathbb{R}} F(x, \xi)\,dx$. Comprobamos que se cumplen las hipótesis del teorema de derivación bajo el signo integral:
 \begin{itemize}
 \item para cada $\xi$, $(x \mapsto f(x)e^{-i\xi x}) \in L_1$ (medible y acotada por $|f|$);
 \item para cada $x$, $\xi \mapsto f(x)e^{-i\xi x}$ es continua;
@@ -441,21 +467,16 @@ Por el teorema, existe $\frac{d}{d\xi}\hat{f}$ y
 \]
 \end{proof}
 
-% REVISAR: en (1) el papel justifica f(±N)→0 con «si |h| es integrable en R, entonces lim_{|x|→∞} h(x)=0», que no es cierto en general. Aquí funciona porque f ∈ C^1 y f' ∈ L_1: f(x)=f(0)+∫_0^x f' tiene límite en ±∞, y ese límite tiene que ser 0 porque f ∈ L_1.
+\begin{proposicion}{Proposición 2.8}{prop_2_8}
+Sea $f \in L_1(\mathbb{R})$ tal que $x^kf(x) \in L_1(\mathbb{R})$ para $0 \le k \le m$. Entonces $\hat{f} \in C^m(\mathbb{R})$ y $\dfrac{d^k\hat{f}}{d\xi^k} = (-i)^k\mathcal{F}(x^kf(x))$ para $0 \le k \le m$.
+\end{proposicion}
 
-\textbf{Pregunta:} ¿y derivadas de orden 2? Necesito $f \in C^2(\mathbb{R})$ con $f, f', f'' \in L_1(\mathbb{R})$. Entonces, por el \cref{thm:thm_2_5} (1) aplicado dos veces,
-\[
-\mathcal{F}(f'')(\xi) = \mathcal{F}((f')')(\xi) = (i\xi)\mathcal{F}(f')(\xi) = (i\xi)(i\xi)\mathcal{F}(f)(\xi) = (i\xi)^2\mathcal{F}(f)(\xi).
-\]
-
-\begin{observacion}{Decaimiento de $\hat{f}$}{obs_decaimiento}
-Si $f \in C^k(\mathbb{R})$ con $f, f', \dots, f^{(k)} \in L_1(\mathbb{R})$, sea $h(x) = \frac{1}{i^k}f^{(k)}(x)$. Entonces $\hat{h}(\xi) = \frac{1}{i^k}\widehat{f^{(k)}}(\xi) = \xi^k\hat{f}(\xi)$. Sabemos (\cref{prop:prop_2_2}) que $\hat{h}$ es uniformemente continua, acotada y $\lim_{|\xi|\to\infty} \hat{h}(\xi) = 0$.
-\end{observacion}
-
-% REVISAR: esta observación sale de la parte de arriba de la pág. 4 del 05/11, que está cortada en la foto; probablemente falta parte de una página entre la 3 y la 4.
+\begin{nota}{Origen de la Proposición 2.8}{nota_origen_2_8}
+Solo está en AF\_2 (diap.\ 6/21), no en los apuntes de clase. Se obtiene aplicando el \cref{thm:thm_2_7} $k$ veces, pero esa demostración no está en las fuentes.
+\end{nota}
 
 \begin{ejemplo}{Otra vez la gaussiana}{ej_gaussiana_edo}
-Sea $f(x) = e^{-x^2}$. ¿$\hat{f}(\xi)$? Llamo $g = \hat{f}$. Como $f'(x) = -2xe^{-x^2} = -2xf(x)$, por el \cref{thm:thm_2_5},
+Sea $f(x) = e^{-x^2}$. ¿$\hat{f}(\xi)$? Llamo $g = \hat{f}$. Como $f'(x) = -2xe^{-x^2} = -2xf(x)$, por el \cref{thm:thm_2_7} y el \cref{thm:thm_2_5},
 \[
 g'(\xi) = (-i)\mathcal{F}(xf(x))(\xi) = \frac{i}{2}\mathcal{F}(-2xf(x))(\xi) = \frac{i}{2}\mathcal{F}(f')(\xi) = \frac{i}{2}(i\xi)\hat{f}(\xi) = -\frac{\xi}{2}g(\xi).
 \]
@@ -468,7 +489,7 @@ con $K = g(0) = \hat{f}(0) = \int_{\mathbb{R}} e^{-x^2}\,dx = \sqrt{\pi}$. Luego
 
 \textbf{12/11/2026}
 
-% REVISAR: no hay apuntes del 10/11; entre el Teorema 2.5 y el Teorema 2.9 (Hölder) faltan los resultados 2.6–2.8.
+% REVISAR: no hay apuntes del 10/11; los resultados 2.6–2.8 se han completado con los enunciados de AF_2 (diap. 5/21 y 6/21) (ver arriba).
 
 \begin{ejemplo}{EDO lineal de orden $n$ con coeficientes constantes}{ej_edo_coef_ctes}
 Tenemos la EDO $a_ny^{(n)} + a_{n-1}y^{(n-1)} + \dots + a_2y'' + a_1y' + a_0y = f$. Entonces
@@ -591,13 +612,27 @@ Los apuntes del 12/11 terminan en este punto. Para acabar: la desigualdad anteri
 
 % REVISAR: en el papel, entre paréntesis, «∃E_F nulo / F(x)≠0 ∀x∉E_F», que no cuadra con lo siguiente (E_F de medida positiva); se ha omitido.
 
+\begin{teorema}{Teorema 2.10 (Desigualdad de Minkowski)}{thm_2_10}
+Sea $1 \le p < \infty$. Si $f, g \in \mathcal{L}_p(\Omega)$, entonces $f + g \in \mathcal{L}_p(\Omega)$ y $\|f + g\|_p \le \|f\|_p + \|g\|_p$.
+\end{teorema}
+
+\begin{nota}{Origen del Teorema 2.10}{nota_origen_2_10}
+Solo está en AF\_2 (diap.\ 8/21), sin demostración, no en los apuntes de clase. En clase aparece únicamente como la propiedad (b) de la norma.
+\end{nota}
+
 \textbf{17/11/2026}
 
 \begin{observacion}{Recordatorio: el espacio $L_p(\Omega)$}{obs_lp_clases}
 Si $f, g \in \mathcal{L}_p(\Omega)$, decimos $f \sim g$ si $f = g$ a.e. Se define $L_p(\Omega) = \mathcal{L}_p(\Omega)/\!\sim$ (espacio de clases de equivalencia) con $\|[f]\|_p = \|f\|_p$.
 \end{observacion}
 
-% REVISAR: no aparecen en los apuntes 2.10 y 2.11 (¿Minkowski, L_∞?): faltan el final del 12/11 o una clase.
+\begin{teorema}{Teorema 2.11}{thm_2_11}
+$(L_p(\Omega), \|\cdot\|_p)$ es un espacio normado y completo (de Banach).
+\end{teorema}
+
+\begin{nota}{Origen del Teorema 2.11}{nota_origen_2_11}
+Solo está en AF\_2 (diap.\ 10/21), sin demostración, no en los apuntes de clase.
+\end{nota}
 
 \begin{proposicion}{Proposición 2.12}{prop_2_12}
 Sea $\Omega \subseteq \mathbb{R}^n$ de medida finita y $1 \le q < p$. Entonces $L_p(\Omega) \subseteq L_q(\Omega) \subseteq L_1(\Omega)$ y
@@ -1084,7 +1119,15 @@ Con todo esto, si $\lambda \ge \lambda_0$, $\|K_\lambda * f - f\|_p < \frac{\var
 La demostración de (1) y (2) sale de los apuntes del 26/11, donde al final se anota «creo que me falta un trozo». Ese trozo (elegir $\lambda \ge \max(\lambda_0, \lambda_1)$) y el apartado (3) salen de otros apuntes del 01/12. En (2) se ha cambiado la cota $\frac{\varepsilon}{(2R)^{1/p}}$ del papel por $\frac{\varepsilon}{(8R)^{1/p}}$, para que la parte (I) dé $\frac{\varepsilon^p}{2}$ (la región $|x| \le 2R$ mide $4R$).
 \end{nota}
 
-% REVISAR: en (3) se usa ‖K*h‖_p ≤ ‖K‖_1‖h‖_p (Young), que no está en los apuntes que hay. Falta el resultado 2.25.
+% REVISAR: en (3) se usa ‖K*h‖_p ≤ ‖K‖_1‖h‖_p (Young), que no está en los apuntes que hay.
+
+\begin{proposicion}{Proposición 2.25}{prop_2_25}
+Para todo $1 \le p < \infty$, el espacio $\mathcal{D}(\mathbb{R}) = C_{00}(\mathbb{R}) \cap C^\infty(\mathbb{R})$ es denso en $L_p(\mathbb{R})$. En particular, $L_1(\mathbb{R}) \cap L_2(\mathbb{R})$ es denso en $L_2(\mathbb{R})$.
+\end{proposicion}
+
+\begin{nota}{Origen de la Proposición 2.25}{nota_origen_2_25}
+Solo está en AF\_2 (diap.\ 21/21), sin demostración, no en los apuntes de clase ni en las otras fuentes.
+\end{nota}
 
 \subsection{Fórmula de inversión}
 
@@ -1127,7 +1170,7 @@ f(x) = \lim_{\lambda\to\infty} \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)K\Big
 Si $g_n \to g$ en $\|\cdot\|_1$, existe una subsucesión $(g_{n_k})_k$ tal que $g_{n_k}(x) \to g(x)$ para casi todo $x$.
 \end{proposicion}
 
-% REVISAR: ¿es este el Teorema 2.28? En los apuntes aparece sin número, citado dentro de la demostración del 2.27.
+% REVISAR: ¿es este el Teorema 2.28? En los apuntes aparece sin número, citado dentro de la demostración del 2.27, y AF_2 acaba en la Proposición 2.25, así que no lo confirma.
 
 \begin{teorema}{Teorema 2.27 (Fórmula de inversión)}{thm_2_27}
 Si $f \in L_1(\mathbb{R})$ y $\hat{f} \in L_1(\mathbb{R})$, entonces
