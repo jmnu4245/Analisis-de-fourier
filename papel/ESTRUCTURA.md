@@ -38,6 +38,7 @@ Fuentes: fotos de papel en `papel/AAAA-MM-DD/` (los escaneos de WhatsApp están 
 | Día | Fotos | Sección | Contenido |
 |---|---|---|---|
 | 03/12 | fotos 4–5 de `2026-12-03/v2/` | Planteamiento | Tema 3: planteamiento ($\mathbb T\leftrightarrow\mathbb D$, extender $f:\mathbb T\to\mathbb C$ a $\mathbb D$), notación $z=re^{it}$, coeficientes de Fourier y convolución en $\mathbb T$, $\sum\hat f(n)r^{|n|}e^{int}$, núcleo de Poisson $P_r$ |
+| 10/12 | 4 PXL (`papel/2026-12-10/`) | El núcleo de Poisson y propiedades de $P[f]$ | Prop. 3.1 (propiedades (1)–(5) de $P_r$), $(P_r)$ núcleo de sumabilidad, Teorema 3.2 (convergencia en $C(\mathbb T)$ y $L_p(\mathbb T)$), Prop. 3.3 (Young $\|f*g\|_p \le \|f\|_1\|g\|_p$), cotas para $P[f](r\cdot)$ |
 
 Las fechas en negrita (`\textbf{dd/mm/aa}`) marcan en el LaTeX dónde empieza cada clase.
 

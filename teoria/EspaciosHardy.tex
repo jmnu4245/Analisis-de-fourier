@@ -60,3 +60,136 @@ donde $P_r$ es el núcleo de Poisson definido arriba.
 \end{observacion}
 
 % REVISAR: P_r no se define explícitamente en los apuntes (aparece en el último paso); la definición se ha puesto al principio de la observación, copiada de ese último paso; el intercambio de suma e integral se justifica por la convergencia uniforme de la observación anterior. En el papel el resultado final pone (f*P_r)(w) en lugar de (f*P_r)(u).
+
+\subsection{El núcleo de Poisson y propiedades de $P[f]$}
+
+\textbf{10/12/2026}
+
+Recordemos que si $f \in L_1(\mathbb{T})$, su integral de Poisson (\cref{def:integral_poisson}) viene dada por
+\[
+P[f](z) = \sum_{n\in\mathbb{Z}} \hat{f}(n)|z|^{|n|}\left(\frac{z}{|z|}\right)^n = (P_{|z|} * f)\!\left(\frac{z}{|z|}\right), \qquad z \in \mathbb{D}^\times,
+\]
+donde, para cada $0 \le r < 1$ fijo, el núcleo de Poisson $P_r : \mathbb{T} \to \mathbb{C}$ es
+\[
+P_r(w) = \sum_{n\in\mathbb{Z}} r^{|n|}w^n.
+\]
+Esta serie converge absolutamente para todo $w \in \mathbb{T}$ (y uniformemente en $\mathbb{T}$), pues
+\[
+\sum_{n\in\mathbb{Z}} |r^{|n|}w^n| = \sum_{n=-\infty}^{-1} r^{|n|} + \sum_{n=0}^{\infty} r^{|n|} = \sum_{k=1}^{\infty} r^k + \sum_{n=0}^{\infty} r^n < \infty.
+\]
+
+\begin{proposicion}{Proposición 3.1 (propiedades del núcleo de Poisson)}{prop_3_1_poisson}
+El núcleo de Poisson $(P_r)_{0 < r < 1}$ satisface las siguientes propiedades:
+\begin{enumerate}
+\item[(1)] $P_r(w) = \dfrac{1 - r^2}{|1 - rw|^2}$ para todo $0 < r < 1$ y todo $w \in \mathbb{T}$.
+\item[(2)] $P_r(w) > 0$ y $P_r(w) = P_r(w^{-1})$ para todo $0 < r < 1$ y todo $w \in \mathbb{T}$.
+\item[(3)] $P_r(e^{it_1}) \le P_r(e^{it_2})$ para $0 < t_2 < t_1 < \pi$.
+\item[(4)] $\displaystyle\int_{\mathbb{T}} P_r(w)\,dw = 1$ para todo $0 < r < 1$.
+\item[(5)] Para todo $0 < \alpha < \pi$,
+\[
+\lim_{r \to 1^-} \sup_{\alpha \le |t| \le \pi} |P_r(e^{it})| = 0.
+\]
+\end{enumerate}
+\end{proposicion}
+
+\begin{proof}
+\begin{enumerate}
+\item[(1)] Usando que $w^{-1} = \overline{w}$ para $w \in \mathbb{T}$ y sumando las dos series geométricas:
+\begin{align*}
+P_r(w) &= \sum_{k=1}^{\infty} r^k w^{-k} + \sum_{n=0}^{\infty} r^n w^n = \sum_{k=1}^{\infty} (rw^{-1})^k + \sum_{n=0}^{\infty} (rw)^n \\
+&= \frac{rw^{-1}}{1 - rw^{-1}} + \frac{1}{1 - rw} = \frac{r\overline{w}}{1 - r\overline{w}} + \frac{1}{1 - rw} \\
+&= \frac{(1 - rw)r\overline{w} + (1 - r\overline{w})}{(1 - r\overline{w})(1 - rw)} = \frac{r\overline{w} - r^2 + 1 - r\overline{w}}{|1 - rw|^2} = \frac{1 - r^2}{|1 - rw|^2}.
+\end{align*}
+En particular, $P_r : \mathbb{T} \to [0, +\infty) \subseteq \mathbb{C}$.
+
+\item[(2)] Que $P_r(w) > 0$ es obvio por (1) ya que $0 < r < 1$ y $|1 - rw| > 0$. Además,
+\[
+P_r(w^{-1}) = \frac{1 - r^2}{|1 - r\overline{w}|^2} = \frac{1 - r^2}{|\overline{1 - rw}|^2} = \frac{1 - r^2}{|1 - rw|^2} = P_r(w).
+\]
+
+\item[(3)] Si $0 < t_2 < t_1 < \pi$, geométricamente en la circunferencia unidad la distancia de $r$ a $e^{it_1}$ es mayor o igual que la distancia de $r$ a $e^{it_2}$, es decir, $|1 - re^{it_1}| \ge |1 - re^{it_2}|$ (puesto que $1 - r\cos t$ crece en $(0, \pi)$). Por (1) se sigue $P_r(e^{it_1}) \le P_r(e^{it_2})$.
+
+\item[(4)] Como la serie $\sum_{n\in\mathbb{Z}} r^{|n|}w^n$ converge absolutamente y uniformemente en $\mathbb{T}$, podemos intercambiar suma e integral:
+\begin{align*}
+\int_{\mathbb{T}} P_r(w)\,dw &= \int_{\mathbb{T}} \sum_{n\in\mathbb{Z}} r^{|n|}w^n\,dw = \sum_{n\in\mathbb{Z}} r^{|n|} \int_{\mathbb{T}} w^n\,dw \\
+&= \int_{\mathbb{T}} dw + \sum_{n=1}^{\infty} r^n \int_{\mathbb{T}} w^{-n}\,dw + \sum_{n=0}^{\infty} r^n \int_{\mathbb{T}} w^n\,dw.
+\end{align*}
+% REVISAR: en el manuscrito la última suma empieza en n=0 (duplicando el término n=0), pero luego evalúa 1 + 0 + 0 = 1; debe empezar en n=1.
+Para $n = 0$, $\int_{\mathbb{T}} dw = \frac{1}{2\pi}\int_{-\pi}^{\pi} dt = 1$. Para $k \ge 1$,
+\[
+\int_{\mathbb{T}} w^{-k}\,dw = \frac{1}{2\pi}\int_{-\pi}^{\pi} e^{-ikt}\,dt = \frac{1}{2\pi}\cdot\frac{-1}{ki}\Big[e^{-ikt}\Big]_{t=-\pi}^{t=\pi} = \frac{-1}{2\pi ki}\big((-1)^k - (-1)^k\big) = 0,
+\]
+y análogamente $\int_{\mathbb{T}} w^k\,dw = 0$. Por tanto $\int_{\mathbb{T}} P_r(w)\,dw = 1 + 0 + 0 = 1$.
+
+\item[(5)] Fijemos $0 < \alpha < \pi$.
+% REVISAR: en el manuscrito se escribe "Fijemos 0 < alpha < 1", seguramente errata por 0 < alpha < pi.
+Por (2), $P_r(e^{it}) = P_r(e^{-it})$, así que
+\[
+\sup_{\alpha \le |t| \le \pi} |P_r(e^{it})| = \max\!\left(\sup_{-\pi \le t \le -\alpha} |P_r(e^{it})|,\; \sup_{\alpha \le t \le \pi} |P_r(e^{it})|\right) = \sup_{\alpha \le t \le \pi} P_r(e^{it}).
+\]
+Por (3), este supremo se alcanza en $t = \alpha$, luego
+\[
+\sup_{\alpha \le |t| \le \pi} |P_r(e^{it})| = P_r(e^{i\alpha}) = \frac{1 - r^2}{|1 - re^{i\alpha}|^2} \xrightarrow[r \to 1^-]{} 0. \qedhere
+\]
+\end{enumerate}
+\end{proof}
+
+\begin{observacion}{$(P_r)_{0 < r < 1}$ es un núcleo de sumabilidad}{obs_poisson_sumabilidad}
+Por la \cref{prop:prop_3_1_poisson} (propiedades (2), (4) y (5)), la familia $(P_r)_{0 < r < 1}$ es un núcleo de sumabilidad en $\mathbb{T}$ (\cref{def:nucleo_sumabilidad}).
+\end{observacion}
+
+\begin{teorema}{Teorema 3.2 (convergencia de $P[f]$ en $C(\mathbb{T})$ y $L_p(\mathbb{T})$)}{thm_3_2_poisson}
+Como corolario de los resultados sobre núcleos de sumabilidad (\cref{thm:thm_1_20,thm:thm_1_24}) y de la \cref{obs:obs_poisson_sumabilidad}:
+\begin{enumerate}
+\item[(1)] Si $f \in C(\mathbb{T})$, entonces $f * P_r \to f$ uniformemente en $\mathbb{T}$ cuando $r \to 1^-$.
+\item[(2)] Si $f \in L_p(\mathbb{T})$ con $1 \le p < \infty$, entonces $f * P_r \to f$ en $L_p(\mathbb{T})$ cuando $r \to 1^-$, es decir,
+\[
+\lim_{r \to 1^-} \int_{\mathbb{T}} |(f * P_r)(w) - f(w)|^p\,dw = 0.
+\]
+\end{enumerate}
+\end{teorema}
+
+\begin{nota}{Notación radial $g_r$}{nota_gr_hardy}
+Por la \cref{obs:obs_poisson_convolucion}, $(f * P_r)(w) = P[f](rw) = (P[f])_r(w)$, donde para una función $g : \mathbb{D} \to \mathbb{C}$ y $0 < r < 1$ se denota por $g_r : \mathbb{T} \to \mathbb{C}$ la función $g_r(w) = g(rw)$.
+\end{nota}
+
+\begin{proposicion}{Proposición 3.3 (desigualdad de Young en $\mathbb{T}$)}{prop_3_3_young}
+Sean $f \in L_1(\mathbb{T})$ y $g \in L_p(\mathbb{T})$, con $1 \le p < \infty$. Entonces $f * g \in L_p(\mathbb{T})$ y
+\[
+\|f * g\|_p \le \|f\|_1 \|g\|_p.
+\]
+\end{proposicion}
+
+\begin{proof}
+Como $L_p(\mathbb{T}) \subseteq L_1(\mathbb{T})$, se tiene $g \in L_1(\mathbb{T})$ y, puesto que $f \in L_1(\mathbb{T})$, la convolución $f * g$ existe y pertenece a $L_1(\mathbb{T})$. Basta comprobar que $\|f * g\|_p = \left(\int_{\mathbb{T}} |(f * g)(w)|^p\,dw\right)^{1/p} < \infty$ y que cumple la cota.
+
+Sea $p'$ el exponente conjugado de $p$ ($\frac{1}{p} + \frac{1}{p'} = 1$). Para $w \in \mathbb{T}$, aplicando la desigualdad de Hölder (\cref{thm:holder}) con $|f(u)| = |f(u)|^{1/p'} |f(u)|^{1/p}$:
+\begin{align*}
+\left|\int_{\mathbb{T}} f(u)g(wu^{-1})\,du\right|^p &\le \left(\int_{\mathbb{T}} |f(u)|\,|g(wu^{-1})|\,du\right)^p \\
+&= \left(\int_{\mathbb{T}} \big(|g(wu^{-1})|\,|f(u)|^{1/p}\big)\,|f(u)|^{1/p'}\,du\right)^p \\
+&\le \left[\left(\int_{\mathbb{T}} |g(wu^{-1})|^p\,|f(u)|\,du\right)^{1/p} \left(\int_{\mathbb{T}} |f(u)|\,du\right)^{1/p'}\right]^p \\
+&= \left(\int_{\mathbb{T}} |g(wu^{-1})|^p\,|f(u)|\,du\right) \|f\|_1^{p/p'}.
+\end{align*}
+Integrando en $w \in \mathbb{T}$ y aplicando el teorema de Tonelli/Fubini (los integrandos son no negativos):
+\begin{align*}
+\|f * g\|_p^p &\le \|f\|_1^{p/p'} \int_{\mathbb{T}} \left(\int_{\mathbb{T}} |g(wu^{-1})|^p\,|f(u)|\,du\right) dw \\
+&= \|f\|_1^{p/p'} \int_{\mathbb{T}} \left(\int_{\mathbb{T}} |g(wu^{-1})|^p\,dw\right) |f(u)|\,du.
+\end{align*}
+Por invariancia de la integral en $\mathbb{T}$ por rotaciones, para cada $u \in \mathbb{T}$ fijo se tiene $\int_{\mathbb{T}} |g(wu^{-1})|^p\,dw = \int_{\mathbb{T}} |g(w)|^p\,dw = \|g\|_p^p$. Así pues,
+\[
+\|f * g\|_p^p \le \|f\|_1^{p/p'} \|g\|_p^p \int_{\mathbb{T}} |f(u)|\,du = \|f\|_1^{p/p'} \|g\|_p^p \|f\|_1 = \|f\|_1^{p\left(\frac{1}{p'} + \frac{1}{p}\right)} \|g\|_p^p = \|f\|_1^p \|g\|_p^p.
+\]
+Tomando raíces $p$-ésimas, $\|f * g\|_p \le \|f\|_1 \|g\|_p$.
+\end{proof}
+% REVISAR: en el manuscrito se menciona el caso 1 <= p < infinito, aunque la demostración escribe 1/p + 1/p' = 1 (para p = 1 la cota sigue directamente de la desigualdad triangular + Tonelli, sin necesidad de Hölder).
+
+\begin{observacion}{Acotación de $P[f]$ en $L_p(\mathbb{T})$ y en $C(\mathbb{T})$}{obs_cotas_poisson}
+Como $P[f](r\cdot) = f * P_r$ y $\|P_r\|_1 = \int_{\mathbb{T}} P_r(w)\,dw = 1$ (por la \cref{prop:prop_3_1_poisson}), de la \cref{prop:prop_3_3_young} se deduce:
+\begin{itemize}
+\item Si $f \in L_p(\mathbb{T})$ ($1 \le p < \infty$), entonces $\|P[f](r\cdot)\|_p \le \|f\|_p \|P_r\|_1 = \|f\|_p$, es decir,
+\[
+\int_{\mathbb{T}} |P[f](rw)|^p\,dw \le \int_{\mathbb{T}} |f(w)|^p\,dw.
+\]
+\item Si $f \in C(\mathbb{T})$, entonces $\sup_{w \in \mathbb{T}} |P[f](rw)| \le \|f\|_\infty$.
+\end{itemize}
+\end{observacion}
