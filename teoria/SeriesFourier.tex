@@ -1946,12 +1946,16 @@ Sea $f \in L_1(\mathbb{T})$ y $t_0 \in [-\pi,\pi[$ tales que existe $\displaysty
 \]
 \end{teorema}
 
-\begin{proof}[Demostración (incompleta, continúa en la próxima clase)]
-Quiero: dado $\varepsilon > 0$, existe $N_0$ tal que si $N \ge N_0$ entonces $\left|\sigma_N(f,t_0) - \frac{A}{2}\right| < \varepsilon$.
+\textbf{22/10/2026} (transcrito del cuaderno digital \texttt{Print-2.pdf}, págs.\ 14--15, solo en local)
 
-Sabemos que $\lim_{t\to 0^+}(f(t_0+t) + f(t_0-t)) = A$, luego dado $\varepsilon > 0$ existe $\delta > 0$ tal que si $0 < t < \delta$ entonces $|f(t_0+t) + f(t_0-t) - A| < \varepsilon$.
+\begin{proof}
+Queremos ver que para todo $\varepsilon > 0$ existe $N_0 \in \mathbb{N}$ tal que $|\sigma_N(f, t_0) - \frac{A}{2}| < \varepsilon$ para todo $N \ge N_0$.
 
-Usando $\sigma_N(f) = F_N * f$ y que $\frac{1}{2\pi}\int_{-\pi}^{\pi}F_N = 1$:
+Fijamos $\varepsilon > 0$. Como $\lim_{t\to 0^+}(f(t_0+t) + f(t_0-t)) = A$, existe $\delta > 0$ (con $\delta < \pi$) tal que si $0 < s < \delta$ entonces
+\begin{equation*}
+|f(t_0 + s) + f(t_0 - s) - A| < \frac{\varepsilon}{2}. \tag{$*$}
+\end{equation*}
+Usando $\sigma_N(f) = F_N * f$ y que $\frac{1}{2\pi}\int_{-\pi}^{\pi} F_N(s)\,ds = 1$ (\cref{thm:thm_1_19}):
 \[
 \sigma_N(f,t_0) - \frac{A}{2} = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(t_0-s)F_N(s)\,ds - \frac{A}{2}\cdot\frac{1}{2\pi}\int_{-\pi}^{\pi}F_N(s)\,ds = \frac{1}{2\pi}\int_{-\pi}^{\pi}\left(f(t_0-s) - \frac{A}{2}\right)F_N(s)\,ds.
 \]
@@ -1965,9 +1969,29 @@ En la primera integral hacemos $s = -u$ ($ds = -du$; $s=-\delta \mapsto u = \del
 \]
 Tomando módulos (y usando $F_N \ge 0$):
 \[
-\left|\sigma_N(f,t_0) - \frac{A}{2}\right| \le \frac{1}{2\pi}\int_0^{\delta}|f(t_0+s) + f(t_0-s) - A|\,F_N(s)\,ds + \frac{1}{2\pi}\int_{\delta<|s|<\pi}\left|f(t_0-s) - \frac{A}{2}\right|F_N(s)\,ds,
+\left|\sigma_N(f,t_0) - \frac{A}{2}\right| \le \underbrace{\frac{1}{2\pi}\int_0^{\delta}|f(t_0+s) + f(t_0-s) - A|\,F_N(s)\,ds}_{\text{(I)}} + \underbrace{\frac{1}{2\pi}\int_{\delta<|s|<\pi}\left|f(t_0-s) - \frac{A}{2}\right|F_N(s)\,ds}_{\text{(II)}}.
 \]
-y la primera integral es menor que $\varepsilon\cdot\frac{1}{2\pi}\int_0^\delta F_N(s)\,ds < \varepsilon$. Continuará\dots
+Acotamos cada sumando por separado:
+\begin{itemize}
+\item[(I)] Por $(*)$, $F_N \ge 0$ y $\frac{1}{2\pi}\int_{-\pi}^{\pi} F_N(s)\,ds = 1$ (\cref{thm:thm_1_19}),
+\[
+\text{(I)} < \frac{1}{2\pi}\int_0^{\delta} \frac{\varepsilon}{2} F_N(s)\,ds = \frac{\varepsilon}{2}\cdot\frac{1}{2\pi}\int_0^{\delta} F_N(s)\,ds \le \frac{\varepsilon}{2}\cdot\frac{1}{2\pi}\int_{-\pi}^{\pi} F_N(s)\,ds = \frac{\varepsilon}{2}.
+\]
+\item[(II)] En $\delta < |s| < \pi$, por el \cref{thm:thm_1_19} tenemos $F_N(s) \le \frac{1}{N+1}\cdot\frac{1}{\operatorname{sen}^2(\delta/2)}$. Luego
+\begin{align*}
+\text{(II)} &\le \frac{1}{2\pi}\int_{\delta<|s|<\pi}\left|f(t_0-s) - \frac{A}{2}\right|\frac{1}{N+1}\cdot\frac{1}{\operatorname{sen}^2(\delta/2)}\,ds \\
+&\le \frac{1}{N+1}\cdot\frac{1}{\operatorname{sen}^2(\delta/2)}\cdot\frac{1}{2\pi}\int_{\delta<|s|<\pi}\left(|f(t_0-s)| + \frac{|A|}{2}\right)ds \\
+&\le \frac{1}{N+1}\cdot\frac{1}{\operatorname{sen}^2(\delta/2)}\left(\underbrace{\frac{1}{2\pi}\int_{-\pi}^{\pi}|f(t_0-s)|\,ds}_{\|f\|_1} + \frac{|A|}{2}\underbrace{\frac{1}{2\pi}\int_{-\pi}^{\pi}ds}_{1}\right) = \frac{1}{N+1}\cdot\frac{\|f\|_1 + |A|/2}{\operatorname{sen}^2(\delta/2)}.
+\end{align*}
+\end{itemize}
+Elegimos $N_0 \in \mathbb{N}$ tal que
+\[
+\frac{1}{N_0 + 1} < \frac{\operatorname{sen}^2(\delta/2)}{\|f\|_1 + |A|/2}\cdot\frac{\varepsilon}{2}.
+\]
+Entonces, para todo $N \ge N_0$,
+\[
+\left|\sigma_N(f, t_0) - \frac{A}{2}\right| \le \text{(I)} + \text{(II)} < \frac{\varepsilon}{2} + \frac{\|f\|_1 + |A|/2}{\operatorname{sen}^2(\delta/2)}\cdot\frac{\operatorname{sen}^2(\delta/2)}{\|f\|_1 + |A|/2}\cdot\frac{\varepsilon}{2} = \varepsilon. \qedhere
+\]
 \end{proof}
 
 \begin{proposicion}{Corolario 1.31}{cor_1_31}
@@ -1982,14 +2006,25 @@ Si $f \in L_1(\mathbb{T})$, entonces $\sigma_N(f,t) \to f(t)$ para casi todo $t$
 \end{teorema}
 
 \begin{nota}{Origen de estos enunciados}{nota_origen_1_31}
-El Corolario 1.31 y el último teorema (sin número en AF\_1) están en las diapositivas pero todavía no en los apuntes de clase. El Corolario 1.31 se obtiene del Teorema 1.30 con $A = f(t_0+) + f(t_0-)$.
+El Corolario 1.31 sí se vio en clase (22/10, \texttt{Print-2.pdf}); solo el último teorema (sin número en AF\_1) viene únicamente de las diapositivas. El Corolario 1.31 se obtiene del Teorema 1.30 con $A = f(t_0+) + f(t_0-)$.
 \end{nota}
 
 \subsection{Series de Fourier en $L_2(\mathbb{T})$}
 
+\textbf{22/10/2026}
+
 \begin{nota}{Origen de esta subsección}{nota_origen_l2}
-Las definiciones y la Proposición 1.32 están tomadas de AF\_1 (diapositivas 46--49): no hay apuntes de clase de ellas. El Teorema 1.33 y su demostración vienen de los apuntes extra (\texttt{teorema\_1\_33.pdf}), que no tienen fecha.
+El desarrollo de clase de esta subsección (motivación, $L_2(\mathbb{T})$, producto escalar, Proposición 1.32, espacios pre-Hilbert/Hilbert, s.o.n.\ y ejemplos) procede del cuaderno digital (\texttt{Print-2.pdf}, págs.\ 14--16, solo en local). El Teorema 1.33 y su demostración vienen de \texttt{teorema\_1\_33.pdf}.
 \end{nota}
+
+Sabemos que $C(\mathbb{T}) \subseteq \dots \subseteq L_p(\mathbb{T}) \subseteq \dots \subseteq L_1(\mathbb{T})$ con $\|\cdot\|_\infty \ge \|\cdot\|_p \ge \|\cdot\|_1$.
+
+\textbf{Pregunta:} ¿hay algún espacio en el que $S_n(f, t) \to f$?
+
+Recordemos que
+\[
+L_2(\mathbb{T}) = \left\{f: \mathbb{R} \to \mathbb{C}\ 2\pi\text{-periódica} : \|f\|_2 = \left(\frac{1}{2\pi}\int_{-\pi}^{\pi} |f(t)|^2\,dt\right)^{1/2} < \infty\right\}.
+\]
 
 \begin{definicion}{Producto escalar en $L_2(\mathbb{T})$}{prod_escalar_l2}
 En $L_2(\mathbb{T})$ se define el producto escalar
@@ -1997,6 +2032,17 @@ En $L_2(\mathbb{T})$ se define el producto escalar
 \langle f, g\rangle = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(t)\overline{g(t)}\,dt, \qquad f, g \in L_2(\mathbb{T}).
 \]
 \end{definicion}
+
+\begin{observacion}{Buena definición y relación con $\|\cdot\|_2$}{obs_cs_l2}
+El producto escalar está bien definido por la desigualdad de Cauchy--Schwarz: si $f, g \in L_2(\mathbb{T})$, entonces
+\[
+|\langle f, g\rangle| \le \|f\|_2 \|g\|_2.
+\]
+Además, para toda $f \in L_2(\mathbb{T})$,
+\[
+\|f\|_2 = \left(\frac{1}{2\pi}\int_{-\pi}^{\pi} |f(t)|^2\,dt\right)^{1/2} = \left(\frac{1}{2\pi}\int_{-\pi}^{\pi} f(t)\overline{f(t)}\,dt\right)^{1/2} = \langle f, f\rangle^{1/2}.
+\]
+\end{observacion}
 
 \begin{proposicion}{Proposición 1.32}{prop_1_32}
 Si $f, g, h \in L_2(\mathbb{T})$ y $\alpha, \beta \in \mathbb{C}$, entonces
@@ -2017,6 +2063,32 @@ Un conjunto $\{\varphi_i\}_{i\in I} \subseteq L_2(\mathbb{T})$ (con $I$ numerabl
 \langle \varphi_i, \varphi_j\rangle = \begin{cases} 0, & i \ne j, \\ 1, & i = j. \end{cases}
 \]
 \end{definicion}
+
+\begin{observacion}{Norma de una combinación lineal finita de un s.o.n.}{obs_norma_combinacion_son}
+Si $\{\varphi_i\}_{i\in I}$ es un s.o.n.\ y $A \subseteq I$ es finito, para $P = \sum_{i\in A} b_i\varphi_i$ ($b_i \in \mathbb{C}$) se tiene
+\[
+\|P\|_2^2 = \langle P, P\rangle = \left\langle \sum_{i\in A} b_i\varphi_i, \sum_{j\in A} b_j\varphi_j\right\rangle = \sum_{i\in A}\sum_{j\in A} b_i\overline{b_j}\langle \varphi_i, \varphi_j\rangle = \sum_{i\in A} |b_i|^2\underbrace{\langle \varphi_i, \varphi_i\rangle}_{1} + \sum_{\substack{i,j\in A \\ i \ne j}} b_i\overline{b_j}\underbrace{\langle \varphi_i, \varphi_j\rangle}_{0} = \sum_{i\in A} |b_i|^2,
+\]
+luego $\|P\|_2 = \left(\sum_{i\in A} |b_i|^2\right)^{1/2}$.
+\end{observacion}
+
+\begin{ejemplo}{Sistemas ortonormales en $L_2(\mathbb{T})$}{ej_son_trigonometricos}
+\begin{enumerate}
+\item[(1)] $\{\varphi_n = e^{int} : n \in \mathbb{Z}\}$ es un s.o.n., porque $\frac{1}{2\pi}\int_{-\pi}^{\pi} e^{int}e^{-imt}\,dt = \delta_{nm}$.
+\item[(2)] Para $\{1, \cos(nt), \operatorname{sen}(mt) : n, m \in \mathbb{N}\}$, las funciones son ortogonales dos a dos:
+\[
+\frac{1}{2\pi}\int_{-\pi}^{\pi} 1\cdot\cos(nt)\,dt = \frac{1}{2\pi n}\big[\operatorname{sen}(nt)\big]_{-\pi}^{\pi} = 0, \qquad \frac{1}{2\pi}\int_{-\pi}^{\pi} 1\cdot\operatorname{sen}(mt)\,dt = 0, \qquad \frac{1}{2\pi}\int_{-\pi}^{\pi} \cos(nt)\operatorname{sen}(mt)\,dt = 0.
+\]
+Sin embargo, no tienen norma $1$:
+\[
+\frac{1}{2\pi}\int_{-\pi}^{\pi} (\cos(nt))^2\,dt = \frac{1}{2\pi}\left[\frac{\operatorname{sen}(2nt) + 2nt}{4n}\right]_{-\pi}^{\pi} = \frac{1}{2\pi}\cdot\frac{4n\pi}{4n} = \frac{1}{2},
+\]
+y análogamente $\langle \operatorname{sen}(nt), \operatorname{sen}(nt)\rangle = \frac{1}{2}$. Por tanto, el sistema ortonormal es
+\[
+\{1, \sqrt{2}\cos(nt), \sqrt{2}\operatorname{sen}(mt) : n, m \in \mathbb{N}\}.
+\]
+\end{enumerate}
+\end{ejemplo}
 
 \begin{definicion}{Coeficientes y sumas parciales respecto de un s.o.n.}{coef_son}
 Fijado un s.o.n. $\{\varphi_k\}_{k\in\mathbb{N}}$, para cada $f \in L_2(\mathbb{T})$ se define
@@ -2089,7 +2161,7 @@ Si $f \in L_2(\mathbb{T})$, entonces $\|f - S_n(f)\|_2 \to 0$.
 \end{proposicion}
 
 \begin{nota}{Origen de los Corolarios 1.34 y 1.35}{nota_origen_1_34}
-Están en AF\_1 (diapositiva 50), pero no en los apuntes de clase. El 1.34 es el \cref{thm:thm_1_33} con el s.o.n.\ $\{e^{ikt}\}_k$. El 1.35 se demuestra en clase más adelante: ver la \cref{obs:obs_exp_completo}.
+Están en AF\_1 (diapositiva 50), pero no en los apuntes de clase (\texttt{Print-2.pdf} confirma que no se dieron el 22/10). El 1.34 es el \cref{thm:thm_1_33} con el s.o.n.\ $\{e^{ikt}\}_k$. El 1.35 se demuestra en clase más adelante: ver la \cref{obs:obs_exp_completo}.
 \end{nota}
 
 \textbf{29/10/2026}

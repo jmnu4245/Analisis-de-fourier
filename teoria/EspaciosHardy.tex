@@ -154,14 +154,22 @@ Por la \cref{obs:obs_poisson_convolucion}, $(f * P_r)(w) = P[f](rw) = (P[f])_r(w
 \end{nota}
 
 \begin{proposicion}{Proposición 3.3 (desigualdad de Young en $\mathbb{T}$)}{prop_3_3_young}
-Sean $f \in L_1(\mathbb{T})$ y $g \in L_p(\mathbb{T})$, con $1 \le p < \infty$. Entonces $f * g \in L_p(\mathbb{T})$ y
+Sean $f \in L_1(\mathbb{T})$ y $g \in L_p(\mathbb{T})$, con $1 \le p \le \infty$. Entonces $f * g \in L_p(\mathbb{T})$ y
 \[
 \|f * g\|_p \le \|f\|_1 \|g\|_p.
 \]
 \end{proposicion}
 
 \begin{proof}
-Como $L_p(\mathbb{T}) \subseteq L_1(\mathbb{T})$, se tiene $g \in L_1(\mathbb{T})$ y, puesto que $f \in L_1(\mathbb{T})$, la convolución $f * g$ existe y pertenece a $L_1(\mathbb{T})$. Basta comprobar que $\|f * g\|_p = \left(\int_{\mathbb{T}} |(f * g)(w)|^p\,dw\right)^{1/p} < \infty$ y que cumple la cota.
+Para $p = 1$, la cota se obtiene directamente aplicando la desigualdad triangular y el teorema de Tonelli (con invariancia por rotaciones en $\mathbb{T}$).
+
+Para $p = \infty$, si $f \in L_1(\mathbb{T})$ y $g \in L_\infty(\mathbb{T})$ (en particular si $g \in C(\mathbb{T})$), para casi todo $w \in \mathbb{T}$ (y todo $w$ si $g \in C(\mathbb{T})$) se tiene
+\[
+|(f * g)(w)| \le \int_{\mathbb{T}} |f(u)|\,|g(wu^{-1})|\,du \le \|g\|_\infty \int_{\mathbb{T}} |f(u)|\,du = \|f\|_1 \|g\|_\infty,
+\]
+luego $f * g \in L_\infty(\mathbb{T})$ y $\|f * g\|_\infty \le \|f\|_1 \|g\|_\infty$.
+
+Supongamos ahora $1 < p < \infty$. Como $L_p(\mathbb{T}) \subseteq L_1(\mathbb{T})$, se tiene $g \in L_1(\mathbb{T})$ y, puesto que $f \in L_1(\mathbb{T})$, la convolución $f * g$ existe y pertenece a $L_1(\mathbb{T})$. Basta comprobar que $\|f * g\|_p = \left(\int_{\mathbb{T}} |(f * g)(w)|^p\,dw\right)^{1/p} < \infty$ y que cumple la cota.
 
 Sea $p'$ el exponente conjugado de $p$ ($\frac{1}{p} + \frac{1}{p'} = 1$). Para $w \in \mathbb{T}$, aplicando la desigualdad de Hölder (\cref{thm:holder}) con $|f(u)| = |f(u)|^{1/p'} |f(u)|^{1/p}$:
 \begin{align*}
@@ -181,15 +189,190 @@ Por invariancia de la integral en $\mathbb{T}$ por rotaciones, para cada $u \in 
 \]
 Tomando raíces $p$-ésimas, $\|f * g\|_p \le \|f\|_1 \|g\|_p$.
 \end{proof}
-% REVISAR: en el manuscrito se menciona el caso 1 <= p < infinito, aunque la demostración escribe 1/p + 1/p' = 1 (para p = 1 la cota sigue directamente de la desigualdad triangular + Tonelli, sin necesidad de Hölder).
 
-\begin{observacion}{Acotación de $P[f]$ en $L_p(\mathbb{T})$ y en $C(\mathbb{T})$}{obs_cotas_poisson}
-Como $P[f](r\cdot) = f * P_r$ y $\|P_r\|_1 = \int_{\mathbb{T}} P_r(w)\,dw = 1$ (por la \cref{prop:prop_3_1_poisson}), de la \cref{prop:prop_3_3_young} se deduce:
-\begin{itemize}
-\item Si $f \in L_p(\mathbb{T})$ ($1 \le p < \infty$), entonces $\|P[f](r\cdot)\|_p \le \|f\|_p \|P_r\|_1 = \|f\|_p$, es decir,
+\begin{proposicion}{Corolario 3.4}{cor_3_4_cotas_poisson}
+\begin{enumerate}
+\item[(1)] Si $f \in C(\mathbb{T})$, entonces $\|P[f](r\cdot)\|_\infty \le \|f\|_\infty$ para todo $0 < r < 1$.
+\item[(2)] Si $f \in L_p(\mathbb{T})$ (con $1 \le p < \infty$), entonces $\|P[f](r\cdot)\|_p \le \|f\|_p$ para todo $0 < r < 1$.
+\end{enumerate}
+\end{proposicion}
+
+\begin{proof}
+Recordemos que $P[f](r\cdot) = f * P_r$ (\cref{obs:obs_poisson_convolucion}) y que $\|P_r\|_1 = \int_{\mathbb{T}} P_r(w)\,dw = 1$ (\cref{prop:prop_3_1_poisson}). Aplicando la \cref{prop:prop_3_3_young}:
+\begin{enumerate}
+\item[(1)] Si $f \in C(\mathbb{T})$, entonces para todo $w \in \mathbb{T}$,
 \[
-\int_{\mathbb{T}} |P[f](rw)|^p\,dw \le \int_{\mathbb{T}} |f(w)|^p\,dw.
+|P[f](rw)| = |(f * P_r)(w)| \le \|f\|_\infty \|P_r\|_1 = \|f\|_\infty,
 \]
-\item Si $f \in C(\mathbb{T})$, entonces $\sup_{w \in \mathbb{T}} |P[f](rw)| \le \|f\|_\infty$.
-\end{itemize}
+luego $\sup_{w \in \mathbb{T}} |P[f](rw)| \le \|f\|_\infty$.
+\item[(2)] Si $f \in L_p(\mathbb{T})$ ($1 \le p < \infty$), entonces
+\[
+\|P[f](r\cdot)\|_p = \|f * P_r\|_p \le \|f\|_p \|P_r\|_1 = \|f\|_p,
+\]
+es decir, $\int_{\mathbb{T}} |P[f](rw)|^p\,dw \le \int_{\mathbb{T}} |f(w)|^p\,dw$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\subsection{Espacios de Hardy $H_p(\mathbb{T})$ y $H_p(\mathbb{D})$}
+
+\begin{nota}{Fuente de esta subsección}{nota_fuente_hardy_fin}
+El resto de este tema se ha transcrito del cuaderno digital con fotos de pizarra y diapositivas (\texttt{Print-3.pdf}, págs.\ 3--4, solo en local), correspondiente a las clases posteriores al 10/12 (sin fecha escrita).
+\end{nota}
+
+Dada $f \in L_1(\mathbb{T})$, hemos definido $P[f]: \mathbb{D} \to \mathbb{C}$ mediante
+\[
+P[f](z) = \sum_{n\in\mathbb{Z}} \hat{f}(n)r^{|n|}w^n = \sum_{n=-\infty}^{-1} \hat{f}(n)r^{-n}w^n + \sum_{n=0}^{\infty} \hat{f}(n)\underbrace{(rw)^n}_{z^n},
+\]
+donde $z = rw$, $0 < r = |z| < 1$ y $w = \frac{z}{|z|} \in \mathbb{T}$ (y $P[f](z) = (f * P_r)(w)$). ¿Qué propiedades tiene $P[f]$?
+
+Observemos que si la parte negativa se anula ($\hat{f}(n) = 0$ para todo $n < 0$), entonces
+\[
+P[f](z) = \sum_{n=0}^{\infty} \hat{f}(n)z^n,
+\]
+de modo que $P[f]: \mathbb{D} \to \mathbb{C}$ es holomorfa (analítica) en $\mathbb{D}$.
+
+\begin{definicion}{Espacio de Hardy en $\mathbb{T}$}{def_espacio_hardy_t}
+Para $1 \le p \le \infty$ se define
+\[
+H_p(\mathbb{T}) = \{f \in L_p(\mathbb{T}) : \hat{f}(n) = 0,\ \text{para } n < 0\}.
+\]
+\end{definicion}
+
+\begin{observacion}{Holomorfía y coeficientes de Taylor de $P[f]$}{obs_taylor_pf}
+Si $f \in H_p(\mathbb{T})$, entonces $P[f]$ es holomorfa en $\mathbb{D}$. Además, como $P[f](z) = \sum_{n=0}^{\infty} \hat{f}(n)z^n$, sus coeficientes de Taylor son
+\[
+c_n(P[f]) = \hat{f}(n) \qquad \text{para } n \in \mathbb{N}_0.
+\]
 \end{observacion}
+
+\textbf{Pregunta:} ¿funciona bien esta extensión? Supongamos que $f: \overline{\mathbb{D}} \to \mathbb{C}$ es continua en $\overline{\mathbb{D}}$ y holomorfa en $\mathbb{D}$. Podemos restringirla a $\mathbb{T}$ ($f|_{\mathbb{T}} \in C(\mathbb{T})$) y extender esa restricción mediante la integral de Poisson para obtener $P[f|_{\mathbb{T}}]: \mathbb{D} \to \mathbb{C}$. ¿Coincide con $f|_{\mathbb{D}}$?
+
+\begin{observacion}{Coeficientes de Fourier de $g_r$ para $g$ holomorfa}{obs_coef_gr_holomorfa}
+Si $g: \mathbb{D} \to \mathbb{C}$ es holomorfa y $0 < r < 1$, entonces $g$ es continua y su restricción radial $g_r: \mathbb{T} \to \mathbb{C}$, $g_r(w) = g(rw)$, pertenece a $C(\mathbb{T})$. Como $g$ es holomorfa en $\mathbb{D}$, su serie de Taylor $g(z) = \sum_{m=0}^{\infty} c_m(g)z^m$ converge uniformemente en cada disco más pequeño $\{|z| \le r\}$, por lo que podemos intercambiar suma e integral al calcular sus coeficientes de Fourier:
+\[
+\widehat{g_r}(n) = \int_{\mathbb{T}} g_r(w)w^{-n}\,dw = \int_{\mathbb{T}} g(rw)w^{-n}\,dw = \int_{\mathbb{T}} \sum_{m=0}^{\infty} c_m(g)(rw)^m w^{-n}\,dw = \sum_{m=0}^{\infty} c_m(g)r^m \underbrace{\int_{\mathbb{T}} w^m w^{-n}\,dw}_{\delta_{mn}},
+\]
+es decir,
+\[
+\widehat{g_r}(n) = \begin{cases} c_n(g)r^n, & n \ge 0, \\ 0, & n < 0. \end{cases}
+\]
+\end{observacion}
+
+\begin{proposicion}{Proposición 3.5}{prop_3_5_extension_disco}
+Si $f: \overline{\mathbb{D}} \to \mathbb{C}$ es continua en $\overline{\mathbb{D}}$ y holomorfa en $\mathbb{D}$, entonces
+\[
+P[f|_{\mathbb{T}}] = f|_{\mathbb{D}}.
+\]
+\end{proposicion}
+
+\begin{proof}
+Como $f$ es holomorfa en $\mathbb{D}$, $f(z) = \sum_{n=0}^{\infty} c_n(f)z^n$ para todo $z \in \mathbb{D}$. Además, como $f$ es continua en el compacto $\overline{\mathbb{D}}$, es uniformemente continua en $\overline{\mathbb{D}}$; de aquí se sigue que $f_r \to f|_{\mathbb{T}}$ uniformemente en $\mathbb{T}$ cuando $r \to 1^-$, y por tanto $\widehat{f_r}(n) \to \widehat{f|_{\mathbb{T}}}(n)$ para todo $n \in \mathbb{Z}$.
+
+Por la \cref{obs:obs_coef_gr_holomorfa},
+\[
+\widehat{f_r}(n) = \begin{cases} r^n c_n(f), & n \ge 0, \\ 0, & n < 0. \end{cases}
+\]
+Tomando el límite cuando $r \to 1^-$:
+\begin{itemize}
+\item Si $n < 0$, $\widehat{f|_{\mathbb{T}}}(n) = \lim_{r\to 1^-} 0 = 0$.
+\item Si $n \ge 0$, $\widehat{f|_{\mathbb{T}}}(n) = \lim_{r\to 1^-} r^n c_n(f) = c_n(f)$.
+\end{itemize}
+Entonces, para todo $z \in \mathbb{D}$,
+\[
+P[f|_{\mathbb{T}}](z) = \sum_{n=0}^{\infty} \widehat{f|_{\mathbb{T}}}(n)z^n = \sum_{n=0}^{\infty} c_n(f)z^n = f(z). \qedhere
+\]
+\end{proof}
+
+\textbf{Pregunta:} si $f \in H_p(\mathbb{T})$, sabemos que $P[f]$ es holomorfa; ¿qué más cumple?
+
+\begin{definicion}{Espacio de Hardy en el disco $H_p(\mathbb{D})$}{def_espacio_hardy_d}
+Para $1 \le p < \infty$ se define
+\[
+H_p(\mathbb{D}) = \left\{g: \mathbb{D} \to \mathbb{C} \text{ holomorfa} : \sup_{0 < r < 1} \left(\int_{\mathbb{T}} |g(rw)|^p\,dw\right)^{1/p} < \infty\right\},
+\]
+donde
+\[
+\|g\|_{H_p(\mathbb{D})} = \sup_{0 < r < 1} \left(\int_{\mathbb{T}} |g(rw)|^p\,dw\right)^{1/p}
+\]
+define una norma en $H_p(\mathbb{D})$.
+
+Para $p = \infty$ se define $H_\infty(\mathbb{D}) = \{g: \mathbb{D} \to \mathbb{C} \text{ holomorfa y acotada}\}$, con norma $\|g\|_{H_\infty(\mathbb{D})} = \sup_{z \in \mathbb{D}} |g(z)|$.
+\end{definicion}
+
+\begin{teorema}{Teorema 3.6}{thm_3_6_poisson_hp}
+Si $f \in H_p(\mathbb{T})$ (con $1 \le p \le \infty$), entonces $P[f] \in H_p(\mathbb{D})$ y
+\[
+\|P[f]\|_{H_p(\mathbb{D})} \le \|f\|_{H_p(\mathbb{T})}.
+\]
+\end{teorema}
+
+\begin{proof}
+Que $P[f]$ es holomorfa en $\mathbb{D}$ ya lo sabemos por la \cref{obs:obs_taylor_pf}.
+
+\textit{Caso $p = \infty$.} Sea $f \in H_\infty(\mathbb{T})$. Para $z = rw \in \mathbb{D}^\times$ ($0 < r < 1$, $w \in \mathbb{T}$), tenemos $P[f](z) = (f * P_r)(w)$ (\cref{obs:obs_poisson_convolucion}). Por las \cref{prop:prop_3_3_young,prop:prop_3_1_poisson}, $\|f * P_r\|_\infty \le \|f\|_\infty \|P_r\|_1 = \|f\|_\infty$, luego
+\[
+|P[f](z)| = |(f * P_r)(w)| \le \|f * P_r\|_\infty \le \|f\|_\infty.
+\]
+Además, en $z = 0$ se tiene $|P[f](0)| = |\hat{f}(0)| \le \|f\|_1 \le \|f\|_\infty$. Tomando el supremo para $z \in \mathbb{D}$, resulta $\|P[f]\|_{H_\infty(\mathbb{D})} = \sup_{z \in \mathbb{D}} |P[f](z)| \le \|f\|_\infty$.
+
+\textit{Caso $1 \le p < \infty$.} Fijamos $0 < r < 1$. Usando la \cref{obs:obs_poisson_convolucion}, la \cref{prop:prop_3_3_young} (o el \cref{prop:cor_3_4_cotas_poisson}) y que $\|P_r\|_1 = 1$ (\cref{prop:prop_3_1_poisson}),
+\[
+\left(\int_{\mathbb{T}} |P[f](rw)|^p\,dw\right)^{1/p} = \left(\int_{\mathbb{T}} |(f * P_r)(w)|^p\,dw\right)^{1/p} = \|f * P_r\|_p \le \|P_r\|_1 \|f\|_p = \|f\|_p.
+\]
+Tomando el supremo en $0 < r < 1$, obtenemos
+\[
+\|P[f]\|_{H_p(\mathbb{D})} = \sup_{0 < r < 1} \left(\int_{\mathbb{T}} |P[f](rw)|^p\,dw\right)^{1/p} \le \|f\|_p. \qedhere
+\]
+\end{proof}
+
+\begin{observacion}{Propiedades del operador $P: H_p(\mathbb{T}) \to H_p(\mathbb{D})$}{obs_operador_poisson_hp}
+Resumiendo, para $1 \le p \le \infty$, el operador $P: H_p(\mathbb{T}) \to H_p(\mathbb{D})$, $f \mapsto P[f]$, verifica:
+\begin{enumerate}
+\item[(1)] Es continuo: toda $f \in H_p(\mathbb{T})$ se extiende a una función $P[f] \in H_p(\mathbb{D})$ con $\|P[f]\|_{H_p(\mathbb{D})} \le \|f\|_{H_p(\mathbb{T})}$ (\cref{thm:thm_3_6_poisson_hp}).
+\item[(2)] Es inyectivo: si $f, g \in H_p(\mathbb{T})$ cumplen $P[f] = P[g]$, entonces $\hat{f}(n) = c_n(P[f]) = c_n(P[g]) = \hat{g}(n)$ para todo $n \ge 0$ (\cref{obs:obs_taylor_pf}), y para $n < 0$ ambos valen $0$; por el \cref{prop:cor_1_27}, $f = g$ a.e.
+\end{enumerate}
+\textbf{Pregunta:} ¿es sobreyectivo? Es decir, dada $g \in H_p(\mathbb{D})$, ¿existe $f \in H_p(\mathbb{T})$ tal que $P[f] = g$?
+\begin{enumerate}
+\item[(1)] $1 < p < \infty$: sí, pero difícil.
+\item[(2)] $p = \infty$: sí, pero muy difícil.
+\item[(3)] $p = 1$: más o menos.
+\end{enumerate}
+\end{observacion}
+
+\begin{teorema}{Teorema 3.7 (Alaoglu / Banach--Alaoglu--Bourbaki)}{thm_3_7_alaoglu}
+Sea $1 < p < \infty$ y $(f_k)_k \subseteq L_p(\mathbb{T})$. Si existe $C > 0$ tal que $\|f_k\|_p \le C$ para todo $k \in \mathbb{N}$, entonces existen una subsucesión $(f_{k_j})_j$ y $f \in L_p(\mathbb{T})$ tales que
+\[
+\int_{\mathbb{T}} f_{k_j}(w)g(w)\,dw \xrightarrow[j \to \infty]{} \int_{\mathbb{T}} f(w)g(w)\,dw
+\]
+para toda $g \in L_{p'}(\mathbb{T})$.
+\end{teorema}
+% REVISAR: en la diapositiva aparece «\|f_k\| \le C para todo n \in \mathbb{N}»; se ha corregido n por k.
+
+\begin{teorema}{Teorema 3.8}{thm_3_8_sobreyectividad_hp}
+Dada $g \in H_p(\mathbb{D})$ (con $1 < p < \infty$), existe $f \in H_p(\mathbb{T})$ de modo que $P[f] = g$.
+\end{teorema}
+
+\begin{proof}
+Sea $g \in H_p(\mathbb{D})$. Para cada $0 < r < 1$ definimos $g_r: \mathbb{T} \to \mathbb{C}$, $g_r(w) = g(rw)$. Sabemos (\cref{obs:obs_coef_gr_holomorfa}) que $g_r \in C(\mathbb{T}) \subseteq L_p(\mathbb{T})$, con $\|g_r\|_{L_p(\mathbb{T})} \le \|g\|_{H_p(\mathbb{D})}$, y que
+\[
+\widehat{g_r}(n) = \begin{cases} r^n c_n(g), & n \ge 0, \\ 0, & n < 0, \end{cases}
+\]
+luego $g_r \in H_p(\mathbb{T})$.
+
+Definimos $f_k = g_{1 - 1/k}$ (para $k \ge 2$). Entonces $f_k \in L_p(\mathbb{T})$ y $\|f_k\|_p \le \|g\|_{H_p(\mathbb{D})}$ para todo $k$. Por el \cref{thm:thm_3_7_alaoglu} (Alaoglu), existen una subsucesión $(f_{k_j})_j$ y una función $f \in L_p(\mathbb{T})$ tales que
+\[
+\int_{\mathbb{T}} f_{k_j}(w)h(w)\,dw \xrightarrow[j \to \infty]{} \int_{\mathbb{T}} f(w)h(w)\,dw \qquad \text{para toda } h \in L_{p'}(\mathbb{T}).
+\]
+En particular, fijado $n \in \mathbb{Z}$, la función $h(w) = w^{-n}$ está en $L_{p'}(\mathbb{T})$ (es continua y acotada en $\mathbb{T}$), de modo que
+\[
+\int_{\mathbb{T}} f_{k_j}(w)w^{-n}\,dw \xrightarrow[j \to \infty]{} \int_{\mathbb{T}} f(w)w^{-n}\,dw.
+\]
+Por tanto, para todo $n \in \mathbb{Z}$,
+\[
+\hat{f}(n) = \int_{\mathbb{T}} f(w)w^{-n}\,dw = \lim_{j \to \infty} \int_{\mathbb{T}} f_{k_j}(w)w^{-n}\,dw = \lim_{j \to \infty} \widehat{f_{k_j}}(n) = \lim_{j \to \infty} \widehat{g_{1 - 1/k_j}}(n) = \lim_{j \to \infty} \begin{cases} \left(1 - \frac{1}{k_j}\right)^n c_n(g), & n \ge 0, \\ 0, & n < 0 \end{cases} = \begin{cases} c_n(g), & n \ge 0, \\ 0, & n < 0. \end{cases}
+\]
+Como $\hat{f}(n) = 0$ para todo $n < 0$, concluimos que $f \in H_p(\mathbb{T})$. Además, para todo $z \in \mathbb{D}$,
+\[
+P[f](z) = \sum_{n=0}^{\infty} \hat{f}(n)z^n = \sum_{n=0}^{\infty} c_n(g)z^n = g(z). \qedhere
+\]
+\end{proof}

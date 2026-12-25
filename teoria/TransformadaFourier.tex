@@ -601,24 +601,57 @@ F(x) = e^{t/p}, \quad G(x) = e^{s/p'} \qquad (t = p\log F(x),\ s = p'\log G(x)).
 \]
 La función $h: \mathbb{R} \to \mathbb{R}$, $h(u) = e^u$, es convexa: $h(\lambda u + (1-\lambda)v) \le \lambda h(u) + (1-\lambda)h(v)$. Con $\lambda = \frac{1}{p}$, $1 - \lambda = \frac{1}{p'}$:
 \[
-h\left(\frac{1}{p}t + \frac{1}{p'}s\right) \le \frac{1}{p}h(t) + \frac{1}{p'}h(s).
+h\left(\frac{1}{p}t + \frac{1}{p'}s\right) \le \frac{1}{p}h(t) + \frac{1}{p'}h(s),
 \]
-% REVISAR: la demostración se corta aquí (fin de la pág. 3 del 12/11). Lo que sigue no está en los apuntes.
+es decir, $F(x)G(x) = e^{\frac{t}{p} + \frac{s}{p'}} \le \frac{1}{p}F(x)^p + \frac{1}{p'}G(x)^{p'}$. Integrando sobre $E_F \cap E_G$,
+\begin{align*}
+\int_\Omega F(x)G(x)\,dx &= \int_{E_F \cap E_G} F(x)G(x)\,dx \le \int_{E_F \cap E_G} \left(\frac{1}{p}F(x)^p + \frac{1}{p'}G(x)^{p'}\right)dx \\
+&= \frac{1}{p}\int_{E_F \cap E_G} F(x)^p\,dx + \frac{1}{p'}\int_{E_F \cap E_G} G(x)^{p'}\,dx \le \frac{1}{p}\underbrace{\int_\Omega F(x)^p\,dx}_{1} + \frac{1}{p'}\underbrace{\int_\Omega G(x)^{p'}\,dx}_{1} = \frac{1}{p} + \frac{1}{p'} = 1.
+\end{align*}
+Con esto,
+\[
+\int_\Omega \frac{|f(x)|}{\|f\|_p}\cdot\frac{|g(x)|}{\|g\|_{p'}}\,dx \le 1 \implies \int_\Omega |f(x)g(x)|\,dx \le \|f\|_p\|g\|_{p'},
+\]
+y en particular $fg \in \mathcal{L}_1(\Omega)$.
 \end{proof}
 
-\begin{nota}{Demostración incompleta}{nota_holder_incompleta}
-Los apuntes del 12/11 terminan en este punto. Para acabar: la desigualdad anterior dice $F(x)G(x) = e^{t/p + s/p'} \le \frac{1}{p}F(x)^p + \frac{1}{p'}G(x)^{p'}$; integrando, $\int_\Omega FG \le \frac{1}{p} + \frac{1}{p'} = 1$, que es la desigualdad de Hölder dividida entre $\|f\|_p\|g\|_{p'}$. (Completado aquí, no copiado de clase.)
-\end{nota}
-
 % REVISAR: en el papel, entre paréntesis, «∃E_F nulo / F(x)≠0 ∀x∉E_F», que no cuadra con lo siguiente (E_F de medida positiva); se ha omitido.
+
+\begin{observacion}{$|f|^{p-1} \in \mathcal{L}_{p'}(\Omega)$}{obs_f_p_menos_1}
+Supongamos $f \in \mathcal{L}_p(\Omega)$ ($1 < p < \infty$) y sea $p' = \frac{p}{p-1}$ su exponente conjugado. Entonces $|f|^{p-1} \in \mathcal{L}_{p'}(\Omega)$ y
+\[
+\left\||f|^{p-1}\right\|_{p'} = \left(\int_\Omega \big(|f(x)|^{p-1}\big)^{p'}\,dx\right)^{1/p'} = \left(\int_\Omega \big(|f(x)|^{p-1}\big)^{\frac{p}{p-1}}\,dx\right)^{\frac{p-1}{p}} = \left[\left(\int_\Omega |f(x)|^p\,dx\right)^{1/p}\right]^{p-1} = \|f\|_p^{p-1}.
+\]
+\end{observacion}
 
 \begin{teorema}{Teorema 2.10 (Desigualdad de Minkowski)}{thm_2_10}
 Sea $1 \le p < \infty$. Si $f, g \in \mathcal{L}_p(\Omega)$, entonces $f + g \in \mathcal{L}_p(\Omega)$ y $\|f + g\|_p \le \|f\|_p + \|g\|_p$.
 \end{teorema}
 
-\begin{nota}{Origen del Teorema 2.10}{nota_origen_2_10}
-Solo está en AF\_2 (diap.\ 8/21), sin demostración, no en los apuntes de clase. En clase aparece únicamente como la propiedad (b) de la norma.
-\end{nota}
+\begin{proof}
+Sean $f, g \in \mathcal{L}_p(\Omega)$. Si $p = 1$, basta la desigualdad triangular:
+\[
+\int_\Omega |f(x) + g(x)|\,dx \le \int_\Omega (|f(x)| + |g(x)|)\,dx = \int_\Omega |f(x)|\,dx + \int_\Omega |g(x)|\,dx.
+\]
+Supongamos $p > 1$. Para cada $x \in \Omega$,
+\[
+|f(x) + g(x)|^p \le (|f(x)| + |g(x)|)^p \le \big(2\max\{|f(x)|, |g(x)|\}\big)^p = 2^p\max\{|f(x)|^p, |g(x)|^p\} \le 2^p\big(|f(x)|^p + |g(x)|^p\big).
+\]
+Como $|f|^p$ y $|g|^p$ son integrables, $|f + g|^p$ es integrable, luego $f + g \in \mathcal{L}_p(\Omega)$.
+
+Además, por la \cref{obs:obs_f_p_menos_1}, $|f + g|^{p-1} \in \mathcal{L}_{p'}(\Omega)$ con $\||f + g|^{p-1}\|_{p'} = \|f + g\|_p^{p-1}$. Escribiendo
+\[
+|f(x) + g(x)|^p = |f(x) + g(x)|\,|f(x) + g(x)|^{p-1} \le |f(x)|\,|f(x) + g(x)|^{p-1} + |g(x)|\,|f(x) + g(x)|^{p-1},
+\]
+integrando y aplicando la desigualdad de Hölder (\cref{thm:thm_2_9}) a cada sumando:
+\begin{align*}
+\int_\Omega |f(x) + g(x)|^p\,dx &\le \int_\Omega |f(x)|\,|f(x) + g(x)|^{p-1}\,dx + \int_\Omega |g(x)|\,|f(x) + g(x)|^{p-1}\,dx \\
+&\le \left(\int_\Omega |f(x)|^p\,dx\right)^{1/p}\left(\int_\Omega \big(|f(x) + g(x)|^{p-1}\big)^{p'}\,dx\right)^{1/p'} \\
+&\quad + \left(\int_\Omega |g(x)|^p\,dx\right)^{1/p}\left(\int_\Omega \big(|f(x) + g(x)|^{p-1}\big)^{p'}\,dx\right)^{1/p'} \\
+&= \|f\|_p\|f + g\|_p^{p-1} + \|g\|_p\|f + g\|_p^{p-1}.
+\end{align*}
+Es decir, $\|f + g\|_p^p \le (\|f\|_p + \|g\|_p)\|f + g\|_p^{p-1}$. Si $\|f + g\|_p = 0$ la desigualdad es trivial; si no, dividimos por $\|f + g\|_p^{p-1}$ y obtenemos $\|f + g\|_p \le \|f\|_p + \|g\|_p$.
+\end{proof}
 
 \textbf{17/11/2026}
 
@@ -630,9 +663,9 @@ Si $f, g \in \mathcal{L}_p(\Omega)$, decimos $f \sim g$ si $f = g$ a.e. Se defin
 $(L_p(\Omega), \|\cdot\|_p)$ es un espacio normado y completo (de Banach).
 \end{teorema}
 
-\begin{nota}{Origen del Teorema 2.11}{nota_origen_2_11}
-Solo está en AF\_2 (diap.\ 10/21), sin demostración, no en los apuntes de clase.
-\end{nota}
+\begin{proposicion}{Corolario (subsucesión convergente a.e.\ en $L_p$)}{prop_subsucesion_lp_ae}
+Si $(f_n)_n \subseteq L_p(\Omega)$ y $f_n \to f$ en $L_p(\Omega)$ (para $\|\cdot\|_p$), entonces existe una subsucesión $(f_{n_k})_k$ tal que $f_{n_k}(x) \to f(x)$ a.e.\ $x \in \Omega$.
+\end{proposicion}
 
 \begin{proposicion}{Proposición 2.12}{prop_2_12}
 Sea $\Omega \subseteq \mathbb{R}^n$ de medida finita y $1 \le q < p$. Entonces $L_p(\Omega) \subseteq L_q(\Omega) \subseteq L_1(\Omega)$ y
@@ -955,15 +988,32 @@ Dado $\varepsilon > 0$, elijo $f_0, g_0 \in C_{00}(\mathbb{R})$ con $\|f - f_0\|
 
 \textbf{26/11/2026}
 
-% REVISAR: entre la clase del 19/11 y esta faltan los resultados 2.15–2.22 (entre ellos el teorema de Young, que se cita aquí). ¿Clase del 24/11?
+\begin{teorema}{Teorema 2.21 (Young)}{thm_2_21_young}
+Sean $1 \le p, q \le \infty$ tales que $\frac{1}{q} + \frac{1}{p} \ge 1$. Si $f \in L_p(\mathbb{R})$ y $g \in L_q(\mathbb{R})$, entonces
+\[
+f * g \in L_r(\mathbb{R}) \quad \text{con } \frac{1}{r} = \frac{1}{q} + \frac{1}{p} - 1 \qquad \text{y} \qquad \|f * g\|_r \le \|f\|_p \|g\|_q.
+\]
+\end{teorema}
 
-Si $f \in L_p(\mathbb{R})$ y $g \in L_q(\mathbb{R})$: (1) ¿existe $f * g$? (2) ¿en qué espacio vive $f * g$? Por ejemplo, el teorema de Young aplicado a $p$ y $q = p'$ da $\frac{1}{r} = \frac{1}{p} + \frac{1}{p'} - 1 = 0$, luego $r = \infty$.
+Si $f \in L_p(\mathbb{R})$ y $g \in L_q(\mathbb{R})$: (1) ¿existe $f * g$? (2) ¿en qué espacio vive $f * g$? Por ejemplo, el teorema de Young aplicado a $p$ y $q = p'$ da $\frac{1}{r} = \frac{1}{p} + \frac{1}{p'} - 1 = 0$, luego $r = \infty$ ($f * g$ acotada).
+
+\begin{observacion}{Resumen de espacios para la convolución}{obs_tabla_convolucion}
+\begin{center}
+\begin{tabular}{cc|cl}
+$f$ & $g$ & $f * g$ & \\ \hline
+$C_{00}$ & $C_{00}$ & $C_{00}$ y uniformemente continua & \\
+$L_1$ & $C_{00}$ & $C_0$ y uniformemente continua & \\
+$L_1$ & $C_0$ & $C_0$ y uniformemente continua & \\
+$L_1$ & $L_\infty$ & uniformemente continua y acotada & \\
+$L_p$ & $L_{p'}$ & $C_0$ y uniformemente continua & $\left(\frac{1}{p} + \frac{1}{p'} = 1\right)$ \\
+$L_p$ & $L_q$ & $L_r$ & $\left(\frac{1}{p} + \frac{1}{q} - 1 = \frac{1}{r}\right)$
+\end{tabular}
+\end{center}
+\end{observacion}
 
 \begin{teorema}{Teorema 2.23}{thm_2_23}
 Sea $f \in L_1(\mathbb{R})$ y $g \in C^m(\mathbb{R})$ con $g^{(k)}$ acotada para todo $k \le m$. Entonces $f * g \in C^m(\mathbb{R})$ y $\dfrac{d^k(f * g)}{dx^k} = f * g^{(k)}$.
 \end{teorema}
-
-% REVISAR: en el papel la fórmula de d^k(f*g)/dx^k se queda en blanco («= »); se ha puesto f * g^{(k)}, que es lo que da la demostración.
 
 \begin{proof}
 Aplicar el teorema de derivación bajo el signo integral a $F(x, y) = f(y)g(x - y)$.
@@ -1109,7 +1159,7 @@ Así, si $\lambda \ge \max(\lambda_0, \lambda_1)$,
 Observemos:
 \begin{itemize}
 \item $\|f - g\|_p < \frac{\varepsilon}{3(M+1)} < \frac{\varepsilon}{3}$ (porque $M + 1 > 1$);
-\item $\|K_\lambda * g - K_\lambda * f\|_p = \|K_\lambda * (g - f)\|_p \le \|f - g\|_p\|K_\lambda\|_1 < \frac{\varepsilon}{3(M+1)}M < \frac{\varepsilon}{3}$;
+\item $\|K_\lambda * g - K_\lambda * f\|_p = \|K_\lambda * (g - f)\|_p \le \|f - g\|_p\|K_\lambda\|_1 < \frac{\varepsilon}{3(M+1)}M < \frac{\varepsilon}{3}$ (por el \cref{thm:thm_2_21_young});
 \item como $g \in C_{00}(\mathbb{R})$, sabemos que $K_\lambda * g \to g$ en $\|\cdot\|_p$ (por el apartado (2)): existe $\lambda_0$ tal que $\lambda \ge \lambda_0 \Rightarrow \|K_\lambda * g - g\|_p < \frac{\varepsilon}{3}$.
 \end{itemize}
 Con todo esto, si $\lambda \ge \lambda_0$, $\|K_\lambda * f - f\|_p < \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} = \varepsilon$.
@@ -1118,8 +1168,6 @@ Con todo esto, si $\lambda \ge \lambda_0$, $\|K_\lambda * f - f\|_p < \frac{\var
 \begin{nota}{Fuentes del Teorema 2.24}{nota_fuentes_2_24}
 La demostración de (1) y (2) sale de los apuntes del 26/11, donde al final se anota «creo que me falta un trozo». Ese trozo (elegir $\lambda \ge \max(\lambda_0, \lambda_1)$) y el apartado (3) salen de otros apuntes del 01/12. En (2) se ha cambiado la cota $\frac{\varepsilon}{(2R)^{1/p}}$ del papel por $\frac{\varepsilon}{(8R)^{1/p}}$, para que la parte (I) dé $\frac{\varepsilon^p}{2}$ (la región $|x| \le 2R$ mide $4R$).
 \end{nota}
-
-% REVISAR: en (3) se usa ‖K*h‖_p ≤ ‖K‖_1‖h‖_p (Young), que no está en los apuntes que hay.
 
 \begin{proposicion}{Proposición 2.25}{prop_2_25}
 Para todo $1 \le p < \infty$, el espacio $\mathcal{D}(\mathbb{R}) = C_{00}(\mathbb{R}) \cap C^\infty(\mathbb{R})$ es denso en $L_p(\mathbb{R})$. En particular, $L_1(\mathbb{R}) \cap L_2(\mathbb{R})$ es denso en $L_2(\mathbb{R})$.
@@ -1134,59 +1182,60 @@ Solo está en AF\_2 (diap.\ 21/21), sin demostración, no en los apuntes de clas
 \textbf{Queremos:} conociendo $\hat{f}(\xi)$, poder recuperar $f(x)$. Recordemos que si $K \in L_1(\mathbb{R})$, entonces $\hat{K} \in C_0(\mathbb{R})$.
 
 \begin{teorema}{Teorema 2.26}{thm_2_26}
-Sea $K \in L_1(\mathbb{R})$ par, con $H = \frac{1}{2\pi}\hat{K} \in L_1(\mathbb{R})$ y $\int_{\mathbb{R}} H = 1$. Entonces, para toda $f \in L_1(\mathbb{R})$,
+Sea $K \in L_1(\mathbb{R})$ tal que
+\begin{enumerate}
+\item[(a)] $K$ es par ($K(x) = K(-x)$ para todo $x$),
+\item[(b)] $\hat{K} \in L_1(\mathbb{R})$,
+\item[(c)] $\displaystyle\int_{\mathbb{R}} \hat{K}(\xi)\,d\xi = 1$.
+\end{enumerate}
+Entonces
 \[
-\lim_{\lambda\to\infty} \Big\|f - \underbrace{\frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)K\Big(\frac{\xi}{\lambda}\Big)e^{i\xi x}\,d\xi}_{f * H_\lambda}\Big\|_1 = 0,
+f = \|\cdot\|_1\text{-}\lim_{\lambda\to\infty} \int_{\mathbb{R}} \hat{f}(\xi)K\Big(\frac{\xi}{\lambda}\Big)e^{i\xi x}\,d\xi
 \]
-donde $H_\lambda(x) = \lambda H(\lambda x)$.
+para toda $f \in L_1(\mathbb{R})$.
 \end{teorema}
 
-% REVISAR: el enunciado del Teorema 2.26 no está en los apuntes, solo su «reformulación» (sin el factor 1/2π y sin hipótesis sobre K). Las hipótesis (K par, K̂ ∈ L_1) salen de la demostración; el factor 1/(2π) y la normalización ∫H = 1 se han añadido para que cuadre con el Teorema 2.27, donde ∫K̂ = 2π y aparece 1/(2π). En el papel H = K̂.
-
 \begin{proof}
-\textbf{Idea:} escribir la integral como la convolución de $f$ con una aproximación de la unidad. Considero $H = \frac{1}{2\pi}\hat{K} \in L_1(\mathbb{R})$ y $(H_\lambda)_{\lambda>0}$, $H_\lambda(x) = \lambda H(\lambda x)$, que es una aproximación de la unidad (\cref{ej:ej_aprox_unidad} (1)). Por el \cref{thm:thm_2_24}, $g * H_\lambda \xrightarrow{\|\cdot\|_1} g$ para toda $g \in L_1(\mathbb{R})$.
+\textbf{Idea:} escribir la integral como la convolución de $f$ con una aproximación de la unidad. Considero $H = \hat{K} \in L_1(\mathbb{R})$ (por (b) y (c), $\int_{\mathbb{R}} H = 1$) y $(H_\lambda)_{\lambda>0}$, $H_\lambda(x) = \lambda H(\lambda x)$, que es una aproximación de la unidad (\cref{ej:ej_aprox_unidad} (1)). Por el \cref{thm:thm_2_24}, $g * H_\lambda \xrightarrow{\|\cdot\|_1} g$ para toda $g \in L_1(\mathbb{R})$.
 
 Para cada $\lambda > 0$ defino $K_\lambda(\xi) = K\left(\frac{\xi}{\lambda}\right)$. Tomamos $f \in L_1(\mathbb{R})$: $\hat{f} \in C_0(\mathbb{R})$ es acotada y $K_\lambda \in L_1(\mathbb{R})$, luego $\hat{f}K_\lambda \in L_1(\mathbb{R})$. Además $|\hat{f}(\xi)K_\lambda(\xi)e^{i\xi x}| = |\hat{f}(\xi)K_\lambda(\xi)|$, que es integrable, luego $\hat{f}(\xi)K_\lambda(\xi)e^{i\xi x} \in L_1(\mathbb{R})$ y la integral $\int_{\mathbb{R}} \hat{f}(\xi)K\left(\frac{\xi}{\lambda}\right)e^{i\xi x}\,d\xi$ existe.
 
 Notación: para $x \in \mathbb{R}$ fijo escribo $f_x(t) = f(t + x)$. Por el \cref{thm:thm_2_3} (1) y (3) ($\widehat{K_\lambda}(\xi) = \mathcal{F}(x \mapsto K(\frac{x}{\lambda}))(\xi) = \lambda\hat{K}(\lambda\xi)$) y la \cref{prop:prop_2_4},
 \begin{align*}
-\frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)K\Big(\frac{\xi}{\lambda}\Big)e^{i\xi x}\,d\xi &= \frac{1}{2\pi}\int_{\mathbb{R}} e^{i\xi x}\hat{f}(\xi)K_\lambda(\xi)\,d\xi = \frac{1}{2\pi}\int_{\mathbb{R}} \mathcal{F}(f_x)(\xi)K_\lambda(\xi)\,d\xi = \frac{1}{2\pi}\int_{\mathbb{R}} f_x(\xi)\widehat{K_\lambda}(\xi)\,d\xi \\
-&= \int_{\mathbb{R}} f(\xi + x)\,\lambda\,\frac{1}{2\pi}\hat{K}(\lambda\xi)\,d\xi = \int_{\mathbb{R}} f(\xi + x)H_\lambda(\xi)\,d\xi.
+\int_{\mathbb{R}} \hat{f}(\xi)K\Big(\frac{\xi}{\lambda}\Big)e^{i\xi x}\,d\xi &= \int_{\mathbb{R}} e^{i\xi x}\hat{f}(\xi)K_\lambda(\xi)\,d\xi = \int_{\mathbb{R}} \mathcal{F}(f_x)(\xi)K_\lambda(\xi)\,d\xi = \int_{\mathbb{R}} f_x(\xi)\widehat{K_\lambda}(\xi)\,d\xi \\
+&= \int_{\mathbb{R}} f(\xi + x)\,\lambda\,\hat{K}(\lambda\xi)\,d\xi = \int_{\mathbb{R}} f(\xi + x)H_\lambda(\xi)\,d\xi.
 \end{align*}
 Con $\xi + x = y$ ($\xi = y - x$), y como $K$ par $\Rightarrow$ $H$ par (ejercicio: si $g \in L_1$ es par, $\hat{g}$ es par),
 \[
-\int_{\mathbb{R}} f(y)H_\lambda(y - x)\,dy = \int_{\mathbb{R}} f(y)H_\lambda(x - y)\,dy = f * H_\lambda \xrightarrow[\lambda\to\infty]{\|\cdot\|_1} f. \qedhere
+\int_{\mathbb{R}} f(y)H_\lambda(y - x)\,dy = \int_{\mathbb{R}} f(y)H_\lambda(x - y)\,dy = (f * H_\lambda)(x) \xrightarrow[\lambda\to\infty]{\|\cdot\|_1} f. \qedhere
 \]
 \end{proof}
 
 \begin{observacion}{Convergencia uniforme}{obs_inversion_uniforme}
-Si $f \in L_1(\mathbb{R}) \cap C_0(\mathbb{R})$, entonces $\frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)K\left(\frac{\xi}{\lambda}\right)e^{i\xi x}\,d\xi = f * H_\lambda(x) \to f$ uniformemente en $\mathbb{R}$ (\cref{thm:thm_2_24} (1)). Entonces, para todo $x \in \mathbb{R}$,
+Si $f \in L_1(\mathbb{R}) \cap C_0(\mathbb{R})$, entonces $\int_{\mathbb{R}} \hat{f}(\xi)K\left(\frac{\xi}{\lambda}\right)e^{i\xi x}\,d\xi = (f * H_\lambda)(x) \to f$ uniformemente en $\mathbb{R}$ (\cref{thm:thm_2_24} (1)). Entonces, para todo $x \in \mathbb{R}$,
 \[
-f(x) = \lim_{\lambda\to\infty} \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)K\Big(\frac{\xi}{\lambda}\Big)e^{i\xi x}\,d\xi.
+f(x) = \lim_{\lambda\to\infty} \int_{\mathbb{R}} \hat{f}(\xi)K\Big(\frac{\xi}{\lambda}\Big)e^{i\xi x}\,d\xi.
 \]
 \end{observacion}
 
-\begin{proposicion}{Teorema de Lebesgue}{thm_lebesgue_subsucesion}
-Si $g_n \to g$ en $\|\cdot\|_1$, existe una subsucesión $(g_{n_k})_k$ tal que $g_{n_k}(x) \to g(x)$ para casi todo $x$.
-\end{proposicion}
-
-% REVISAR: ¿es este el Teorema 2.28? En los apuntes aparece sin número, citado dentro de la demostración del 2.27, y AF_2 acaba en la Proposición 2.25, así que no lo confirma.
-
 \begin{teorema}{Teorema 2.27 (Fórmula de inversión)}{thm_2_27}
-Si $f \in L_1(\mathbb{R})$ y $\hat{f} \in L_1(\mathbb{R})$, entonces
+Sea $f \in L_1(\mathbb{R})$ tal que $\hat{f} \in L_1(\mathbb{R})$, entonces
 \[
-f(x) = \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)e^{i\xi x}\,d\xi \qquad \text{para casi todo } x \in \mathbb{R}.
+f(x) = \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)e^{i\xi x}\,d\xi
 \]
+para casi todo $x \in \mathbb{R}$.
 \end{teorema}
-
-% REVISAR: el enunciado del Teorema 2.27 no está en los apuntes; se ha reconstruido a partir de la demostración (usa |h_n| ≤ |f̂| ∈ L_1).
 
 \begin{proof}
 Tomamos $K(x) = e^{-|x|^2}$ (par). Sabemos que $\hat{K}(\xi) = \sqrt{\pi}\,e^{-\xi^2/4}$ (\cref{ej:ej_tf_gaussiana}), luego $\hat{K} \in L_1(\mathbb{R})$. Además
 \[
 \int_{\mathbb{R}} \hat{K}(\xi)\,d\xi = \sqrt{\pi}\int_{\mathbb{R}} e^{-\xi^2/4}\,d\xi = \sqrt{\pi}\int_{\mathbb{R}} e^{-(\xi/2)^2}\,d\xi = \sqrt{\pi}\int_{\mathbb{R}} e^{-t^2}\,2\,dt = 2\sqrt{\pi}\sqrt{\pi} = 2\pi.
 \]
-Entonces, por el \cref{thm:thm_2_26}, $f = \|\cdot\|_1\text{-}\lim_{\lambda\to\infty} \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)K\left(\frac{\xi}{\lambda}\right)e^{i\xi x}\,d\xi$. Por el \cref{prop:thm_lebesgue_subsucesion}, existe $(\lambda_n)_n$ con $\lambda_n \to \infty$ y, para casi todo $x$,
+Por tanto, $\tilde{K}(x) = \frac{1}{2\pi}K(x) = \frac{1}{2\pi}e^{-|x|^2}$ cumple las hipótesis (a)--(c) del \cref{thm:thm_2_26}, y
+\[
+f = \|\cdot\|_1\text{-}\lim_{\lambda\to\infty} \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)K\Big(\frac{\xi}{\lambda}\Big)e^{i\xi x}\,d\xi.
+\]
+Por el \cref{prop:prop_subsucesion_lp_ae} (para $p = 1$), existe $(\lambda_n)_n$ con $\lambda_n \to \infty$ y, para casi todo $x$,
 \[
 f(x) = \lim_n \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)K\Big(\frac{\xi}{\lambda_n}\Big)e^{i\xi x}\,d\xi = \lim_n \frac{1}{2\pi}\int_{\mathbb{R}} \underbrace{\hat{f}(\xi)e^{-(\xi/\lambda_n)^2}e^{i\xi x}}_{h_n(\xi)}\,d\xi.
 \]
@@ -1196,11 +1245,21 @@ Tenemos: $h_n$ integrables para todo $n$; $h_n(\xi) = \hat{f}(\xi)e^{-(\xi/\lamb
 \]
 \end{proof}
 
-\begin{proposicion}{Corolario 2.29}{cor_2_29}
-Si $f \in L_1(\mathbb{R})$ es continua y $\hat{f} \in L_1(\mathbb{R})$, entonces $f(x) = \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)e^{i\xi x}\,d\xi$ para todo $x \in \mathbb{R}$.
+\begin{proposicion}{Corolario 2.28}{cor_2_28}
+Se cumple:
+\begin{enumerate}
+\item[(1)] $\hat{f} = 0 \implies f = 0$ a.e.
+\item[(2)] $\hat{f} = \hat{g} \implies f = g$ a.e.
+\item[(3)] $\mathcal{F}: L_1(\mathbb{R}) \to C_0(\mathbb{R})$ es inyectivo.
+\end{enumerate}
 \end{proposicion}
 
-% REVISAR: el enunciado del Corolario 2.29 no está en los apuntes; se ha reconstruido a partir de la demostración. No aparece el 2.28.
+\begin{proposicion}{Corolario 2.29}{cor_2_29}
+Sea $f \in L_1(\mathbb{R})$ y continua tal que $\hat{f} \in L_1(\mathbb{R})$, entonces
+\[
+f(x) = \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)e^{i\xi x}\,d\xi \qquad \text{para todo } x \in \mathbb{R}.
+\]
+\end{proposicion}
 
 \begin{proof}
 Defino $g(x) = \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)e^{i\xi x}\,d\xi = \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)e^{-i\xi(-x)}\,d\xi = \frac{1}{2\pi}\mathcal{F}(\hat{f})(-x)$, luego $g \in C_0(\mathbb{R})$. Por el \cref{thm:thm_2_27}, $g = f$ a.e., y si $g, h$ son continuas con $g(x) = h(x)$ para casi todo $x$, entonces $g(x) = h(x)$ para todo $x$.
@@ -1241,14 +1300,12 @@ Para $\frac{\partial u}{\partial t} = \alpha^2\frac{\partial^2 u}{\partial x^2}$
 &= \frac{1}{\sqrt{\pi}}\left(\sqrt{\pi}\,e^{-\frac{(\xi/\lambda)^2}{4}}\right) = \frac{1}{\sqrt{\pi}}\hat{h}\Big(\frac{\xi}{\lambda}\Big) \\
 &= \frac{1}{\sqrt{\pi}}\mathcal{F}(\lambda h(\lambda x))(\xi) = \mathcal{F}\Big(\frac{\lambda}{\sqrt{\pi}}h(\lambda x)\Big)(\xi).
 \end{align*}
-Entonces
+Entonces (por inyectividad de $\mathcal{F}$, \cref{prop:cor_2_28})
 \[
 g_t(x) = \frac{\lambda}{\sqrt{\pi}}h(\lambda x) = \frac{1}{2\alpha\sqrt{\pi t}}e^{-\left(\frac{x}{2\alpha\sqrt{t}}\right)^2} = \frac{1}{\sqrt{4\pi\alpha^2t}}e^{-\frac{x^2}{4\alpha^2t}}.
 \]
 \end{enumerate}
 \end{ejemplo}
-
-% REVISAR: el último paso (de F(g_t) = F(λh(λx)/√π) a g_t = λh(λx)/√π) usa la inyectividad de F.
 
 \begin{ejemplo}{Ejemplo 1: ¿$f$ con $\hat{f}(\xi) = \frac{1}{(1+\xi^2)^2}$?}{ej_tf_inversa_1}
 \begin{enumerate}
@@ -1300,10 +1357,15 @@ y(x) = (f * f)(x) = \int_{\mathbb{R}} te^{-t}\chi_{[0,+\infty[}(t)\,(x - t)e^{-(
 \end{ejemplo}
 
 \begin{proposicion}{Proposición 2.30}{prop_2_30}
-Si $f \in C^2(\mathbb{R})$ y $f, f', f'' \in L_1(\mathbb{R})$, entonces $\hat{f} \in L_1(\mathbb{R})$.
+Sea $f \in C^2(\mathbb{R})$ tal que $f, f', f'' \in L_1(\mathbb{R})$, entonces
+\[
+\hat{f} \in L_1(\mathbb{R})
+\]
+y, por consiguiente,
+\[
+f(x) = \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)e^{i\xi x}\,d\xi \qquad \text{para todo } x \in \mathbb{R}.
+\]
 \end{proposicion}
-
-% REVISAR: el enunciado sale de la primera línea de la demostración («Basta ver: f ∈ C^2, f, f', f'' ∈ L_1 ⇒ f̂ ∈ L_1»).
 
 \begin{proof}
 Sabemos (\cref{thm:thm_2_5}) que $\mathcal{F}(f') = i\xi\hat{f}(\xi)$ y $\mathcal{F}(f'') = -\xi^2\hat{f}(\xi)$. Ahora:
@@ -1312,7 +1374,7 @@ Sabemos (\cref{thm:thm_2_5}) que $\mathcal{F}(f') = i\xi\hat{f}(\xi)$ y $\mathca
 \item Si $\xi > 1$, $\hat{f}(\xi) = -\frac{1}{\xi^2}\mathcal{F}(f'')(\xi)$, luego $|\hat{f}(\xi)| = \frac{1}{\xi^2}|\mathcal{F}(f'')(\xi)| \le \frac{M}{\xi^2}$, pues $\mathcal{F}(f'') \in C_0(\mathbb{R})$ es acotada. Entonces $\int_1^{+\infty} |\hat{f}(\xi)|\,d\xi \le M\int_1^{+\infty} \frac{1}{\xi^2}\,d\xi < \infty$.
 \item Con el mismo argumento, $\int_{-\infty}^{-1} |\hat{f}(\xi)|\,d\xi$ existe.
 \end{itemize}
-Tenemos que $\int_{\mathbb{R}} |\hat{f}(\xi)|\,d\xi$ existe.
+Tenemos que $\int_{\mathbb{R}} |\hat{f}(\xi)|\,d\xi$ existe, y la fórmula de inversión se sigue del \cref{prop:cor_2_29}.
 \end{proof}
 
 \begin{definicion}{Antitransformada de Fourier}{antitransformada}
@@ -1326,9 +1388,14 @@ Se define la \textbf{antitransformada de Fourier}
 $\mathcal{F}: L_1(\mathbb{R}) \to C_0(\mathbb{R})$ y $\bar{\mathcal{F}}: L_1(\mathbb{R}) \to C_0(\mathbb{R})$. ``Cuando todo va bien'', $\frac{1}{2\pi}\bar{\mathcal{F}}(\mathcal{F}(f)) = f$, es decir, ``$\frac{1}{2\pi}\bar{\mathcal{F}} \circ \mathcal{F} = \mathrm{Id}$'' (como $T: A \to B$ y $T^{-1}: B \to A$).
 \end{observacion}
 
-\textbf{Pregunta:} ¿cuál es el espacio para que $\mathcal{F}$ sea biyectiva? En el espacio de Schwartz $S(\mathbb{R})$, tenemos que $\xi \mapsto \xi^k\hat{f}(\xi)$ es continua (y tiende a $0$) para todo $k \in \mathbb{N}$. Entonces, para todo $k$ existe $M_k$ con $|\xi^k||\hat{f}(\xi)| \le M_k$ para todo $\xi$, es decir, $|\hat{f}(\xi)| \le \frac{M_k}{|\xi|^k}$: $\hat{f}$ se va a $0$ más rápido que $\frac{1}{\xi^k}$.
+\begin{definicion}{Espacio de Schwartz}{def_schwartz}
+Se define el \textbf{espacio de Schwartz} (o de funciones rápidamente decrecientes)
+\[
+S(\mathbb{R}) = \left\{f \in C^\infty(\mathbb{R}) : \sup_{x\in\mathbb{R}} |x^k f^{(m)}(x)| < \infty \text{ para todos } k, m\right\}.
+\]
+\end{definicion}
 
-% REVISAR: el espacio de Schwartz S(R) no se define en los apuntes; aparece directamente en S'(R). Se ha añadido su nombre en esta frase.
+\textbf{Pregunta:} ¿cuál es el espacio para que $\mathcal{F}$ sea biyectiva? En el espacio de Schwartz $S(\mathbb{R})$, tenemos que $\xi \mapsto \xi^k\hat{f}(\xi)$ es continua (y tiende a $0$) para todo $k \in \mathbb{N}$. Entonces, para todo $k$ existe $M_k$ con $|\xi^k||\hat{f}(\xi)| \le M_k$ para todo $\xi$, es decir, $|\hat{f}(\xi)| \le \frac{M_k}{|\xi|^k}$: $\hat{f}$ se va a $0$ más rápido que $\frac{1}{\xi^k}$.
 
 \begin{definicion}{Distribuciones}{distribuciones}
 $S'(\mathbb{R}) = \{T: S(\mathbb{R}) \to \mathbb{C} \;/\; T \text{ lineal y continua}\}$ es el \textbf{espacio de distribuciones}. Se puede definir una transformada de Fourier $\mathcal{F}: S'(\mathbb{R}) \to S'(\mathbb{R})$.
