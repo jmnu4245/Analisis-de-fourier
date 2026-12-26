@@ -114,8 +114,22 @@
     }
 }
 
+% --- Numeración oficial fija y etiqueta de "Solo diapositivas" ---
+\makeatletter
+\newcommand\numcaja[1]{\ifx\caja@fijo\@undefined\thesection.\arabic{#1}\else\caja@fijo\fi}
+\tcbset{
+  n/.code={\def\caja@fijo{#1}},
+  sinnum/.code={\def\caja@fijo{\kern-0.25em}},
+  diapositivas/.style={
+    borderline west={3pt}{0pt}{orange!80!black},
+    colback=orange!3!white,
+    after title={\hfill\normalfont\footnotesize\colorbox{orange!20!white}{\textcolor{orange!60!black}{Solo diapositivas}}}
+  },
+}
+\makeatother
+
 % Entornos numerados
-\newtcbtheorem[number within=section]{teorema}{Teorema}{
+\newtcbtheorem[number within=section,number freestyle={\noexpand\numcaja{\noexpand\tcbcounter}}]{teorema}{Teorema}{
     futuristicbase,
     colback=blue!2!white,
     colframe=blue!85!black,
@@ -131,13 +145,29 @@
     title style={left color=cyan!80!black, right color=cyan!50!black}
 }{def}
 
-\newtcbtheorem[number within=section]{proposicion}{Proposición}{
+\newtcbtheorem[number within=section,number freestyle={\noexpand\numcaja{\noexpand\tcbcounter}}]{proposicion}{Proposición}{
     futuristicbase,
     colback=blue!2!gray!5!white,
     colframe=blue!50!black,
     fuzzy shadow={1.2mm}{-1.2mm}{0mm}{0.3mm}{gray!50!black,opacity=0.5},
     title style={left color=blue!60!black, right color=blue!40!black}
 }{prop}
+
+\newtcbtheorem[number within=section,number freestyle={\noexpand\numcaja{\noexpand\tcbcounter}}]{corolario}{Corolario}{
+    futuristicbase,
+    colback=blue!4!gray!5!white,
+    colframe=blue!45!gray!80!black,
+    fuzzy shadow={1.2mm}{-1.2mm}{0mm}{0.3mm}{gray!50!black,opacity=0.5},
+    title style={left color=blue!50!gray!85!black, right color=blue!35!gray!70!black}
+}{cor}
+
+\newtcbtheorem[number within=section,number freestyle={\noexpand\numcaja{\noexpand\tcbcounter}}]{lema}{Lema}{
+    futuristicbase,
+    colback=blue!2!gray!4!white,
+    colframe=blue!40!gray!75!black,
+    fuzzy shadow={1.2mm}{-1.2mm}{0mm}{0.3mm}{gray!50!black,opacity=0.5},
+    title style={left color=blue!45!gray!80!black, right color=blue!30!gray!65!black}
+}{lem}
 
 \newtcbtheorem[number within=section]{observacion}{Observación}{
     futuristicbase,
@@ -173,6 +203,14 @@
 % --- Referencias (deben cargarse al final) ---
 \usepackage{hyperref}
 \usepackage[capitalise, spanish]{cleveref}
+\crefname{tcb@cnt@teorema}{Teorema}{Teoremas}
+\Crefname{tcb@cnt@teorema}{Teorema}{Teoremas}
+\crefname{tcb@cnt@proposicion}{Proposición}{Proposiciones}
+\Crefname{tcb@cnt@proposicion}{Proposición}{Proposiciones}
+\crefname{tcb@cnt@corolario}{Corolario}{Corolarios}
+\Crefname{tcb@cnt@corolario}{Corolario}{Corolarios}
+\crefname{tcb@cnt@lema}{Lema}{Lemas}
+\Crefname{tcb@cnt@lema}{Lema}{Lemas}
 
 \hypersetup{
     colorlinks        = true,

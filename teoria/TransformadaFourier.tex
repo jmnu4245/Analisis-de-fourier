@@ -269,7 +269,7 @@ e^{-x^2} & \sqrt{\pi}\,e^{-\xi^2/4}
 
 \subsubsection{Propiedades elementales}
 
-\begin{proposicion}{Proposición 2.1}{prop_2_1}
+\begin{proposicion}[n=2.1]{Linealidad de la transformada de Fourier}{prop_2_1}
 Si $f, g \in L_1(\mathbb{R})$ y $a, b \in \mathbb{C}$, entonces $\mathcal{F}(af + bg) = a\mathcal{F}(f) + b\mathcal{F}(g)$.
 \end{proposicion}
 
@@ -277,7 +277,7 @@ Si $f, g \in L_1(\mathbb{R})$ y $a, b \in \mathbb{C}$, entonces $\mathcal{F}(af 
 Aplicar la linealidad de la integral.
 \end{proof}
 
-\begin{proposicion}{Proposición 2.2}{prop_2_2}
+\begin{proposicion}[n=2.2]{Acotación, continuidad uniforme y Riemann--Lebesgue}{prop_2_2}
 Sea $f \in L_1(\mathbb{R})$. Entonces:
 \begin{enumerate}
 \item[(1)] $\hat{f}$ es acotada y $\sup_{\xi\in\mathbb{R}} |\hat{f}(\xi)| \le \|f\|_1$;
@@ -330,7 +330,7 @@ Supongamos que $\varphi$ es una función simple: existen $c_1, \dots, c_N$ e int
 \[
 \hat{\varphi}(\xi) = \Big(\sum_{j=1}^{N} c_j\chi_{[a_j,b_j]}\Big)^\wedge(\xi) = \sum_{j=1}^{N} c_j\hat{\chi}_{[a_j,b_j]}(\xi), \qquad \lim_{|\xi|\to\infty} \hat{\varphi}(\xi) = \sum_{j=1}^{N} c_j\lim_{|\xi|\to\infty} \hat{\chi}_{[a_j,b_j]}(\xi) = 0.
 \]
-Sea ahora $f \in L_1(\mathbb{R})$. Dado $\varepsilon > 0$, existe $\varphi$ simple con $\|f - \varphi\|_1 < \frac{\varepsilon}{2}$. Como $\lim_{|\xi|\to\infty} \hat{\varphi}(\xi) = 0$, existe $M > 0$ tal que $|\xi| > M \Rightarrow |\hat{\varphi}(\xi)| < \frac{\varepsilon}{2}$. Entonces, si $|\xi| > M$,
+Sea ahora $f \in L_1(\mathbb{R})$. Dado $\varepsilon > 0$, existe $\varphi$ simple (combinación lineal de funciones características de intervalos, que son densas en $L_1(\mathbb{R})$ por un resultado estándar de la integral de Lebesgue) con $\|f - \varphi\|_1 < \frac{\varepsilon}{2}$. Como $\lim_{|\xi|\to\infty} \hat{\varphi}(\xi) = 0$, existe $M > 0$ tal que $|\xi| > M \Rightarrow |\hat{\varphi}(\xi)| < \frac{\varepsilon}{2}$. Entonces, si $|\xi| > M$,
 \[
 |\hat{f}(\xi)| = |\hat{f}(\xi) - \hat{\varphi}(\xi) + \hat{\varphi}(\xi)| \le \underbrace{|\hat{f}(\xi) - \hat{\varphi}(\xi)|}_{|(f-\varphi)^\wedge(\xi)|} + \underbrace{|\hat{\varphi}(\xi)|}_{<\varepsilon/2} < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon,
 \]
@@ -338,7 +338,6 @@ pues $\sup_{\xi\in\mathbb{R}} |(f-\varphi)^\wedge(\xi)| \le \|f - \varphi\|_1 < 
 \end{proof}
 
 % Cambios respecto al papel: en (2) la acotación de |e^{-ihx}−1| por ε/(2(‖f‖_1+1)) aparece después de elegir δ; se ha juntado al elegir δ. En (3) el papel escribe «lim_{|ξ|→0}» para φ̂ (es |ξ|→∞) y «‖f−φ‖<ε/2» sin el subíndice 1. Al final de (2) pone «|f̂(ξ+h)+f̂(ξ)|<ε» (es una resta).
-% REVISAR: en (3) «φ simple» se toma como combinación de características de intervalos (función escalonada); la densidad en L_1 de estas funciones se usa sin demostrar.
 
 \begin{definicion}{El espacio $C_0(\mathbb{R})$}{c0_r}
 \[
@@ -366,16 +365,16 @@ g(x) = \begin{cases} \dfrac{1}{\log x}, & x \ge e, \\[1ex] \dfrac{x}{e}, & 0 \le
 
 % REVISAR: en el papel g se define para «x<e» sin decir qué pasa en x<0; se ha puesto 0≤x<e y la nota sobre el 17/11, donde se toma la extensión impar h. La continuidad de F está en el papel después del Teorema 2.3; se ha movido aquí porque es parte de esta observación.
 
-\begin{teorema}{Teorema 2.3}{thm_2_3}
-Sea $f \in L_1(\mathbb{R})$. Entonces:
+\begin{teorema}[n=2.3]{Traslación, modulación, dilatación, reflexión y conjugación}{thm_2_3}
+Sea $f \in L_1(\mathbb{R})$. Para $a \in \mathbb{R}$ y $\lambda > 0$:
 \begin{enumerate}
-\item[(1)] $\mathcal{F}\big(x \mapsto f(a+x)\big)(\xi) = e^{i\xi a}\mathcal{F}(f)(\xi)$, $a \in \mathbb{R}$;
-\item[(2)] $\mathcal{F}\big(e^{iax}f(x)\big)(\xi) = \mathcal{F}(f)(\xi - a)$, $a \in \mathbb{R}$;
-\item[(3)] $\mathcal{F}\big(f(\lambda x)\big)(\xi) = \frac{1}{\lambda}\mathcal{F}(f)\left(\frac{\xi}{\lambda}\right)$, $\lambda > 0$.
+\item[(1)] $\mathcal{F}\big(x \mapsto f(a+x)\big)(\xi) = e^{i\xi a}\mathcal{F}(f)(\xi)$;
+\item[(2)] $\mathcal{F}\big(e^{iax}f(x)\big)(\xi) = \mathcal{F}(f)(\xi - a)$;
+\item[(3)] $\mathcal{F}\big(f(\lambda x)\big)(\xi) = \frac{1}{\lambda}\mathcal{F}(f)\left(\frac{\xi}{\lambda}\right)$;
+\item[(4)] $\mathcal{F}\big(f(-x)\big)(\xi) = \hat{f}(-\xi)$;
+\item[(5)] $\mathcal{F}\big(\overline{f(x)}\big)(\xi) = \overline{\hat{f}(-\xi)}$.
 \end{enumerate}
 \end{teorema}
-
-% REVISAR: el enunciado del Teorema 2.3 no está en el papel (solo la demostración); se ha reconstruido a partir de ella. Faltan los apartados (4) y (5) («(4), (5) iguales»).
 
 \begin{proof}
 (1) Con el cambio $u = a + x$ ($x = u - a$, $du = dx$):
@@ -391,7 +390,7 @@ Sea $f \in L_1(\mathbb{R})$. Entonces:
 (4), (5): iguales.
 \end{proof}
 
-\begin{proposicion}{Proposición 2.4}{prop_2_4}
+\begin{proposicion}[n=2.4]{Cambio de gorro (fórmula de multiplicación)}{prop_2_4}
 Si $f, g \in L_1(\mathbb{R})$, entonces $\displaystyle\int_{\mathbb{R}} \hat{f}(x)g(x)\,dx = \int_{\mathbb{R}} f(x)\hat{g}(x)\,dx$.
 \end{proposicion}
 
@@ -407,7 +406,7 @@ Por Fubini,
 
 Dada $f \in L_1(\mathbb{R})$ hay dos caminos: derivar y luego transformar ($f \mapsto f' \mapsto \mathcal{F}(f')$), o transformar y luego derivar ($f \mapsto \mathcal{F}(f) \mapsto \frac{d}{d\xi}\mathcal{F}(f)$). Para el primero necesito que $f$ sea derivable ($f \in C^1(\mathbb{R})$) y que $f' \in L_1$ (para poder calcular $\mathcal{F}$).
 
-\begin{teorema}{Teorema 2.5}{thm_2_5}
+\begin{teorema}[n=2.5]{Transformada de la derivada}{thm_2_5}
 Sea $f \in C^1(\mathbb{R})$ con $f, f' \in L_1(\mathbb{R})$. Entonces $\widehat{f'}(\xi) = (i\xi)\hat{f}(\xi)$ para todo $\xi \in \mathbb{R}$.
 \end{teorema}
 
@@ -420,20 +419,18 @@ Integrando por partes,
 \begin{align*}
 \int_{-N}^{N} f'(x)e^{-i\xi x}\,dx &= \left[f(x)e^{-i\xi x}\right]_{x=-N}^{N} - \int_{-N}^{N} f(x)(-i\xi)e^{-i\xi x}\,dx = \left(f(N)e^{-i\xi N} - f(-N)e^{i\xi N}\right) + i\xi\int_{-N}^{N} f(x)e^{-i\xi x}\,dx.
 \end{align*}
-Además $|f(N)e^{-i\xi N}| = |f(N)||e^{-i\xi N}| = |f(N)| \to 0$, e igual $|f(-N)e^{i\xi N}| \to 0$. Entonces
+Además, como $f \in C^1(\mathbb{R})$ y $f' \in L_1(\mathbb{R})$, por el teorema fundamental del cálculo $f(x) = f(0) + \int_0^x f'(t)\,dt$ tiene límites finitos cuando $x \to \pm\infty$; como $f \in L_1(\mathbb{R})$, ambos límites han de ser $0$, luego $|f(N)e^{-i\xi N}| = |f(N)| \to 0$ e igual $|f(-N)e^{i\xi N}| \to 0$. Entonces
 \[
 \mathcal{F}(f')(\xi) = \lim_{N\to\infty} (i\xi)\int_{-N}^{N} f(x)e^{-i\xi x}\,dx = (i\xi)\int_{\mathbb{R}} f(x)e^{-i\xi x}\,dx = (i\xi)\mathcal{F}(f)(\xi).
 \]
 \end{proof}
-
-% REVISAR: en (1) el papel justifica f(±N)→0 con «si |h| es integrable en R, entonces lim_{|x|→∞} h(x)=0», que no es cierto en general. Aquí funciona porque f ∈ C^1 y f' ∈ L_1: f(x)=f(0)+∫_0^x f' tiene límite en ±∞, y ese límite tiene que ser 0 porque f ∈ L_1.
 
 \textbf{Pregunta:} ¿y derivadas de orden 2? Necesito $f \in C^2(\mathbb{R})$ con $f, f', f'' \in L_1(\mathbb{R})$. Entonces, por el \cref{thm:thm_2_5} (1) aplicado dos veces,
 \[
 \mathcal{F}(f'')(\xi) = \mathcal{F}((f')')(\xi) = (i\xi)\mathcal{F}(f')(\xi) = (i\xi)(i\xi)\mathcal{F}(f)(\xi) = (i\xi)^2\mathcal{F}(f)(\xi).
 \]
 
-\begin{proposicion}{Proposición 2.6}{prop_2_6}
+\begin{proposicion}[n=2.6, diapositivas]{Transformada de derivadas de orden $m$}{prop_2_6}
 Sea $f \in C^m(\mathbb{R})$ tal que $f, f', \dots, f^{(m)} \in L_1(\mathbb{R})$. Entonces, para cada $k \le m$, $\widehat{f^{(k)}}(\xi) = (i\xi)^k\hat{f}(\xi)$ para todo $\xi \in \mathbb{R}$. En particular, $\xi \mapsto \xi^k\hat{f}(\xi)$ está acotada para todo $k \le m$.
 \end{proposicion}
 
@@ -449,7 +446,7 @@ Si $f \in C^k(\mathbb{R})$ con $f, f', \dots, f^{(k)} \in L_1(\mathbb{R})$, sea 
 
 % REVISAR: esta observación sale de la parte de arriba de la pág. 4 del 05/11, que está cortada en la foto; probablemente falta parte de una página entre la 3 y la 4.
 
-\begin{teorema}{Teorema 2.7}{thm_2_7}
+\begin{teorema}[n=2.7]{Derivada de la transformada}{thm_2_7}
 Sea $f \in L_1(\mathbb{R})$ con $xf(x) \in L_1(\mathbb{R})$. Entonces $\hat{f} \in C^1(\mathbb{R})$ y $\dfrac{d\hat{f}}{d\xi}(\xi) = (-i)\mathcal{F}(xf(x))(\xi)$.
 \end{teorema}
 
@@ -469,7 +466,7 @@ Por el teorema, existe $\frac{d}{d\xi}\hat{f}$ y
 \]
 \end{proof}
 
-\begin{proposicion}{Proposición 2.8}{prop_2_8}
+\begin{proposicion}[n=2.8, diapositivas]{Derivadas de orden $m$ de la transformada}{prop_2_8}
 Sea $f \in L_1(\mathbb{R})$ tal que $x^kf(x) \in L_1(\mathbb{R})$ para $0 \le k \le m$. Entonces $\hat{f} \in C^m(\mathbb{R})$ y $\dfrac{d^k\hat{f}}{d\xi^k} = (-i)^k\mathcal{F}(x^kf(x))$ para $0 \le k \le m$.
 \end{proposicion}
 
@@ -577,7 +574,7 @@ Es decir, $fg \in \mathcal{L}_1(\Omega)$ y $\|fg\|_1 \le \|f\|_1\|g\|_\infty$.
 Si $1 < p < \infty$, el \textbf{conjugado} de $p$ es el número $p'$ que cumple $\frac{1}{p} + \frac{1}{p'} = 1$ (es decir, $p' = \frac{p}{p-1}$). Notación: si $p = 1$, $p' = \infty$.
 \end{definicion}
 
-\begin{teorema}{Teorema 2.9 (Desigualdad de Hölder)}{thm_2_9}
+\begin{teorema}[n=2.9]{Desigualdad de Hölder}{thm_2_9}
 Sea $1 < p < \infty$, $f \in \mathcal{L}_p(\Omega)$ y $g \in \mathcal{L}_{p'}(\Omega)$. Entonces $fg \in \mathcal{L}_1(\Omega)$ y
 \[
 \int_\Omega |f(x)||g(x)|\,dx \le \left(\int_\Omega |f(x)|^p\,dx\right)^{1/p}\left(\int_\Omega |g(x)|^{p'}\,dx\right)^{1/p'}.
@@ -628,7 +625,7 @@ Supongamos $f \in \mathcal{L}_p(\Omega)$ ($1 < p < \infty$) y sea $p' = \frac{p}
 \]
 \end{observacion}
 
-\begin{teorema}{Teorema 2.10 (Desigualdad de Minkowski)}{thm_2_10}
+\begin{teorema}[n=2.10]{Desigualdad de Minkowski}{thm_2_10}
 Sea $1 \le p < \infty$. Si $f, g \in \mathcal{L}_p(\Omega)$, entonces $f + g \in \mathcal{L}_p(\Omega)$ y $\|f + g\|_p \le \|f\|_p + \|g\|_p$.
 \end{teorema}
 
@@ -663,15 +660,15 @@ Es decir, $\|f + g\|_p^p \le (\|f\|_p + \|g\|_p)\|f + g\|_p^{p-1}$. Si $\|f + g\
 Si $f, g \in \mathcal{L}_p(\Omega)$, decimos $f \sim g$ si $f = g$ a.e. Se define $L_p(\Omega) = \mathcal{L}_p(\Omega)/\!\sim$ (espacio de clases de equivalencia) con $\|[f]\|_p = \|f\|_p$.
 \end{observacion}
 
-\begin{teorema}{Teorema 2.11}{thm_2_11}
+\begin{teorema}[n=2.11]{Completitud de $L_p(\Omega)$ (Banach)}{thm_2_11}
 $(L_p(\Omega), \|\cdot\|_p)$ es un espacio normado y completo (de Banach).
 \end{teorema}
 
-\begin{proposicion}{Corolario (subsucesión convergente a.e.\ en $L_p$)}{prop_subsucesion_lp_ae}
+\begin{corolario}[sinnum]{Subsucesión convergente a.e.\ en $L_p$}{prop_subsucesion_lp_ae}
 Si $(f_n)_n \subseteq L_p(\Omega)$ y $f_n \to f$ en $L_p(\Omega)$ (para $\|\cdot\|_p$), entonces existe una subsucesión $(f_{n_k})_k$ tal que $f_{n_k}(x) \to f(x)$ a.e.\ $x \in \Omega$.
-\end{proposicion}
+\end{corolario}
 
-\begin{proposicion}{Proposición 2.12}{prop_2_12}
+\begin{proposicion}[n=2.12]{Inclusiones entre espacios $L_p$ en medida finita}{prop_2_12}
 Sea $\Omega \subseteq \mathbb{R}^n$ de medida finita y $1 \le q < p$. Entonces $L_p(\Omega) \subseteq L_q(\Omega) \subseteq L_1(\Omega)$ y
 \[
 \|f\|_q \le m(\Omega)^{\frac{1}{q} - \frac{1}{p}}\|f\|_p.
@@ -790,7 +787,7 @@ Sea $g(x) = \chi_{[-\frac12,\frac12]}(x)$. Con el cambio $x - y = u$ ($dy = -du$
 el promedio de $f$ alrededor de $x$.
 \end{ejemplo}
 
-\begin{proposicion}{Proposición 2.13}{prop_2_13}
+\begin{proposicion}[n=2.13]{Buena definición y cota $L_1$ de la convolución}{prop_2_13}
 Sean $f, g \in L_1(\mathbb{R})$. Entonces:
 \begin{enumerate}
 \item[(1)] $(f * g)(x)$ está bien definida para casi todo $x \in \mathbb{R}$;
@@ -798,8 +795,6 @@ Sean $f, g \in L_1(\mathbb{R})$. Entonces:
 \item[(3)] $\|f * g\|_1 \le \|f\|_1\|g\|_1$.
 \end{enumerate}
 \end{proposicion}
-
-% REVISAR: el enunciado de la Proposición 2.13 no está en el papel; se ha reconstruido a partir de la demostración.
 
 \begin{proof}
 Quiero $f * g$ bien definida. Tomo $F: \mathbb{R} \times \mathbb{R} \to \mathbb{C}$, $(x, y) \mapsto f(x)g(y)$, medible e integrable (Fubini). Defino el difeomorfismo (biyectivo, derivable, con inversa derivable)
@@ -821,16 +816,19 @@ Por Fubini, existe $E \subseteq \mathbb{R}$ nulo tal que $\int_{\mathbb{R}} f(x 
 
 % Cambio respecto al papel: allí F(x,y) = f(x)·g(x); se ha escrito g(y).
 
-\begin{proposicion}{Proposición 2.14}{prop_2_14}
-$(L_1(\mathbb{R}), +, *)$ es un álgebra:
+\begin{teorema}[n=2.14]{Propiedades algebraicas de la convolución en $L_1(\mathbb{R})$}{thm_2_14}
+Si $f, g, h \in L_1(\mathbb{R})$ y $\alpha \in \mathbb{C}$, entonces:
 \begin{enumerate}
-\item[(1)] es un álgebra conmutativa;
-\item[(2)--(4)] \dots
-\item[(5)] es un álgebra de Banach.
+\item[(1)] $f * g = g * f$;
+\item[(2)] $(f * g) * h = f * (g * h)$;
+\item[(3)] $(f + g) * h = f * h + g * h$;
+\item[(4)] $(\alpha f) * g = \alpha(f * g)$;
+\item[(5)] $\|f * g\|_1 \le \|f\|_1\|g\|_1$.
 \end{enumerate}
-\end{proposicion}
+En particular, $(L_1(\mathbb{R}), +, *)$ es un álgebra de Banach conmutativa.
+\end{teorema}
 
-% REVISAR: los apartados (2)–(4) no se detallan en el papel («(2)(3)(4) (L_1(R),+,*) álgebra»); tampoco hay demostración.
+% Nota: en la diapositiva AF_2 (12/31) el apartado (3) tiene una errata y escribe (f*h)+(f*g); aquí se ha corregido a f*h+g*h.
 
 \begin{observacion}{La convolución no tiene unidad}{obs_conv_sin_unidad}
 No existe $u \in L_1(\mathbb{R})$ tal que $u * f = f$ para toda $f \in L_1(\mathbb{R})$. (Se ve el jueves.)
@@ -838,9 +836,9 @@ No existe $u \in L_1(\mathbb{R})$ tal que $u * f = f$ para toda $f \in L_1(\math
 
 \textbf{19/11/2026}
 
-\begin{proposicion}{Transformada de una convolución}{prop_tf_convolucion}
+\begin{teorema}[n=2.15]{Transformada de una convolución}{thm_tf_convolucion}
 Si $f, g \in L_1(\mathbb{R})$, entonces $\widehat{f * g} = \hat{f}\cdot\hat{g}$.
-\end{proposicion}
+\end{teorema}
 
 \begin{proof}
 Por Fubini y el cambio $u = x - y$ ($du = dx$):
@@ -850,17 +848,17 @@ Por Fubini y el cambio $u = x - y$ ($du = dx$):
 \end{align*}
 \end{proof}
 
-% REVISAR: la proposición no lleva número en el papel (¿2.15?).
+\begin{proposicion}[n=2.16]{El álgebra $(L_1(\mathbb{R}), +, *)$ no tiene unidad}{prop_2_16_sin_unidad}
+No existe $u \in L_1(\mathbb{R})$ tal que $u * f = f$ para toda $f \in L_1(\mathbb{R})$.
+\end{proposicion}
 
-\begin{observacion}{$*$ no tiene unidad}{obs_sin_unidad_dem}
-Supongamos que existe $u \in L_1(\mathbb{R})$ con $u * f = f$ para toda $f \in L_1$. Entonces $u * u = u$, y por la \cref{prop:prop_tf_convolucion} $\hat{u}\cdot\hat{u} = \hat{u}$: para cada $\xi \in \mathbb{R}$, $\hat{u}(\xi)^2 = \hat{u}(\xi)$, luego $\hat{u}(\xi) = 0$ o $\hat{u}(\xi) = 1$. Como $\hat{u}$ es continua, $\hat{u}(\xi) = 0$ para todo $\xi$ o $\hat{u}(\xi) = 1$ para todo $\xi$.
+\begin{proof}
+Supongamos que existe $u \in L_1(\mathbb{R})$ con $u * f = f$ para toda $f \in L_1(\mathbb{R})$. Entonces $u * u = u$, y por el \cref{thm:thm_tf_convolucion} $\hat{u}\cdot\hat{u} = \hat{u}$: para cada $\xi \in \mathbb{R}$, $\hat{u}(\xi)^2 = \hat{u}(\xi)$, luego $\hat{u}(\xi) = 0$ o $\hat{u}(\xi) = 1$. Como $\hat{u}$ es continua, $\hat{u} \equiv 0$ o $\hat{u} \equiv 1$.
 \begin{itemize}
-\item $\hat{u}(\xi) = 1$ para todo $\xi \in \mathbb{R}$ no puede ser, porque $\lim_{|\xi|\to\infty} \hat{u}(\xi) = 0$ (\cref{prop:prop_2_2}).
-\item Si $\hat{u}(\xi) = 0$ para todo $\xi$: para toda $f \in L_1$, $f * u = f \Rightarrow \hat{f}\hat{u} = \hat{f} \Rightarrow 0 = \hat{f} \Rightarrow f = 0$, para toda $f$. Contradicción.
+\item $\hat{u} \equiv 1$ no puede ser, porque $\lim_{|\xi|\to\infty} \hat{u}(\xi) = 0$ (\cref{prop:prop_2_2}).
+\item $\hat{u} \equiv 0$ tampoco: eligiendo cualquier $f \in L_1(\mathbb{R})$ con $\hat{f} \not\equiv 0$ (por ejemplo $f(x) = e^{-|x|}$, cuya transformada es $\hat{f}(\xi) = \frac{2}{1+\xi^2} \ne 0$, calculada en 2.1.2), se tendría $f = f * u \implies \hat{f} = \hat{f}\hat{u} = 0$, contradicción. \qedhere
 \end{itemize}
-\end{observacion}
-
-% REVISAR: el último paso (f̂ = 0 ⇒ f = 0) usa la inyectividad de F, que en la clase del 05/11 se dejó para más adelante.
+\end{proof}
 
 \textbf{Pregunta:} si $f, g \notin L_1$ (si están en otros espacios), ¿puedo hacer $f * g$? ¿En qué espacio está $f * g$?
 
@@ -877,7 +875,7 @@ C_{00}(\mathbb{R}) = \{f: \mathbb{R} \to \mathbb{C} \;/\; f \text{ continua},\ \
 \]
 \end{definicion}
 
-\begin{proposicion}{Densidad de $C_{00}$ en $L_p$}{prop_c00_denso}
+\begin{proposicion}[n=2.17]{Densidad de $C_{00}(\mathbb{R})$ en $L_p(\mathbb{R})$}{prop_c00_denso}
 Para todo $1 \le p < \infty$, $C_{00}(\mathbb{R})$ es denso en $L_p(\mathbb{R})$: para toda $f \in L_p$ y todo $\varepsilon > 0$ existe $g \in C_{00}(\mathbb{R})$ con $\|f - g\|_p < \varepsilon$.
 \end{proposicion}
 
@@ -891,9 +889,9 @@ Dada $f: \mathbb{R} \to \mathbb{C}$ y $x \in \mathbb{R}$ fijo, definimos $f_x: \
 Si $f \in L_p(\mathbb{R})$, entonces $f_x \in L_p(\mathbb{R})$ para todo $x$ y $\|f_x\|_p = \|f\|_p$ (cambio de variable).
 \end{observacion}
 
-\begin{proposicion}{Lema (continuidad de las traslaciones)}{lema_traslacion}
+\begin{lema}[n=2.19]{Continuidad de las traslaciones en $L_p(\mathbb{R})$}{lema_traslacion}
 Sea $f \in L_p(\mathbb{R})$, $1 \le p < \infty$. Entonces, para todo $\varepsilon > 0$ existe $\delta > 0$ tal que $|x_1 - x_2| < \delta \Rightarrow \|f_{x_1} - f_{x_2}\|_p < \varepsilon$. Es decir, la aplicación $\mathbb{R} \to L_p(\mathbb{R})$, $x \mapsto f_x$, es uniformemente continua.
-\end{proposicion}
+\end{lema}
 
 \begin{proof}
 \textit{Caso 1:} $f \in C_{00}(\mathbb{R})$, así que existe $k > 0$ con $\operatorname{sop} f \subseteq [-k, k]$.
@@ -923,7 +921,7 @@ pues, con el cambio $x_1 + y = u$, $\|f_{x_1} - h_{x_1}\|_p = \left(\int_{\mathb
 
 \subsubsection{Convolución con funciones acotadas y con $C_0$}
 
-\begin{teorema}{Convolución con una función acotada}{thm_conv_acotada}
+\begin{teorema}[sinnum]{Convolución con una función acotada (Props.\ 2.18 y 2.20(1))}{thm_conv_acotada}
 Si $f \in L_1(\mathbb{R})$ y $g: \mathbb{R} \to \mathbb{C}$ es acotada (medible), entonces existe $f * g$ y además es acotada y uniformemente continua, con $\|f * g\|_\infty \le \|f\|_1\|g\|_\infty$.
 \end{teorema}
 
@@ -937,7 +935,7 @@ $|h_x|$ es integrable y $\int_{\mathbb{R}} |h_x(y)|\,dy \le \int_{\mathbb{R}} |f
 |(f * g)(x)| \le \int_{\mathbb{R}} |f(x - y)g(y)|\,dy \le \|g\|_\infty\left(\int_{\mathbb{R}} |f(x - y)|\,dy\right) = \|g\|_\infty\int_{\mathbb{R}} |f(u)|\,du = \|g\|_\infty\|f\|_1.
 \]
 
-(2) Veamos que $f * g$ es uniformemente continua. Tomo $\varepsilon > 0$ y, por el \cref{prop:lema_traslacion} (con $p = 1$), elijo $\delta > 0$ tal que $|x_1 - x_2| < \delta \Rightarrow \|f_{x_1} - f_{x_2}\|_1 < \frac{\varepsilon}{\|g\|_\infty}$. Con esto, si $|x_1 - x_2| < \delta$,
+(2) Veamos que $f * g$ es uniformemente continua. Tomo $\varepsilon > 0$ y, por el \cref{lem:lema_traslacion} (con $p = 1$), elijo $\delta > 0$ tal que $|x_1 - x_2| < \delta \Rightarrow \|f_{x_1} - f_{x_2}\|_1 < \frac{\varepsilon}{\|g\|_\infty}$. Con esto, si $|x_1 - x_2| < \delta$,
 \begin{align*}
 |(f * g)(x_1) - (f * g)(x_2)| &= \left|\int_{\mathbb{R}} \left(f(x_1 - y)g(y) - f(x_2 - y)g(y)\right)dy\right| \\
 &\le \int_{\mathbb{R}} |f(x_1 - y) - f(x_2 - y)||g(y)|\,dy \le \|g\|_\infty\int_{\mathbb{R}} |f_{x_1}(-y) - f_{x_2}(-y)|\,dy \\
@@ -947,7 +945,7 @@ $|h_x|$ es integrable y $\int_{\mathbb{R}} |h_x(y)|\,dy \le \int_{\mathbb{R}} |f
 
 % REVISAR: el teorema no lleva número en el papel. En (2) se supone ‖g‖_∞ ≠ 0 (si g = 0 a.e. es trivial).
 
-\begin{proposicion}{Convolución en $C_{00}$}{prop_conv_c00}
+\begin{proposicion}[sinnum]{Convolución en $C_{00}(\mathbb{R})$ (Prop.\ 2.20(3))}{prop_conv_c00}
 Si $f, g \in C_{00}(\mathbb{R})$, entonces $f * g$ existe y $f * g \in C_{00}(\mathbb{R})$.
 \end{proposicion}
 
@@ -971,7 +969,7 @@ pues si $-k_2 \le y \le k_2$, $x - y > (k_1 + k_2) - k_2 = k_1$, luego $x - y \n
 Si $f \in C_0(\mathbb{R})$ y $\varepsilon > 0$, entonces existe $g \in C_{00}(\mathbb{R})$ con $\|f - g\|_\infty < \varepsilon$. (Idea: truncar.)
 \end{observacion}
 
-\begin{teorema}{Convolución de $L_1$ con $C_0$}{thm_conv_c0}
+\begin{teorema}[sinnum]{Convolución de $L_1(\mathbb{R})$ con $C_0(\mathbb{R})$}{thm_conv_c0}
 Si $f \in L_1(\mathbb{R})$ y $g \in C_0(\mathbb{R})$, entonces $f * g \in C_0(\mathbb{R})$.
 \end{teorema}
 
@@ -994,7 +992,7 @@ Dado $\varepsilon > 0$, elijo $f_0, g_0 \in C_{00}(\mathbb{R})$ con $\|f - f_0\|
 
 \textbf{26/11/2026}
 
-\begin{teorema}{Teorema 2.21 (Young)}{thm_2_21_young}
+\begin{teorema}[n=2.21]{Desigualdad de Young}{thm_2_21_young}
 Sean $1 \le p, q \le \infty$ tales que $\frac{1}{q} + \frac{1}{p} \ge 1$. Si $f \in L_p(\mathbb{R})$ y $g \in L_q(\mathbb{R})$, entonces
 \[
 f * g \in L_r(\mathbb{R}) \quad \text{con } \frac{1}{r} = \frac{1}{q} + \frac{1}{p} - 1 \qquad \text{y} \qquad \|f * g\|_r \le \|f\|_p \|g\|_q.
@@ -1017,7 +1015,7 @@ $L_p$ & $L_q$ & $L_r$ & $\left(\frac{1}{p} + \frac{1}{q} - 1 = \frac{1}{r}\right
 \end{center}
 \end{observacion}
 
-\begin{teorema}{Teorema 2.23}{thm_2_23}
+\begin{teorema}[n=2.23]{Derivación de una convolución}{thm_2_23}
 Sea $f \in L_1(\mathbb{R})$ y $g \in C^m(\mathbb{R})$ con $g^{(k)}$ acotada para todo $k \le m$. Entonces $f * g \in C^m(\mathbb{R})$ y $\dfrac{d^k(f * g)}{dx^k} = f * g^{(k)}$.
 \end{teorema}
 
@@ -1029,7 +1027,7 @@ Aplicar el teorema de derivación bajo el signo integral a $F(x, y) = f(y)g(x - 
 
 \subsubsection{Aproximaciones de la unidad}
 
-Sabemos que $*$ no tiene unidad (\cref{obs:obs_sin_unidad_dem}): no existe $u$ con $u * f = f$ para toda $f$.
+Sabemos que $*$ no tiene unidad (\cref{prop:prop_2_16_sin_unidad}): no existe $u$ con $u * f = f$ para toda $f$.
 
 \textbf{Idea:} encontrar una familia de funciones $(K_\lambda)_{\lambda\in\Lambda}$ tal que $K_\lambda * f \to f$.
 
@@ -1079,7 +1077,7 @@ Para cada $n \in \mathbb{N}$ defino $K_n(x) = nf(nx)$, aproximación de la ident
 
 % REVISAR: el denominador del núcleo de Poisson en el papel parece «t+|x|^2» o «1+|x|^2»; se ha puesto el habitual t^2+|x|^2. En (3) y (4) el parámetro es t (con t → 0), no λ → ∞; en clase no se dice. Que a > 0 (para definir f) tampoco se justifica (ψ ≥ 0 y no es nula).
 
-\begin{teorema}{Teorema 2.24}{thm_2_24}
+\begin{teorema}[n=2.24]{Convergencia con aproximaciones de la unidad}{thm_2_24}
 Sea $\{K_\lambda\}_{\lambda\in\Lambda}$ una aproximación de la unidad. Entonces:
 \begin{enumerate}
 \item[(1)] $f \in C_0(\mathbb{R}) \Rightarrow K_\lambda * f \to f$ uniformemente;
@@ -1177,7 +1175,7 @@ Con todo esto, si $\lambda \ge \lambda_0$, $\|K_\lambda * f - f\|_p < \frac{\var
 La demostración de (1) y (2) sale de los apuntes del 26/11, donde al final se anota «creo que me falta un trozo». Ese trozo (elegir $\lambda \ge \max(\lambda_0, \lambda_1)$) y el apartado (3) salen de otros apuntes del 01/12. En (2) se ha cambiado la cota $\frac{\varepsilon}{(2R)^{1/p}}$ del papel por $\frac{\varepsilon}{(8R)^{1/p}}$, para que la parte (I) dé $\frac{\varepsilon^p}{2}$ (la región $|x| \le 2R$ mide $4R$).
 \end{nota}
 
-\begin{proposicion}{Proposición 2.25}{prop_2_25}
+\begin{proposicion}[n=2.25, diapositivas]{Densidad de $\mathcal{D}(\mathbb{R}) = C_{00}(\mathbb{R}) \cap C^\infty(\mathbb{R})$ en $L_p(\mathbb{R})$}{prop_2_25}
 Para todo $1 \le p < \infty$, el espacio $\mathcal{D}(\mathbb{R}) = C_{00}(\mathbb{R}) \cap C^\infty(\mathbb{R})$ es denso en $L_p(\mathbb{R})$. En particular, $L_1(\mathbb{R}) \cap L_2(\mathbb{R})$ es denso en $L_2(\mathbb{R})$.
 \end{proposicion}
 
@@ -1189,7 +1187,7 @@ Solo está en AF\_2 (diap.\ 21/21), sin demostración, no en los apuntes de clas
 
 \textbf{Queremos:} conociendo $\hat{f}(\xi)$, poder recuperar $f(x)$. Recordemos que si $K \in L_1(\mathbb{R})$, entonces $\hat{K} \in C_0(\mathbb{R})$.
 
-\begin{teorema}{Teorema 2.26}{thm_2_26}
+\begin{teorema}[n=2.26]{Lema previo a la fórmula de inversión}{thm_2_26}
 Sea $K \in L_1(\mathbb{R})$ tal que
 \begin{enumerate}
 \item[(a)] $K$ es par ($K(x) = K(-x)$ para todo $x$),
@@ -1226,7 +1224,7 @@ f(x) = \lim_{\lambda\to\infty} \int_{\mathbb{R}} \hat{f}(\xi)K\Big(\frac{\xi}{\l
 \]
 \end{observacion}
 
-\begin{teorema}{Teorema 2.27 (Fórmula de inversión)}{thm_2_27}
+\begin{teorema}[n=2.27]{Fórmula de inversión}{thm_2_27}
 Sea $f \in L_1(\mathbb{R})$ tal que $\hat{f} \in L_1(\mathbb{R})$, entonces
 \[
 f(x) = \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)e^{i\xi x}\,d\xi
@@ -1243,7 +1241,7 @@ Por tanto, $\tilde{K}(x) = \frac{1}{2\pi}K(x) = \frac{1}{2\pi}e^{-|x|^2}$ cumple
 \[
 f = \|\cdot\|_1\text{-}\lim_{\lambda\to\infty} \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)K\Big(\frac{\xi}{\lambda}\Big)e^{i\xi x}\,d\xi.
 \]
-Por el \cref{prop:prop_subsucesion_lp_ae} (para $p = 1$), existe $(\lambda_n)_n$ con $\lambda_n \to \infty$ y, para casi todo $x$,
+Por el \cref{cor:prop_subsucesion_lp_ae} (para $p = 1$), existe $(\lambda_n)_n$ con $\lambda_n \to \infty$ y, para casi todo $x$,
 \[
 f(x) = \lim_n \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)K\Big(\frac{\xi}{\lambda_n}\Big)e^{i\xi x}\,d\xi = \lim_n \frac{1}{2\pi}\int_{\mathbb{R}} \underbrace{\hat{f}(\xi)e^{-(\xi/\lambda_n)^2}e^{i\xi x}}_{h_n(\xi)}\,d\xi.
 \]
@@ -1253,21 +1251,21 @@ Tenemos: $h_n$ integrables para todo $n$; $h_n(\xi) = \hat{f}(\xi)e^{-(\xi/\lamb
 \]
 \end{proof}
 
-\begin{proposicion}{Corolario 2.28}{cor_2_28}
+\begin{corolario}[n=2.28]{Inyectividad de la transformada de Fourier}{cor_2_28}
 Se cumple:
 \begin{enumerate}
 \item[(1)] $\hat{f} = 0 \implies f = 0$ a.e.
 \item[(2)] $\hat{f} = \hat{g} \implies f = g$ a.e.
 \item[(3)] $\mathcal{F}: L_1(\mathbb{R}) \to C_0(\mathbb{R})$ es inyectivo.
 \end{enumerate}
-\end{proposicion}
+\end{corolario}
 
-\begin{proposicion}{Corolario 2.29}{cor_2_29}
+\begin{corolario}[n=2.29]{Fórmula de inversión puntual para funciones continuas}{cor_2_29}
 Sea $f \in L_1(\mathbb{R})$ y continua tal que $\hat{f} \in L_1(\mathbb{R})$, entonces
 \[
 f(x) = \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)e^{i\xi x}\,d\xi \qquad \text{para todo } x \in \mathbb{R}.
 \]
-\end{proposicion}
+\end{corolario}
 
 \begin{proof}
 Defino $g(x) = \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)e^{i\xi x}\,d\xi = \frac{1}{2\pi}\int_{\mathbb{R}} \hat{f}(\xi)e^{-i\xi(-x)}\,d\xi = \frac{1}{2\pi}\mathcal{F}(\hat{f})(-x)$, luego $g \in C_0(\mathbb{R})$. Por el \cref{thm:thm_2_27}, $g = f$ a.e., y si $g, h$ son continuas con $g(x) = h(x)$ para casi todo $x$, entonces $g(x) = h(x)$ para todo $x$.
@@ -1287,7 +1285,7 @@ usando (``otro día'') que $\int_{\mathbb{R}} e^{-(y - ia)^2}\,dy = \sqrt{\pi}$.
 \[
 g_t(x) = \frac{1}{2\sqrt{\pi}\,\alpha\sqrt{t}}e^{-\frac{x^2}{4\alpha^2t}} = \frac{1}{\sqrt{4\pi\alpha^2t}}e^{-\frac{x^2}{4\alpha^2t}}.
 \]
-Entonces $\mathcal{F}_x(u(x, t))(\xi) = \hat{f}(\xi)\hat{g}_t(\xi) = \widehat{f * g_t}(\xi)$ (\cref{prop:prop_tf_convolucion}), luego
+Entonces $\mathcal{F}_x(u(x, t))(\xi) = \hat{f}(\xi)\hat{g}_t(\xi) = \widehat{f * g_t}(\xi)$ (\cref{thm:thm_tf_convolucion}), luego
 \[
 u(x, t) = (f * g_t)(x) = \int_{\mathbb{R}} f(y)g_t(x - y)\,dy = \frac{1}{\sqrt{4\pi\alpha^2t}}\int_{\mathbb{R}} f(y)e^{-\frac{(x-y)^2}{4\alpha^2t}}\,dy,
 \]
@@ -1308,7 +1306,7 @@ Para $\frac{\partial u}{\partial t} = \alpha^2\frac{\partial^2 u}{\partial x^2}$
 &= \frac{1}{\sqrt{\pi}}\left(\sqrt{\pi}\,e^{-\frac{(\xi/\lambda)^2}{4}}\right) = \frac{1}{\sqrt{\pi}}\hat{h}\Big(\frac{\xi}{\lambda}\Big) \\
 &= \frac{1}{\sqrt{\pi}}\mathcal{F}(\lambda h(\lambda x))(\xi) = \mathcal{F}\Big(\frac{\lambda}{\sqrt{\pi}}h(\lambda x)\Big)(\xi).
 \end{align*}
-Entonces (por inyectividad de $\mathcal{F}$, \cref{prop:cor_2_28})
+Entonces (por inyectividad de $\mathcal{F}$, \cref{cor:cor_2_28})
 \[
 g_t(x) = \frac{\lambda}{\sqrt{\pi}}h(\lambda x) = \frac{1}{2\alpha\sqrt{\pi t}}e^{-\left(\frac{x}{2\alpha\sqrt{t}}\right)^2} = \frac{1}{\sqrt{4\pi\alpha^2t}}e^{-\frac{x^2}{4\alpha^2t}}.
 \]
@@ -1364,7 +1362,7 @@ y(x) = (f * f)(x) = \int_{\mathbb{R}} te^{-t}\chi_{[0,+\infty[}(t)\,(x - t)e^{-(
 \]
 \end{ejemplo}
 
-\begin{proposicion}{Proposición 2.30}{prop_2_30}
+\begin{proposicion}[n=2.30]{Condición suficiente para $\hat{f} \in L_1(\mathbb{R})$}{prop_2_30}
 Sea $f \in C^2(\mathbb{R})$ tal que $f, f', f'' \in L_1(\mathbb{R})$, entonces
 \[
 \hat{f} \in L_1(\mathbb{R})
@@ -1382,7 +1380,7 @@ Sabemos (\cref{thm:thm_2_5}) que $\mathcal{F}(f') = i\xi\hat{f}(\xi)$ y $\mathca
 \item Si $\xi > 1$, $\hat{f}(\xi) = -\frac{1}{\xi^2}\mathcal{F}(f'')(\xi)$, luego $|\hat{f}(\xi)| = \frac{1}{\xi^2}|\mathcal{F}(f'')(\xi)| \le \frac{M}{\xi^2}$, pues $\mathcal{F}(f'') \in C_0(\mathbb{R})$ es acotada. Entonces $\int_1^{+\infty} |\hat{f}(\xi)|\,d\xi \le M\int_1^{+\infty} \frac{1}{\xi^2}\,d\xi < \infty$.
 \item Con el mismo argumento, $\int_{-\infty}^{-1} |\hat{f}(\xi)|\,d\xi$ existe.
 \end{itemize}
-Tenemos que $\int_{\mathbb{R}} |\hat{f}(\xi)|\,d\xi$ existe, y la fórmula de inversión se sigue del \cref{prop:cor_2_29}.
+Tenemos que $\int_{\mathbb{R}} |\hat{f}(\xi)|\,d\xi$ existe, y la fórmula de inversión se sigue del \cref{cor:cor_2_29}.
 \end{proof}
 
 \begin{definicion}{Antitransformada de Fourier}{antitransformada}

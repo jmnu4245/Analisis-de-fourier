@@ -241,7 +241,7 @@ Como ejemplo clásico se recordó en clase el caso real: $C([a,b]) = \{f : [a,b]
 La proposición siguiente es la \textbf{Proposición 1.1} de los apuntes y de AF\_1.
 \end{nota}
 
-\begin{proposicion}{Proposición 1.1: densidad en $C(\mathbb{T})$}{densidad_ct}
+\begin{proposicion}[n=1.1]{Densidad de los polinomios trigonométricos en $C(\mathbb{T})$}{densidad_ct}
 En nuestro caso $C(K) = C(\mathbb{T})$.
 
 Si $f, g$ son polinomios trigonométricos:
@@ -290,7 +290,7 @@ Decimos que una propiedad matemática se cumple \textbf{casi por todas partes} (
 En la práctica funcional, no distinguimos entre funciones que difieren en un conjunto de medida cero. Trabajamos sistemáticamente con clases de equivalencia, asumiendo que $f = g$ si coinciden casi por todas partes ($f \sim g$).
 \end{observacion}
 
-\begin{teorema}{Desigualdad de Hölder}{holder}
+\begin{teorema}[sinnum]{Desigualdad de Hölder}{holder}
 Imaginemos dos funciones $f \in L_r(\mathbb{T})$ y $g \in L_{r'}(\mathbb{T})$, donde los exponentes son conjugados (cumplen la relación $\frac{1}{r} + \frac{1}{r'} = 1$). Entonces, su producto $f \cdot g$ siempre será integrable ($L_1$), y su norma quedará acotada por el producto de sus normas respectivas:
 \begin{equation*}
     \frac{1}{2\pi} \int_{-\pi}^{\pi} |f(t)g(t)| dt \le \left( \frac{1}{2\pi} \int_{-\pi}^{\pi} |f(t)|^r dt \right)^{1/r} \left( \frac{1}{2\pi} \int_{-\pi}^{\pi} |g(t)|^{r'} dt \right)^{1/r'}
@@ -298,7 +298,7 @@ Imaginemos dos funciones $f \in L_r(\mathbb{T})$ y $g \in L_{r'}(\mathbb{T})$, d
 De forma más compacta, esto se escribe como $\|fg\|_1 \le \|f\|_r \cdot \|g\|_{r'}$.
 \end{teorema}
 
-\begin{proposicion}{Proposición 1.2: inclusión de espacios $L_p$ y densidad}{incl_dens_lp}
+\begin{proposicion}[n=1.2]{Inclusión de espacios $L_p$ y densidad}{incl_dens_lp}
 Se cumplen las siguientes propiedades fundamentales para los espacios $L_p(\mathbb{T})$:
 \begin{enumerate}
     \item \textbf{Inclusión de espacios:} Si un exponente es estrictamente menor que otro ($p < q$), el espacio $L_q$ está totalmente contenido en $L_p$. Es decir, si $\|f\|_q < \infty$, entonces $\|f\|_p < \infty$.
@@ -404,7 +404,7 @@ Elevando ambos lados a la potencia $1/p$, llegamos a la acotación directa $\|f\
 
 \subsubsection{Series y coeficientes de Fourier}
 
-\begin{proposicion}{Coeficientes de un polinomio trigonométrico}{coef_pol_trig}
+\begin{proposicion}[sinnum]{Coeficientes de un polinomio trigonométrico}{coef_pol_trig}
 Dado un polinomio trigonométrico $P(t) = \sum_{k=-M}^M c_k e^{ikt}$, sus coeficientes de Fourier $\hat{P}(n)$ coinciden de forma exacta con los propios coeficientes $c_n$.
 
 \textit{Demostración:} Al tratarse de una suma finita, la linealidad de la integral nos permite intercambiar sin problemas el sumatorio y la integración:
@@ -634,7 +634,7 @@ f(t) \sim \frac{1}{3} + \sum_{n=1}^\infty \frac{4(-1)^n}{n^2 \pi^2} \cos(n \pi t
 \end{enumerate}
 \end{observacion}
 
-\begin{proposicion}{Propiedad 1.4}{prop_1_4}
+\begin{proposicion}[n=1.4]{Propiedades básicas de los coeficientes de Fourier}{prop_1_4}
 Sea $f \in L_1(\mathbb{T})$. Se cumplen las siguientes propiedades:
 \begin{enumerate}
     \item[(1)] \textbf{Acotación:} $|\hat{f}(n)| \le \|f\|_1$ para todo $n \in \mathbb{Z}$.
@@ -705,7 +705,7 @@ Tengo $f, g \in C(\mathbb{T})$. Para cada $t \in \mathbb{R}$ fijo considero $s \
 \]
 \end{definicion}
 
-\begin{proposicion}{Prop 1.5: Convolución en $L_1$}{prop_1_5}
+\begin{proposicion}[n=1.5]{Convolución en $L_1(\mathbb{T})$}{prop_1_5}
 Si $f, g \in L_1$, esta bien definida la convolución \\
 \textbf{Idea:} $F(t, s) = f(s) g(t - s)$, $h(t) = \frac{1}{2\pi} \int F(t, s) \, ds$ bien def para casi todo $t \in [-\pi, \pi]$. Además: $h \in L_1(\mathbb{T})$ y $\|h\|_1 \le \|f\|_1 \|g\|_1$.
 \end{proposicion}
@@ -800,7 +800,7 @@ Efectuando el cambio de variable $u = t - s$ ($du = -ds$, con $s = -\varepsilon 
 \textbf{Respuesta:} \textbf{No}. Se puede demostrar como consecuencia de la \cref{prop:fourier_conv} (ver ejercicio a continuación).
 \end{observacion}
 
-\begin{proposicion}{Proposición 1.6}{prop_1_6}
+\begin{proposicion}[n=1.6, diapositivas]{$(L_1(\mathbb{T}), *)$ es un álgebra de Banach}{prop_1_6}
 Sean $f, g, h \in L_1(\mathbb{T})$ y $\alpha \in \mathbb{C}$. Entonces
 \begin{enumerate}
 \item[(1)] $f * g = g * f$;
@@ -815,7 +815,7 @@ Es decir, $(L_1(\mathbb{T}), *)$ es un álgebra de Banach (sin unidad).
 El enunciado completo está en AF\_1 (diapositiva 15). En clase solo se vio (4), dentro de la \cref{prop:prop_1_5}.
 \end{nota}
 
-\begin{proposicion}{Proposición 1.7: coeficientes de Fourier de una convolución}{fourier_conv}
+\begin{proposicion}[n=1.7]{Coeficientes de Fourier de una convolución}{fourier_conv}
 Sean $f, g \in L_1(\mathbb{T})$ y $n \in \mathbb{Z}$. Entonces:
 \[
 \widehat{(f * g)}(n) = \hat{f}(n) \cdot \hat{g}(n).
@@ -881,7 +881,7 @@ Si $(a_n)_n, (b_n)_n \subseteq \mathbb{C}$, se define:
 \]
 \end{nota}
 
-\begin{proposicion}{Proposición 1.8: propiedades del núcleo de Dirichlet}{prop_dirichlet}
+\begin{proposicion}[n=1.8]{Propiedades del núcleo de Dirichlet}{prop_dirichlet}
 \begin{enumerate}
     \item $S_N(f, t) = (f * D_N)(t)$ para toda $f \in L_1(\mathbb{T})$.
     \item Expresión cerrada:
@@ -1076,7 +1076,7 @@ $$\Vert{}D_N\Vert{}_\infty = 2N + 1$$
 \\
 Queremos estudiar la convergencia de $(S_N(f,t))_N$. Hemos visto que $S_N(f,t) = (f * D_N)(t)$
 
-\begin{teorema}{Teorema 1.9}{thm19}
+\begin{teorema}[n=1.9]{No convergencia puntual en $C(\mathbb{T})$}{thm19}
 $\exists f \in C(\mathbb{T})$ t.q. $(S_n(f,0))_n$ no converge.
 \end{teorema}
 
@@ -1152,7 +1152,7 @@ $$f_k(t) = \begin{cases} 1 & D_k(t) \ge 0 \\ -1 & D_k(t) < 0 \end{cases} \quad \
 
 \end{observacion}
 
-\begin{teorema}{Teorema 1.10}{thm_1_10}
+\begin{teorema}[n=1.10, diapositivas]{No convergencia en $L_1(\mathbb{T})$}{thm_1_10}
 Existe $f \in L_1(\mathbb{T})$ tal que $(S_n(f))_n$ no converge en $L_1(\mathbb{T})$.
 \end{teorema}
 
@@ -1167,7 +1167,7 @@ El enunciado está en AF\_1 (diapositiva 23), pero no en los apuntes de clase. L
 \textbf{Pregunta:} ¿$(S_N(f))_N$ converge en algún sentido? \textbf{Negativo.}
 ¿Hay resultados positivos?
 
-\begin{teorema}{M. Weierstraß}{weierstrass_m}
+\begin{teorema}[sinnum]{Criterio M de Weierstraß}{weierstrass_m}
 Si $f_n: [a,b] \to \mathbb{C}$ son continuas y satisfacen:
 \begin{enumerate}
 \item $\sup_{t \in [a,b]} \vert{}f_n(t)\vert{} \le M_n$
@@ -1201,14 +1201,14 @@ Por tanto, la sucesión de sumas parciales $(S_N(f))_N$ converge uniformemente.
 Si $\sum_{n \in \mathbb{Z}} \vert{}\hat{f}(n)\vert{}^2 < \infty \Rightarrow$ la serie $(S_n(f))$ converge uniformemente y $f \in \mathcal{C}(\mathbb{T})$.
 \end{observacion}
 
-\begin{proposicion}{Lema 1.11 (Lema de Riemann-Lebesgue)}{riemann_lebesgue}
+\begin{lema}[n=1.11]{Lema de Riemann--Lebesgue}{riemann_lebesgue}
 Sea $I \subseteq \mathbb{R}$ un intervalo con $\mathring{I} \neq \emptyset$ y $f \in L_1(I)$.
 
 
 $$\lim_{\alpha \to \infty} \int_I f(t) \cos(\alpha t + \beta) dt = 0 \quad \forall \beta \in \mathbb{R}$$
 
 
-\end{proposicion}
+\end{lema}
 
 \begin{proof}
 \textbf{Caso 1:} $\sup [a,b] \subseteq I$ y $f = \chi_{[a,b]}$.
@@ -1246,7 +1246,7 @@ Por tanto, utilizando la desigualdad triangular:
 \end{align*}
 \end{proof}
 
-\begin{teorema}{Teorema 1.12}{thm_1_12}
+\begin{teorema}[n=1.12]{Principio de localización de Riemann}{thm_1_12}
 Sea $f \in L_1(\mathbb{T})$ y $0 < \delta < \pi$. Entonces $S_n(f,t)$ converge si y solo si:
 
 
@@ -1306,7 +1306,7 @@ Las dos integrales restantes tienden a 0 asumiendo condiciones de integrabilidad
 Además, $\vert{}\varphi(s)\vert{} \le \frac{\vert{}f(t+s) + f(t-s)\vert{}}{\sen(\delta/2)}$, que es integrable. Luego $\varphi \in L_1([\delta, \pi])$.
 \end{observacion}
 
-\begin{teorema}{Teorema 1.13 (Test de Dini)}{dini}
+\begin{teorema}[n=1.13]{Test de Dini}{dini}
 Sean $f \in L_1(\mathbb{T})$ y $t \in \mathbb{R}$ tales que existen los límites laterales:
 
 
@@ -1346,7 +1346,7 @@ Aplicando el Lema de Riemann-Lebesgue, esta integral tiende a 0. Análogamente, 
 Como ya se demostró en el Teorema 1.12, la tercera integral tiende al valor $\frac{f(t+) + f(t-)}{2}$.
 \end{proof}
 
-\begin{proposicion}{Corolario 1.14}{cor_1_14}
+\begin{corolario}[n=1.14]{Convergencia puntual con derivadas laterales}{cor_1_14}
 Sea $f \in L_1(\mathbb{T})$ y $t \in \mathbb{R}$ tal que existen $f(t+)$ y $f(t-)$. Supongamos que existen las derivadas laterales:
 
 
@@ -1359,7 +1359,7 @@ Entonces:
 $$S_n(f,t) \xrightarrow{n \to \infty} \frac{f(t+) + f(t-)}{2}$$
 
 
-\end{proposicion}
+\end{corolario}
 
 \begin{proof}
 Puesto que existe el límite $f'_-(t)$, fijado un valor límite, existe un $\delta > 0$ tal que para todo $0 < s \le \delta$:
@@ -1377,16 +1377,16 @@ $$\left\vert{} \frac{f(t-s) - f(t-)}{s} \right\vert{} \le 1 + \vert{}f'_-(t)\ver
 La función integrando es acotada en $[0, \delta]$, y por tanto, integrable. Razonando de forma análoga con $f'_+(t)$, se satisfacen plenamente las condiciones exigidas por el Test de Dini, garantizando la convergencia del desarrollo de Fourier a la semisuma de los límites laterales.
 \end{proof}
 
-\begin{proposicion}{Corolario 1.15}{cor_1_15}
+\begin{corolario}[n=1.15, diapositivas]{Convergencia puntual en un punto de derivabilidad}{cor_1_15}
 Si $f \in L_1(\mathbb{T})$ es continua y derivable en $t \in \mathbb{R}$, entonces $S_n(f, t) \to f(t)$.
-\end{proposicion}
+\end{corolario}
 
-\begin{proposicion}{Corolario 1.16}{cor_1_16}
+\begin{corolario}[n=1.16, diapositivas]{Convergencia puntual para $f \in C^1(\mathbb{T})$}{cor_1_16}
 Si $f \in C^1(\mathbb{T})$, entonces $S_n(f) \to f$ puntualmente en $[-\pi, \pi[$.
-\end{proposicion}
+\end{corolario}
 
 \begin{nota}{Origen de los Corolarios 1.15 y 1.16}{nota_origen_1_15}
-Están en AF\_1 (diapositiva 29), pero no en los apuntes de clase. Ambos son casos particulares del \cref{prop:cor_1_14}: si $f$ es continua en $t$, $f(t+) = f(t-) = f(t)$, y si es derivable existen las derivadas laterales.
+Ambos son casos particulares del \cref{cor:cor_1_14}: si $f$ es continua en $t$, $f(t+) = f(t-) = f(t)$, y si es derivable existen las derivadas laterales.
 \end{nota}
 
 \textbf{08/10/2026}
@@ -1490,7 +1490,7 @@ Evaluando la serie en $t=0$ ($\cos 0 = 1$, $\operatorname{sen} 0 = 0$):
 Los enunciados de este apartado están en AF\_1 (diapositiva 30), sin número ni demostración, y no en los apuntes de clase. La definición de variación acotada aparece en AF\_1 solo como ``$f$ es de variación acotada si\dots''.
 \end{nota}
 
-\begin{proposicion}{Condición de Hölder}{prop_holder_conv}
+\begin{proposicion}[sinnum, diapositivas]{Condición de Hölder}{prop_holder_conv}
 Sea $f \in L_1(\mathbb{T})$ tal que existen $\alpha, L > 0$ con $|f(x) - f(y)| \le L|x - y|^\alpha$ para todos $x, y \in [-\pi, \pi]$. Entonces $S_n(f) \to f$ puntualmente.
 \end{proposicion}
 
@@ -1502,14 +1502,14 @@ $f \in L_1(\mathbb{T})$ es \textbf{de variación acotada} en $[a, b]$ si
 % REVISAR: AF_1 deja la definición en puntos suspensivos; esta es la definición estándar.
 \end{definicion}
 
-\begin{proposicion}{Variación acotada}{prop_va_conv}
+\begin{proposicion}[sinnum, diapositivas]{Variación acotada}{prop_va_conv}
 Si $f \in L_1(\mathbb{T})$ es de variación acotada en un entorno de $t$, entonces
 \[
 S_n(f, t) \to \frac{f(t+) + f(t-)}{2}.
 \]
 \end{proposicion}
 
-\begin{proposicion}{Funciones crecientes y continuas}{prop_creciente_conv}
+\begin{proposicion}[sinnum, diapositivas]{Funciones crecientes y continuas}{prop_creciente_conv}
 Sea $f \in L_1(\mathbb{T})$ creciente y continua en $[a, b] \subseteq [-\pi, \pi]$. Entonces $S_n(f) \to f$ uniformemente en $J$ para todo $J \subseteq [a, b]$.
 % REVISAR: así aparece en AF_1; lo habitual es J compacto contenido en el interior de ]a,b[.
 \end{proposicion}
@@ -1525,7 +1525,7 @@ Una sucesión $(\lambda_n)_n \subseteq \mathbb{C}$ es \textbf{Cesàro convergent
 \]
 \end{definicion}
 
-\begin{proposicion}{Proposición 1.17}{prop_1_17}
+\begin{proposicion}[n=1.17]{Convergencia ordinaria implica convergencia Cesàro}{prop_1_17}
 Si $(\lambda_n)_n \to \lambda$, entonces $(\lambda_n)_n$ converge Cesàro a $\lambda$.
 \end{proposicion}
 
@@ -1582,34 +1582,7 @@ lo que sugiere
 Se demostraría por inducción (\textbf{ejercicio importante}) que esta fórmula es cierta. Es la que se usará para las sumas de Fourier.
 \end{nota}
 
-\textbf{15/10/2026}
-
-\begin{nota}{Repetición de la clase del 08/10}{repeticion_cesaro_1510}
-Al empezar la clase se repite la introducción a Cesàro de la clase del 08/10 (definición de convergencia Cesàro para sucesiones y series y el ejemplo $(-1)^n$), esta vez empezando en $n=0$ y con la notación $m_n$ para las medias. En AF\_1 la convergencia de Cesàro aparece una sola vez (Definición y Proposición 1.17, y la definición de serie Cesàro convergente), por lo que \textbf{la teoría no se duplica}. Se incluye aquí como ejemplo, junto a la motivación, porque en clase se insiste en estos puntos.
-\end{nota}
-
-\begin{ejemplo}{Motivación: pulsos $f_\delta$ y sus coeficientes}{ej_pulso_f_delta}
-Dado $0 < \delta < \pi$, sea $f_\delta : [-\pi,\pi] \to \mathbb{C}$,
-\[
-f_\delta(t) = \begin{cases} \dfrac{1}{2\delta}, & -\delta \le t \le \delta, \\[1ex] 0, & \text{otro caso.} \end{cases}
-\]
-Sus coeficientes de Fourier son
-\[
-\hat{f}_\delta(0) = \frac{1}{2\pi} \int_{-\delta}^{\delta} \frac{1}{2\delta} \, dt = \frac{1}{2\pi},
-\]
-y para $n \ne 0$,
-\[
-\hat{f}_\delta(n) = \frac{1}{2\pi} \int_{-\delta}^{\delta} \frac{1}{2\delta} e^{-int} dt = \frac{1}{2\pi} \cdot \frac{1}{2\delta} \cdot \frac{-1}{in} \left( e^{-in\delta} - e^{in\delta} \right) = \frac{1}{2\pi} \cdot \frac{\operatorname{sen}(n\delta)}{n\delta}.
-\]
-Cuando $\delta \to 0$, $f_\delta$ tiende a ``$\infty$'' en $t=0$ y a $0$ en $t \ne 0$, mientras que
-\[
-\lim_{\delta \to 0} \hat{f}_\delta(n) = \frac{1}{2\pi} \quad \forall n \in \mathbb{Z}.
-\]
-\end{ejemplo}
-
-\begin{nota}{¿Va en este punto?}{nota_ubic_f_delta}
-Este ejemplo no está en AF\_1. Se hace al principio de la clase como motivación de los núcleos que se concentran en el origen (la idea que formaliza la definición de núcleo de sumabilidad). Su sitio natural en los apuntes sería después de esa definición; se deja aquí por seguir el orden de la clase.
-\end{nota}
+\textbf{15/10/2026} (en esta clase se repasó brevemente la convergencia de Cesàro del 08/10 con índices desde $n=0$ y los ejemplos siguientes).
 
 \begin{ejemplo}{Cesàro para sucesiones: $1,-1,1,\dots$}{ej_cesaro_media}
 Sean $\lambda_0, \lambda_1, \ldots \in \mathbb{C}$ una sucesión. ¿Converge?
@@ -1680,7 +1653,7 @@ F_N(t) = \frac{1}{N+1}\sum_{n=0}^N D_n(t).
 Por lo anterior, $\sigma_N(f,t) = (f * F_N)(t)$. (Observación de clase: se suele escribir también $(K_N)_N$, \emph{Fejér kernel}.)
 \end{definicion}
 
-\begin{proposicion}{Proposición 1.18: propiedades del núcleo de Fejér}{prop_1_18}
+\begin{proposicion}[n=1.18]{Propiedades algebraicas del núcleo de Fejér}{prop_1_18}
 $F_N$ es $2\pi$-periódica, continua, no negativa ($F_N(t) \ge 0$) y par ($F_N(t) = F_N(-t)$). Además
 \[
 F_N(t) = \begin{cases} N+1, & t = 2k\pi, \; k \in \mathbb{Z}, \\[1ex] \dfrac{1}{N+1}\left( \dfrac{\operatorname{sen}\left(\frac{N+1}{2}t\right)}{\operatorname{sen}(t/2)} \right)^2, & \text{otro caso.} \end{cases}
@@ -1717,7 +1690,7 @@ F_N(t) = \frac{1}{N+1}\cdot\frac{1}{\operatorname{sen}(t/2)}\cdot\frac{\left(\op
 \]
 \end{proof}
 
-\begin{teorema}{Teorema 1.19: núcleo de Fejér}{thm_1_19}
+\begin{teorema}[n=1.19]{Propiedades analíticas del núcleo de Fejér}{thm_1_19}
 \begin{enumerate}
 \item[(1)] $\displaystyle\frac{1}{2\pi}\int_{-\pi}^{\pi} F_N(t)\,dt = 1$ para todo $N \in \mathbb{N}$.
 \item[(2)] $\displaystyle F_N(t) \le \frac{1}{N+1}\,\frac{1}{(\operatorname{sen}(\delta/2))^2}$ para todo $\delta < |t| \le \pi$.
@@ -1771,26 +1744,37 @@ Una familia de funciones $(K_\varepsilon)_{\varepsilon>0}$ (numerable o no numer
 \end{enumerate}
 \end{definicion}
 
-\begin{teorema}{Teorema 1.20}{thm_1_20}
+\begin{ejemplo}{Motivación: pulsos $f_\delta$ y sus coeficientes}{ej_pulso_f_delta}
+Dado $0 < \delta < \pi$, sea $f_\delta : [-\pi,\pi] \to \mathbb{C}$,
+\[
+f_\delta(t) = \begin{cases} \dfrac{1}{2\delta}, & -\delta \le t \le \delta, \\[1ex] 0, & \text{otro caso.} \end{cases}
+\]
+Sus coeficientes de Fourier son
+\[
+\hat{f}_\delta(0) = \frac{1}{2\pi} \int_{-\delta}^{\delta} \frac{1}{2\delta} \, dt = \frac{1}{2\pi},
+\]
+y para $n \ne 0$,
+\[
+\hat{f}_\delta(n) = \frac{1}{2\pi} \int_{-\delta}^{\delta} \frac{1}{2\delta} e^{-int} dt = \frac{1}{2\pi} \cdot \frac{1}{2\delta} \cdot \frac{-1}{in} \left( e^{-in\delta} - e^{in\delta} \right) = \frac{1}{2\pi} \cdot \frac{\operatorname{sen}(n\delta)}{n\delta}.
+\]
+Cuando $\delta \to 0$, $f_\delta$ tiende a ``$\infty$'' en $t=0$ y a $0$ en $t \ne 0$, mientras que
+\[
+\lim_{\delta \to 0} \hat{f}_\delta(n) = \frac{1}{2\pi} \quad \forall n \in \mathbb{Z}.
+\]
+\end{ejemplo}
+
+\begin{teorema}[n=1.20]{Convergencia uniforme con núcleos de sumabilidad}{thm_1_20}
 Si $(K_\varepsilon)_{\varepsilon>0}$ es un núcleo de sumabilidad y $f \in C(\mathbb{T})$, entonces
 \[
 f * K_\varepsilon \xrightarrow{\text{unif}} f.
 \]
 \end{teorema}
 
-\begin{nota}{Sucesiones como núcleos de sumabilidad}{nota_sucesion_nucleo}
-Además, tomando $\varepsilon_N = 1/N$ y $K_N = K_{\varepsilon_N}$ se cubre el caso de una sucesión $(K_N)_N$ (como $(F_N)_N$, donde $N$ juega el papel de $1/\varepsilon$). Por el Teorema 1.19 y la Observación anterior, $(F_N)_N$ cumple (1), (2) y (3), luego es un núcleo de sumabilidad y, por el Teorema 1.20, $\sigma_N(f) \to f$ uniformemente para $f \in C(\mathbb{T})$. El enunciado del teorema se dio en la clase del 15/10; la demostración se hizo el 20/10 (ver a continuación).
-\end{nota}
-
 \textbf{20/10/2026}
 
 \begin{observacion}{El núcleo de Fejér es un núcleo de sumabilidad}{obs_fejer_sumabilidad}
-Tenemos $(F_N)_N$ (núcleo de Fejér). Para cada $N \in \mathbb{N}$ hago $\varepsilon_N = \frac{1}{N}$ (es decir, $N = \frac{1}{\varepsilon_N}$). Entonces, definiendo $K_{\varepsilon_N} = F_N$, la familia $(K_{\varepsilon_N})_N$ es un núcleo de sumabilidad.
+Tomando $\varepsilon_N = 1/N$ y $K_{\varepsilon_N} = F_N$ se cubre el caso de una sucesión $(K_N)_N$ (donde $N$ juega el papel de $1/\varepsilon$). Por el \cref{thm:thm_1_19} y la observación anterior, $(F_N)_N$ cumple (1), (2) y (3), luego es un núcleo de sumabilidad y, por el \cref{thm:thm_1_20}, $\sigma_N(f) \to f$ uniformemente para $f \in C(\mathbb{T})$. (El enunciado del Teorema 1.20 se dio el 15/10 y la demostración el 20/10.)
 \end{observacion}
-
-\begin{nota}{Repetición}{nota_rep_fejer_sumab}
-Esta observación repite lo dicho al final de la clase del 15/10 (nota anterior). Se mantiene aquí porque en clase se vuelve a enunciar justo antes de la demostración del Teorema 1.20, que es donde se usa.
-\end{nota}
 
 \begin{proof}[Demostración del Teorema 1.20 (20/10)]
 Equivalentemente, sea $f \in C(\mathbb{T})$; hay que ver que $\lim_{\varepsilon\to 0}\|K_\varepsilon * f - f\|_\infty = 0$, es decir,
@@ -1836,7 +1820,7 @@ Por la propiedad (3) del núcleo de sumabilidad, existe $\varepsilon_0 > 0$ tal 
 \]
 \end{proof}
 
-\begin{teorema}{Teorema 1.21 (Fejér)}{cor_fejer}
+\begin{teorema}[n=1.21]{Teorema de Fejér en $C(\mathbb{T})$}{cor_fejer}
 Si $f \in C(\mathbb{T})$, entonces $\sigma_N(f) \to f$ uniformemente en $\mathbb{T}$.
 \end{teorema}
 
@@ -1852,12 +1836,12 @@ Esto quiere decir que para todo $\varepsilon > 0$ existe $N \in \mathbb{N}$ con 
 es un polinomio trigonométrico. Es decir: para todo $\varepsilon > 0$ existe $P$ polinomio trigonométrico tal que $\|P - f\|_\infty < \varepsilon$ (se recupera la Proposición 1.1 sin usar Stone--Weierstraß).
 \end{observacion}
 
-\begin{proposicion}{Corolario 1.23}{cor_1_23}
+\begin{corolario}[n=1.23]{Unicidad de coeficientes en $C(\mathbb{T})$}{cor_1_23}
 \begin{enumerate}
 \item[(1)] Si $f \in C(\mathbb{T})$ y $\hat{f}(n) = 0$ para todo $n \in \mathbb{Z}$, entonces $f = 0$.
 \item[(2)] Si $f, g \in C(\mathbb{T})$ y $\hat{f}(n) = \hat{g}(n)$ para todo $n \in \mathbb{Z}$, entonces $f = g$.
 \end{enumerate}
-\end{proposicion}
+\end{corolario}
 
 \begin{proof}[Demostración de (1) (vista en clase)]
 Supongamos que $\hat{f}(n) = 0$ para todo $n \in \mathbb{Z}$, con $f \in C(\mathbb{T})$.
@@ -1870,7 +1854,7 @@ Luego $f = 0$. El apartado (2) se obtiene aplicando (1) a $f - g$. (Es la Propos
 
 \textbf{Pregunta:} si $f \in L_1(\mathbb{T})$, ¿$\sigma_N(f) \to f$ en $L_1$? Es decir, ¿$\|\sigma_N(f) - f\|_1 \to 0$?
 
-\begin{teorema}{Teorema 1.24}{thm_1_24}
+\begin{teorema}[n=1.24]{Convergencia en $L_1(\mathbb{T})$ con núcleos de sumabilidad}{thm_1_24}
 Sea $(K_\varepsilon)_{\varepsilon>0}$ un núcleo de sumabilidad y $f \in L_1(\mathbb{T})$. Entonces $\|f - K_\varepsilon * f\|_1 \to 0$.
 \end{teorema}
 
@@ -1902,34 +1886,34 @@ En los apuntes se elige $g$ con $\|f-g\|_1 < \eta/2$ (con una interrogación al 
 La numeración de este bloque (Teoremas 1.21--1.31) está contrastada con la versión actualizada de AF\_1 (diapositivas 42--45).
 \end{nota}
 
-\begin{teorema}{Teorema 1.25 (Fejér en $L_1$)}{thm_1_25}
+\begin{teorema}[n=1.25, diapositivas]{Fejér en $L_1(\mathbb{T})$}{thm_1_25}
 Si $f \in L_1(\mathbb{T})$, entonces $\sigma_N(f) \to f$ en $L_1(\mathbb{T})$.
 \end{teorema}
 
-\begin{proposicion}{Corolario 1.26}{cor_1_26}
+\begin{corolario}[n=1.26, diapositivas]{Densidad de los polinomios trigonométricos en $L_1(\mathbb{T})$}{cor_1_26}
 Los polinomios trigonométricos son densos en $L_1(\mathbb{T})$.
-\end{proposicion}
+\end{corolario}
 
-\begin{proposicion}{Corolario 1.27}{cor_1_27}
+\begin{corolario}[n=1.27, diapositivas]{Unicidad de coeficientes en $L_1(\mathbb{T})$}{cor_1_27}
 \begin{enumerate}
 \item[(1)] Si $f \in L_1(\mathbb{T})$ y $\hat{f}(n) = 0$ para todo $n \in \mathbb{Z}$, entonces $f = 0$ a.e.
 \item[(2)] Si $f, g \in L_1(\mathbb{T})$ y $\hat{f}(n) = \hat{g}(n)$ para todo $n \in \mathbb{Z}$, entonces $f = g$ a.e.
 \end{enumerate}
-\end{proposicion}
+\end{corolario}
 
 \begin{nota}{Origen de estos enunciados}{nota_origen_1_25}
-El Teorema 1.25 y los Corolarios 1.26 y 1.27 están en AF\_1 pero no en los apuntes de clase: se siguen del Teorema 1.24 aplicado a $K_{\varepsilon_N} = F_N$, igual que 1.21--1.23 se siguen del Teorema 1.20 (para 1.27, $\sigma_N(f) = 0$ y $\sigma_N(f) \to f$ en $L_1$, luego $\|f\|_1 = 0$). El Corolario 1.27 es la demostración pendiente de la Proposición 1.4 (3).
+Se siguen del Teorema 1.24 aplicado a $K_{\varepsilon_N} = F_N$, igual que 1.21--1.23 se siguen del Teorema 1.20 (para 1.27, $\sigma_N(f) = 0$ y $\sigma_N(f) \to f$ en $L_1$, luego $\|f\|_1 = 0$). El Corolario 1.27 es la demostración pendiente de la Proposición 1.4 (3).
 \end{nota}
 
 \begin{nota}{Inclusiones en $L_p$}{nota_incl_lp_fejer}
 $C(\mathbb{T}) \subseteq L_p(\mathbb{T}) \subseteq L_1(\mathbb{T})$ para todo $1 \le p < \infty$, y $C(\mathbb{T})$ es denso en $L_p(\mathbb{T})$. Con el mismo argumento (usando $\|h\|_\infty \ge \|h\|_p$ para $h$ continua) se prueba el Teorema 1.28.
 \end{nota}
 
-\begin{teorema}{Teorema 1.28}{thm_1_28}
+\begin{teorema}[n=1.28, diapositivas]{Convergencia en $L_p(\mathbb{T})$ con núcleos de sumabilidad}{thm_1_28}
 Sea $(K_\varepsilon)_{\varepsilon>0}$ un núcleo de sumabilidad sobre $\mathbb{T}$. Entonces, para cada $f \in L_p(\mathbb{T})$ (con $1 \le p < \infty$) se tiene $K_\varepsilon * f \to f$ en $L_p(\mathbb{T})$.
 \end{teorema}
 
-\begin{teorema}{Teorema 1.29 (Fejér en $L_p$)}{thm_1_29}
+\begin{teorema}[n=1.29, diapositivas]{Fejér en $L_p(\mathbb{T})$}{thm_1_29}
 Si $f \in L_p(\mathbb{T})$ (con $1 \le p < \infty$), entonces $\sigma_N(f) \to f$ en $L_p(\mathbb{T})$.
 \end{teorema}
 
@@ -1945,7 +1929,7 @@ En los apuntes sigue una línea incompleta: ``$\varepsilon_n \in \{1,-1\} \Right
 
 \subsubsection{Convergencia puntual de las medias de Fejér}
 
-\begin{teorema}{Teorema 1.30 (Fejér)}{thm_1_30}
+\begin{teorema}[n=1.30]{Convergencia puntual de las medias de Fejér}{thm_1_30}
 Sea $f \in L_1(\mathbb{T})$ y $t_0 \in [-\pi,\pi[$ tales que existe $\displaystyle\lim_{t\to 0^+}\big(f(t_0+t) + f(t_0-t)\big) = A$. Entonces
 \[
 \sigma_N(f,t_0) \to \frac{A}{2}.
@@ -2000,14 +1984,14 @@ Entonces, para todo $N \ge N_0$,
 \]
 \end{proof}
 
-\begin{proposicion}{Corolario 1.31}{cor_1_31}
+\begin{corolario}[n=1.31]{Convergencia puntual de $\sigma_N(f)$ con límites laterales}{cor_1_31}
 Sea $f \in L_1(\mathbb{T})$ y $t_0 \in [-\pi,\pi[$ tales que existen $f(t_0+)$ y $f(t_0-)$. Entonces
 \[
 \sigma_N(f,t_0) \to \frac{f(t_0+) + f(t_0-)}{2}.
 \]
-\end{proposicion}
+\end{corolario}
 
-\begin{teorema}{Convergencia en casi todo punto}{thm_fejer_ae}
+\begin{teorema}[sinnum, diapositivas]{Convergencia en casi todo punto}{thm_fejer_ae}
 Si $f \in L_1(\mathbb{T})$, entonces $\sigma_N(f,t) \to f(t)$ para casi todo $t$.
 \end{teorema}
 
@@ -2050,7 +2034,7 @@ Además, para toda $f \in L_2(\mathbb{T})$,
 \]
 \end{observacion}
 
-\begin{proposicion}{Proposición 1.32}{prop_1_32}
+\begin{proposicion}[n=1.32]{Propiedades del producto escalar en $L_2(\mathbb{T})$}{prop_1_32}
 Si $f, g, h \in L_2(\mathbb{T})$ y $\alpha, \beta \in \mathbb{C}$, entonces
 \begin{enumerate}
 \item[(1)] $\langle f, g\rangle = \overline{\langle g, f\rangle}$.
@@ -2118,7 +2102,7 @@ Como además $\|S_n(f)\|_2^2 = \sum_{k=1}^n |c_k|^2$, es decir:
 \]
 \end{nota}
 
-\begin{teorema}{Teorema 1.33}{thm_1_33}
+\begin{teorema}[n=1.33]{Mejor aproximación ortogonal en $L_2(\mathbb{T})$}{thm_1_33}
 Sea $\{\varphi_k\}_k$ un s.o.n. de $L_2(\mathbb{T})$ y $f \in L_2(\mathbb{T})$. Para cada $n \in \mathbb{N}$ y $b_1, \dots, b_n \in \mathbb{C}$ se tiene
 \[
 \left\| f - \sum_{k=1}^n c_k(f)\varphi_k \right\|_2 \le \left\| f - \sum_{k=1}^n b_k\varphi_k \right\|_2.
@@ -2158,13 +2142,13 @@ Además, la igualdad se da si y sólo si
 \]
 \end{proof}
 
-\begin{proposicion}{Corolario 1.34}{cor_1_34}
+\begin{corolario}[n=1.34, diapositivas]{Mejor aproximación por sumas parciales de Fourier}{cor_1_34}
 Si $f \in L_2(\mathbb{T})$, entonces $\|f - S_n(f)\|_2 \le \|f - P_n\|_2$ para todo polinomio trigonométrico $P_n$ de grado $n$.
-\end{proposicion}
+\end{corolario}
 
-\begin{proposicion}{Corolario 1.35}{cor_1_35}
+\begin{corolario}[n=1.35, diapositivas]{Convergencia en $L_2(\mathbb{T})$ de $S_n(f)$}{cor_1_35}
 Si $f \in L_2(\mathbb{T})$, entonces $\|f - S_n(f)\|_2 \to 0$.
-\end{proposicion}
+\end{corolario}
 
 \begin{nota}{Origen de los Corolarios 1.34 y 1.35}{nota_origen_1_34}
 Están en AF\_1 (diapositiva 50), pero no en los apuntes de clase (\texttt{Print-2.pdf} confirma que no se dieron el 22/10). El 1.34 es el \cref{thm:thm_1_33} con el s.o.n.\ $\{e^{ikt}\}_k$. El 1.35 se demuestra en clase más adelante: ver la \cref{obs:obs_exp_completo}.
@@ -2191,7 +2175,7 @@ En $L_2(\mathbb{T})$, $\langle f, g\rangle = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(t
 
 \textbf{Pregunta:} si $f \in L_2$, ¿qué relación hay entre $\|f\|_2$ y los coeficientes $(c_k(f))_k$?
 
-\begin{teorema}{Teorema 1.36 (Desigualdad de Bessel)}{thm_1_36}
+\begin{teorema}[n=1.36]{Desigualdad de Bessel}{thm_1_36}
 Sea $\{\varphi_n\}_n$ un s.o.n. en $L_2(\mathbb{T})$. Entonces
 \[
 \sum_{n=0}^{\infty} |\langle f, \varphi_n\rangle|^2 \le \|f\|_2^2 \qquad \forall f \in L_2(\mathbb{T}).
@@ -2206,9 +2190,9 @@ Fijo $N \in \mathbb{N}$. Por la \cref{obs:obs_recordatorio_l2} y la nota de la \
 luego $\sum_{n=0}^{N} |\langle f, \varphi_n\rangle|^2 \le \|f\|_2^2$ para todo $N$. Por tanto la serie converge y $\sum_{n=0}^{\infty} |\langle f, \varphi_n\rangle|^2 \le \|f\|_2^2$.
 \end{proof}
 
-\begin{proposicion}{Corolario 1.37 (Bessel)}{cor_1_37}
+\begin{corolario}[n=1.37]{Desigualdad de Bessel para coeficientes de Fourier}{cor_1_37}
 Sea $f \in L_2(\mathbb{T})$. Entonces $\displaystyle\sum_{n\in\mathbb{Z}} |\hat{f}(n)|^2 \le \|f\|_2^2$.
-\end{proposicion}
+\end{corolario}
 
 \begin{nota}{Bessel con los coeficientes trigonométricos}{nota_bessel_trig}
 Escribiendo
@@ -2230,13 +2214,13 @@ los coeficientes respecto de $\sqrt{2}\cos(nt)$ y $\sqrt{2}\sin(nt)$ son $\frac{
 
 \textbf{Pregunta:} ¿qué pasa si tengo $(c_n)_{n=1}^{\infty} \subseteq \mathbb{C}$? ¿Qué tienen que cumplir para que $\sum_{n=1}^{\infty} c_n\varphi_n \in L_2$?
 
-\begin{proposicion}{Lema 1.39}{lema_1_39}
+\begin{lema}[n=1.39]{Equivalencia entre identidad de Parseval y convergencia en $L_2$}{lema_1_39}
 Dados $\{\varphi_n\}_n$ s.o.n. y $f \in L_2$, son equivalentes:
 \begin{enumerate}
 \item[(a)] $\|f\|_2^2 = \sum_{n=1}^{\infty} |\langle f, \varphi_n\rangle|^2$.
 \item[(b)] $\lim_n \left\|f - \sum_{k=1}^{n} \langle f, \varphi_k\rangle\varphi_k\right\|_2 = 0$, es decir, $\sum_{k=1}^{n} \langle f, \varphi_k\rangle\varphi_k \to f$ en $L_2$.
 \end{enumerate}
-\end{proposicion}
+\end{lema}
 
 \begin{proof}
 Sabemos (\cref{not:nota_error_sn}) que $\left\|f - \sum_{k=1}^{n} \langle f, \varphi_k\rangle\varphi_k\right\|_2^2 = \|f\|_2^2 - \sum_{k=1}^{n} |\langle f, \varphi_k\rangle|^2$. Entonces
@@ -2252,7 +2236,7 @@ Sabemos (\cref{not:nota_error_sn}) que $\left\|f - \sum_{k=1}^{n} \langle f, \va
 En clase el lema se enuncia sin número dentro de la demostración del Teorema 1.38, y su prueba se hace después; el número 1.39 sale de cómo se cita luego («Lema 1.39»). Aquí se pone antes del teorema para poder citarlo.
 \end{nota}
 
-\begin{teorema}{Teorema 1.38 (Riesz--Fischer)}{thm_1_38}
+\begin{teorema}[n=1.38]{Riesz--Fischer}{thm_1_38}
 Sea $\{\varphi_n\}_n$ un s.o.n. en $L_2(\mathbb{T})$ y $(c_n)_n \subseteq \mathbb{C}$ con $\sum_n |c_n|^2 < \infty$. Entonces existe $f \in L_2(\mathbb{T})$ tal que
 \begin{enumerate}
 \item[(1)] $\langle f, \varphi_n\rangle = c_n$ para todo $n$;
@@ -2279,7 +2263,7 @@ Entonces $|c_k - \langle f, \varphi_k\rangle| = 0$, es decir, $c_k = \langle f, 
 
 \textit{Alternativa:} fijo $k$. Dado $\varepsilon > 0$, existe $n_0$ tal que $\|s_n - f\|_2 < \varepsilon$ para $n \ge n_0$. Tomando $n \ge \max(n_0, k)$, $0 \le |c_k - \langle f, \varphi_k\rangle| \le \|s_n - f\|_2 < \varepsilon$, para todo $\varepsilon > 0$.
 
-(2) Por (1), $s_n = \sum_{k=1}^{n} \langle f, \varphi_k\rangle\varphi_k$ y $\|f - s_n\|_2 \to 0$. Aplicando el \cref{prop:lema_1_39} ((b)$\Rightarrow$(a)), $\|f\|_2^2 = \sum_{k=1}^{\infty} |\langle f, \varphi_k\rangle|^2 = \sum_k |c_k|^2$.
+(2) Por (1), $s_n = \sum_{k=1}^{n} \langle f, \varphi_k\rangle\varphi_k$ y $\|f - s_n\|_2 \to 0$. Aplicando el \cref{lem:lema_1_39} ((b)$\Rightarrow$(a)), $\|f\|_2^2 = \sum_{k=1}^{\infty} |\langle f, \varphi_k\rangle|^2 = \sum_k |c_k|^2$.
 \end{proof}
 
 % Cambio respecto al papel: allí Cauchy–Schwarz aparece como |<f,g>| <= ||f||_2^2 ||g||_2^2 (con cuadrados); se ha escrito la forma correcta.
@@ -2288,7 +2272,7 @@ Entonces $|c_k - \langle f, \varphi_k\rangle| = 0$, es decir, $c_k = \langle f, 
 Un s.o.n. $\{\varphi_n\}_n$ en $L_2$ es \textbf{completo} si $\langle f, \varphi_n\rangle = 0$ para todo $n$ $\iff$ $f = 0$ a.e.
 \end{definicion}
 
-\begin{teorema}{Teorema 1.40}{thm_1_40}
+\begin{teorema}[n=1.40]{Caracterización de sistemas ortonormales completos}{thm_1_40}
 Sea $\{\varphi_k\}_k$ un s.o.n. en $L_2(\mathbb{T})$. Son equivalentes:
 \begin{enumerate}
 \item[(1)] $\langle f, \varphi_k\rangle = 0$ para todo $k$ $\iff$ $f = 0$ a.e. (el s.o.n. es completo).
@@ -2298,7 +2282,7 @@ Sea $\{\varphi_k\}_k$ un s.o.n. en $L_2(\mathbb{T})$. Son equivalentes:
 \end{teorema}
 
 \begin{proof}
-(2)$\iff$(3): es el \cref{prop:lema_1_39}.
+(2)$\iff$(3): es el \cref{lem:lema_1_39}.
 
 (2)$\Rightarrow$(1): obvio. Si $\langle h, \varphi_k\rangle = 0$ para todo $k$, por (2) $\|h\|_2 = 0$, es decir, $\int |h|^2 = 0$ y $h = 0$ a.e.
 
@@ -2306,28 +2290,28 @@ Sea $\{\varphi_k\}_k$ un s.o.n. en $L_2(\mathbb{T})$. Son equivalentes:
 \end{proof}
 
 \begin{observacion}{El sistema trigonométrico es completo}{obs_exp_completo}
-Si $\hat{f}(n) = 0$ para todo $n \in \mathbb{Z}$, entonces $f = 0$ a.e. (\cref{prop:cor_1_27}): $\{e^{int}\}_{n\in\mathbb{Z}}$ es completo. Por el \cref{thm:thm_1_40},
+Si $\hat{f}(n) = 0$ para todo $n \in \mathbb{Z}$, entonces $f = 0$ a.e. (\cref{cor:cor_1_27}): $\{e^{int}\}_{n\in\mathbb{Z}}$ es completo. Por el \cref{thm:thm_1_40},
 \[
 \sum_{k=-n}^{n} \hat{f}(k)e^{ikt} \xrightarrow{\|\cdot\|_2} f \quad \forall f \in L_2(\mathbb{T}), \qquad\text{es decir,}\qquad \|f - S_n(f)\|_2 \to 0,
 \]
 donde $S_n(f)$ es la suma parcial de Fourier.
 \end{observacion}
 
-\begin{proposicion}{Corolario 1.41}{cor_1_41}
+\begin{corolario}[n=1.41]{Convergencia de $S_n(f)$ en $L_2(\mathbb{T})$}{cor_1_41}
 Si $f \in L_2(\mathbb{T})$, entonces $S_n(f) \to f$ en $L_2(\mathbb{T})$.
-\end{proposicion}
+\end{corolario}
 
 \begin{nota}{Numeración de AF\_1}{nota_numeracion_1_41}
 En clase lo anterior se vio como observación, y el corolario siguiente no lleva número en el papel. En AF\_1 son el Corolario 1.41 y el Corolario 1.42 (Parseval/Plancherel), cuyo apartado (2) es la isometría de la nota de después del ejemplo.
 \end{nota}
 
-\begin{proposicion}{Corolario 1.42 (Identidad de Parseval / Plancherel)}{cor_parseval}
+\begin{corolario}[n=1.42]{Identidad de Parseval / Plancherel}{cor_parseval}
 Si $f \in L_2(\mathbb{T})$, entonces
 \begin{enumerate}
 \item[(1)] $\displaystyle\frac{1}{2\pi}\int_{-\pi}^{\pi} |f(t)|^2\,dt = \sum_{n\in\mathbb{Z}} |\hat{f}(n)|^2$;
 \item[(2)] $\displaystyle\frac{1}{\pi}\int_{-\pi}^{\pi} |f(t)|^2\,dt = \frac{a_0^2}{2} + \sum_{n=1}^{\infty} (a_n^2 + b_n^2)$.
 \end{enumerate}
-\end{proposicion}
+\end{corolario}
 
 % Se sigue de la observación anterior y del Teorema 1.40 (2); (2) como en la nota de Bessel trigonométrica.
 
@@ -2336,7 +2320,7 @@ Sea $f(t) = t$, $-\pi \le t \le \pi$. Sabemos que $\hat{f}(0) = 0$ y $\hat{f}(n)
 \[
 \left(\frac{1}{2\pi}\int_{-\pi}^{\pi} |f(t)|^2\,dt\right)^{1/2} = \left(\frac{1}{2\pi}\left[\frac{t^3}{3}\right]_{-\pi}^{\pi}\right)^{1/2} = \left(\frac{1}{2\pi}\cdot\frac{2\pi^3}{3}\right)^{1/2} = \left(\frac{\pi^2}{3}\right)^{1/2} < \infty,
 \]
-luego $f \in L_2(\mathbb{T})$. Por Parseval (\cref{prop:cor_parseval}),
+luego $f \in L_2(\mathbb{T})$. Por Parseval (\cref{cor:cor_parseval}),
 \[
 \frac{\pi^2}{3} = \sum_{\substack{n\in\mathbb{Z}\\ n\ne 0}} \left|\frac{(-1)^n i}{n}\right|^2 = \sum_{n=-\infty}^{-1} \frac{1}{n^2} + \sum_{n=1}^{\infty} \frac{1}{n^2} = 2\sum_{n=1}^{\infty} \frac{1}{n^2} \implies \sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}.
 \]

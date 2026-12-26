@@ -78,7 +78,7 @@ Esta serie converge absolutamente para todo $w \in \mathbb{T}$ (y uniformemente 
 \sum_{n\in\mathbb{Z}} |r^{|n|}w^n| = \sum_{n=-\infty}^{-1} r^{|n|} + \sum_{n=0}^{\infty} r^{|n|} = \sum_{k=1}^{\infty} r^k + \sum_{n=0}^{\infty} r^n < \infty.
 \]
 
-\begin{proposicion}{Proposición 3.1 (propiedades del núcleo de Poisson)}{prop_3_1_poisson}
+\begin{proposicion}[n=3.1]{Propiedades del núcleo de Poisson}{prop_3_1_poisson}
 El núcleo de Poisson $(P_r)_{0 < r < 1}$ satisface las siguientes propiedades:
 \begin{enumerate}
 \item[(1)] $P_r(w) = \dfrac{1 - r^2}{|1 - rw|^2}$ para todo $0 < r < 1$ y todo $w \in \mathbb{T}$.
@@ -138,7 +138,7 @@ Por (3), este supremo se alcanza en $t = \alpha$, luego
 Por la \cref{prop:prop_3_1_poisson} (propiedades (2), (4) y (5)), la familia $(P_r)_{0 < r < 1}$ es un núcleo de sumabilidad en $\mathbb{T}$ (\cref{def:nucleo_sumabilidad}).
 \end{observacion}
 
-\begin{teorema}{Teorema 3.2 (convergencia de $P[f]$ en $C(\mathbb{T})$ y $L_p(\mathbb{T})$)}{thm_3_2_poisson}
+\begin{teorema}[n=3.2]{Convergencia de $P[f]$ en $C(\mathbb{T})$ y $L_p(\mathbb{T})$}{thm_3_2_poisson}
 Como corolario de los resultados sobre núcleos de sumabilidad (\cref{thm:thm_1_20,thm:thm_1_24}) y de la \cref{obs:obs_poisson_sumabilidad}:
 \begin{enumerate}
 \item[(1)] Si $f \in C(\mathbb{T})$, entonces $f * P_r \to f$ uniformemente en $\mathbb{T}$ cuando $r \to 1^-$.
@@ -153,7 +153,7 @@ Como corolario de los resultados sobre núcleos de sumabilidad (\cref{thm:thm_1_
 Por la \cref{obs:obs_poisson_convolucion}, $(f * P_r)(w) = P[f](rw) = (P[f])_r(w)$, donde para una función $g : \mathbb{D} \to \mathbb{C}$ y $0 < r < 1$ se denota por $g_r : \mathbb{T} \to \mathbb{C}$ la función $g_r(w) = g(rw)$.
 \end{nota}
 
-\begin{proposicion}{Proposición 3.3 (desigualdad de Young en $\mathbb{T}$)}{prop_3_3_young}
+\begin{proposicion}[n=3.3]{Desigualdad de Young en $\mathbb{T}$}{prop_3_3_young}
 Sean $f \in L_1(\mathbb{T})$ y $g \in L_p(\mathbb{T})$, con $1 \le p \le \infty$. Entonces $f * g \in L_p(\mathbb{T})$ y
 \[
 \|f * g\|_p \le \|f\|_1 \|g\|_p.
@@ -190,12 +190,12 @@ Por invariancia de la integral en $\mathbb{T}$ por rotaciones, para cada $u \in 
 Tomando raíces $p$-ésimas, $\|f * g\|_p \le \|f\|_1 \|g\|_p$.
 \end{proof}
 
-\begin{proposicion}{Corolario 3.4}{cor_3_4_cotas_poisson}
+\begin{corolario}[n=3.4]{Cotas de la integral de Poisson en $C(\mathbb{T})$ y $L_p(\mathbb{T})$}{cor_3_4_cotas_poisson}
 \begin{enumerate}
 \item[(1)] Si $f \in C(\mathbb{T})$, entonces $\|P[f](r\cdot)\|_\infty \le \|f\|_\infty$ para todo $0 < r < 1$.
 \item[(2)] Si $f \in L_p(\mathbb{T})$ (con $1 \le p < \infty$), entonces $\|P[f](r\cdot)\|_p \le \|f\|_p$ para todo $0 < r < 1$.
 \end{enumerate}
-\end{proposicion}
+\end{corolario}
 
 \begin{proof}
 Recordemos que $P[f](r\cdot) = f * P_r$ (\cref{obs:obs_poisson_convolucion}) y que $\|P_r\|_1 = \int_{\mathbb{T}} P_r(w)\,dw = 1$ (\cref{prop:prop_3_1_poisson}). Aplicando la \cref{prop:prop_3_3_young}:
@@ -258,7 +258,7 @@ es decir,
 \]
 \end{observacion}
 
-\begin{proposicion}{Proposición 3.5}{prop_3_5_extension_disco}
+\begin{proposicion}[n=3.5]{Extensión armónica de funciones holomorfas en el disco}{prop_3_5_extension_disco}
 Si $f: \overline{\mathbb{D}} \to \mathbb{C}$ es continua en $\overline{\mathbb{D}}$ y holomorfa en $\mathbb{D}$, entonces
 \[
 P[f|_{\mathbb{T}}] = f|_{\mathbb{D}}.
@@ -299,7 +299,7 @@ define una norma en $H_p(\mathbb{D})$.
 Para $p = \infty$ se define $H_\infty(\mathbb{D}) = \{g: \mathbb{D} \to \mathbb{C} \text{ holomorfa y acotada}\}$, con norma $\|g\|_{H_\infty(\mathbb{D})} = \sup_{z \in \mathbb{D}} |g(z)|$.
 \end{definicion}
 
-\begin{teorema}{Teorema 3.6}{thm_3_6_poisson_hp}
+\begin{teorema}[n=3.6]{El operador de Poisson lleva $H_p(\mathbb{T})$ en $H_p(\mathbb{D})$}{thm_3_6_poisson_hp}
 Si $f \in H_p(\mathbb{T})$ (con $1 \le p \le \infty$), entonces $P[f] \in H_p(\mathbb{D})$ y
 \[
 \|P[f]\|_{H_p(\mathbb{D})} \le \|f\|_{H_p(\mathbb{T})}.
@@ -315,7 +315,7 @@ Que $P[f]$ es holomorfa en $\mathbb{D}$ ya lo sabemos por la \cref{obs:obs_taylo
 \]
 Además, en $z = 0$ se tiene $|P[f](0)| = |\hat{f}(0)| \le \|f\|_1 \le \|f\|_\infty$. Tomando el supremo para $z \in \mathbb{D}$, resulta $\|P[f]\|_{H_\infty(\mathbb{D})} = \sup_{z \in \mathbb{D}} |P[f](z)| \le \|f\|_\infty$.
 
-\textit{Caso $1 \le p < \infty$.} Fijamos $0 < r < 1$. Usando la \cref{obs:obs_poisson_convolucion}, la \cref{prop:prop_3_3_young} (o el \cref{prop:cor_3_4_cotas_poisson}) y que $\|P_r\|_1 = 1$ (\cref{prop:prop_3_1_poisson}),
+\textit{Caso $1 \le p < \infty$.} Fijamos $0 < r < 1$. Usando la \cref{obs:obs_poisson_convolucion}, la \cref{prop:prop_3_3_young} (o el \cref{cor:cor_3_4_cotas_poisson}) y que $\|P_r\|_1 = 1$ (\cref{prop:prop_3_1_poisson}),
 \[
 \left(\int_{\mathbb{T}} |P[f](rw)|^p\,dw\right)^{1/p} = \left(\int_{\mathbb{T}} |(f * P_r)(w)|^p\,dw\right)^{1/p} = \|f * P_r\|_p \le \|P_r\|_1 \|f\|_p = \|f\|_p.
 \]
@@ -329,7 +329,7 @@ Tomando el supremo en $0 < r < 1$, obtenemos
 Resumiendo, para $1 \le p \le \infty$, el operador $P: H_p(\mathbb{T}) \to H_p(\mathbb{D})$, $f \mapsto P[f]$, verifica:
 \begin{enumerate}
 \item[(1)] Es continuo: toda $f \in H_p(\mathbb{T})$ se extiende a una función $P[f] \in H_p(\mathbb{D})$ con $\|P[f]\|_{H_p(\mathbb{D})} \le \|f\|_{H_p(\mathbb{T})}$ (\cref{thm:thm_3_6_poisson_hp}).
-\item[(2)] Es inyectivo: si $f, g \in H_p(\mathbb{T})$ cumplen $P[f] = P[g]$, entonces $\hat{f}(n) = c_n(P[f]) = c_n(P[g]) = \hat{g}(n)$ para todo $n \ge 0$ (\cref{obs:obs_taylor_pf}), y para $n < 0$ ambos valen $0$; por el \cref{prop:cor_1_27}, $f = g$ a.e.
+\item[(2)] Es inyectivo: si $f, g \in H_p(\mathbb{T})$ cumplen $P[f] = P[g]$, entonces $\hat{f}(n) = c_n(P[f]) = c_n(P[g]) = \hat{g}(n)$ para todo $n \ge 0$ (\cref{obs:obs_taylor_pf}), y para $n < 0$ ambos valen $0$; por el \cref{cor:cor_1_27}, $f = g$ a.e.
 \end{enumerate}
 \textbf{Pregunta:} ¿es sobreyectivo? Es decir, dada $g \in H_p(\mathbb{D})$, ¿existe $f \in H_p(\mathbb{T})$ tal que $P[f] = g$?
 \begin{enumerate}
@@ -339,7 +339,7 @@ Resumiendo, para $1 \le p \le \infty$, el operador $P: H_p(\mathbb{T}) \to H_p(\
 \end{enumerate}
 \end{observacion}
 
-\begin{teorema}{Teorema 3.7 (Alaoglu / Banach--Alaoglu--Bourbaki)}{thm_3_7_alaoglu}
+\begin{teorema}[n=3.7]{Alaoglu (Banach--Alaoglu--Bourbaki)}{thm_3_7_alaoglu}
 Sea $1 < p < \infty$ y $(f_k)_k \subseteq L_p(\mathbb{T})$. Si existe $C > 0$ tal que $\|f_k\|_p \le C$ para todo $k \in \mathbb{N}$, entonces existen una subsucesión $(f_{k_j})_j$ y $f \in L_p(\mathbb{T})$ tales que
 \[
 \int_{\mathbb{T}} f_{k_j}(w)g(w)\,dw \xrightarrow[j \to \infty]{} \int_{\mathbb{T}} f(w)g(w)\,dw
@@ -348,7 +348,7 @@ para toda $g \in L_{p'}(\mathbb{T})$.
 \end{teorema}
 % REVISAR: en la diapositiva aparece «\|f_k\| \le C para todo n \in \mathbb{N}»; se ha corregido n por k.
 
-\begin{teorema}{Teorema 3.8}{thm_3_8_sobreyectividad_hp}
+\begin{teorema}[n=3.8]{Sobreyectividad de $P: H_p(\mathbb{T}) \to H_p(\mathbb{D})$ ($1<p<\infty$)}{thm_3_8_sobreyectividad_hp}
 Dada $g \in H_p(\mathbb{D})$ (con $1 < p < \infty$), existe $f \in H_p(\mathbb{T})$ de modo que $P[f] = g$.
 \end{teorema}
 
