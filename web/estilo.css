@@ -99,6 +99,8 @@ h4, .subsubsectionHead { font-size: 1.1rem; margin: 1.5rem 0 0.6rem; }
 .tcolorbox.teorema { --color: var(--teorema); }
 .tcolorbox.definicion { --color: var(--definicion); }
 .tcolorbox.proposicion { --color: var(--proposicion); }
+.tcolorbox.corolario { --color: var(--proposicion); }
+.tcolorbox.lema { --color: var(--proposicion); }
 .tcolorbox.observacion { --color: var(--observacion); }
 .tcolorbox.observacion .tcolorbox-title { background: var(--obs-fondo); color: var(--obs-texto); }
 .tcolorbox.nota { --color: var(--nota); }

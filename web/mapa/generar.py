@@ -30,17 +30,19 @@ ARCHIVOS = [  # (archivo .tex, número de sección)
 # Cada subsección va al último bloque que empieza en ella o antes.
 BLOQUES = [
     (1, 0, "Definiciones básicas", "#2f7d6d"),
-    (1, 5, "𝕋, C(𝕋), Lₚ y densidad", "#c0662c"),
-    (1, 7, "Coeficientes y convolución", "#4a5bc4"),
-    (1, 10, "Dirichlet y Dini", "#9c3f8c"),
-    (1, 12, "Cesàro y Fejér", "#b3182b"),
-    (1, 16, "Series en L₂", "#1e6b66"),
+    (1, 2, "𝕋, C(𝕋), Lₚ y densidad", "#c0662c"),
+    (1, 3, "Coeficientes y convolución", "#4a5bc4"),
+    (1, 4, "Dirichlet y Dini", "#9c3f8c"),
+    (1, 5, "Cesàro y Fejér", "#b3182b"),
+    (1, 6, "Series en L₂", "#1e6b66"),
     (2, 0, "Transformada", "#2448a8"),
     (3, 0, "Hardy", "#7a5a12"),
 ]
 TIPOS = {  # entorno -> (nombre, prefijo de etiqueta)
     "teorema": ("Teorema", "thm"),
     "proposicion": ("Proposición", "prop"),
+    "corolario": ("Corolario", "cor"),
+    "lema": ("Lema", "lem"),
     "definicion": ("Definición", "def"),
     "observacion": ("Observación", "obs"),
     "nota": ("Nota", "not"),
@@ -126,7 +128,7 @@ not:nota_error_sn 1.33
 EXCLUIR = {("1.4", "1.23"), ("1.1", "1.22")}
 
 DEMO_DE = re.compile(r"Demostraci(?:ó|o)n del? (?:Teorema|Proposici(?:ó|o)n|Corolario|Lema) (\d+\.\d+)")
-INICIO = re.compile(r"\\begin\{(" + "|".join(TIPOS) + r")\}")
+INICIO = re.compile(r"\\begin\{(" + "|".join(TIPOS) + r")\}(?:\[([^\]]*)\])?")
 
 
 # ---------------------------------------------------------------- lectura de LaTeX
@@ -171,7 +173,7 @@ def entorno(s, nombre, desde):
 
 
 def slug(texto):
-    texto = re.sub(r"\$[^$]*\$", "", texto).replace("ß", "ss")
+    texto = re.sub(r"\$[^$]*\$|\\\(.*?\\\)", "", texto).replace("ß", "ss")
     texto = unicodedata.normalize("NFD", texto).encode("ascii", "ignore").decode()
     texto = re.sub(r"\\[a-zA-Z]+", "", texto)
     return re.sub(r"[^a-z0-9]+", "-", texto.lower()).strip("-")[:40].strip("-")
@@ -268,15 +270,23 @@ def a_texto(tex):
 
 # ---------------------------------------------------------------- extracción
 def urls(carpeta_html):
-    """(entorno, número) -> 'pagina.html#id' buscando las cajas en las páginas HTML."""
-    destino = {}
+    """Devuelve (por_num, por_titulo): (entorno, num) -> url y (entorno, slug_titulo) -> url."""
+    por_num, por_titulo = {}, {}
     patron = re.compile(r'<div class=["\']tcolorbox (\w+)["\'] id=["\']([^"\']+)["\']>\s*(?:<a [^>]*></a>\s*)?'
-                        r'<div class=["\']tcolorbox-title["\']>\s*(?:<!--[^>]*-->)?\s*<p[^>]*>\s*'
-                        r'(?:[^\s<]+\s+){1,2}?([\d.]*\d)(?::|\s*</p>)')
+                        r'<div class=["\']tcolorbox-title["\']>\s*(?:<!--[^>]*-->)?\s*<p[^>]*>(.*?)</p>', re.S)
     for pagina in sorted(Path(carpeta_html).glob("*.html")):
-        for env, ident, num in patron.findall(pagina.read_text(encoding="utf-8")):
-            destino.setdefault((env, num), f"{pagina.name}#{ident}")
-    return destino
+        for env, ident, cab in patron.findall(pagina.read_text(encoding="utf-8")):
+            url = f"{pagina.name}#{ident}"
+            texto = re.sub(r"<[^>]+>", "", cab)
+            texto = html.unescape(texto).replace("\xa0", " ").strip()
+            m = re.match(r"^[^\d:]*?([\d.]*\d)(?::|\s*$)", texto)
+            if m:
+                por_num.setdefault((env, m.group(1)), url)
+            if ":" in texto:
+                titulo = texto.split(":", 1)[1].strip()
+                por_titulo.setdefault((env, slug(titulo)), url)
+            por_titulo.setdefault((env, slug(texto)), url)
+    return por_num, por_titulo
 
 
 def bloque_de(seccion, subseccion):
@@ -288,6 +298,7 @@ def bloque_de(seccion, subseccion):
 
 
 def extraer(raiz, destinos):
+    por_num, por_titulo = destinos
     nodos, orden = {}, 0
     for archivo, seccion in ARCHIVOS:
         ruta = Path(raiz) / "teoria" / f"{archivo}.tex"
@@ -298,12 +309,20 @@ def extraer(raiz, destinos):
         contador = {}  # cada tipo de caja se numera aparte dentro de su sección
         for m in INICIO.finditer(s):
             env = m.group(1)
+            opciones = m.group(2) or ""
+            m_num = re.search(r"\bn\s*=\s*([0-9]+(?:\.[0-9]+)?)", opciones)
+            sin_num = bool(re.search(r"\bsinnum\b", opciones))
             contador[env] = contador.get(env, 0) + 1
-            numero = f"{seccion}.{contador[env]}"
             titulo, j = grupo(s, m.end())
             etiqueta, j = grupo(s, j)
+            if m_num:
+                numero = m_num.group(1)
+            elif sin_num:
+                numero = ""
+            else:
+                numero = f"{seccion}.{contador[env]}"
             prefijo = TIPOS[env][1]
-            clave = f"{prefijo}:{etiqueta.strip() or slug(titulo) or numero}"
+            clave = f"{prefijo}:{etiqueta.strip() or slug(titulo) or numero or f'{seccion}-{contador[env]}'}"
             while clave in nodos:
                 clave += "-bis"
             fin_cuerpo, fin = entorno(s, env, m.start())
@@ -323,14 +342,18 @@ def extraer(raiz, destinos):
                 demos.append(((f"\\textbf{{{cab.group(1)}.}} " if cab.group(1) else "") + demo[cab.end():]).strip())
             sub = sum(1 for p in subsecciones if p < m.start())
             mc = TITULO_CLASE.match(titulo)
-            clase = mc.group(1) if mc else CLASE_MANUAL.get(clave, "")
+            clase = m_num.group(1) if m_num else (mc.group(1) if mc else CLASE_MANUAL.get(clave, ""))
+            url = por_num.get((env, numero), "") if numero else ""
+            if not url:
+                url = por_titulo.get((env, slug(titulo)), "")
             orden += 1
             nodos[clave] = {
-                "id": clave, "tipo": env, "nombreTipo": TIPOS[env][0], "numero": numero,
+                "id": clave, "tipo": env, "nombreTipo": TIPOS[env][0], "numero": numero or clave.split(":", 1)[1],
+                "sinNum": not bool(numero),
                 "seccion": seccion, "subseccion": f"{seccion}.{sub}" if sub else str(seccion),
                 "tema": bloque_de(seccion, sub), "clase": clase, "tituloTex": titulo,
                 "cuerpo": cuerpo, "demo": "\n\n".join(demos), "orden": orden,
-                "url": destinos.get((env, numero), ""),
+                "url": url,
             }
         # Demostraciones sueltas con título "Demostración del Teorema 1.20 (...)".
         for m in re.finditer(r"\\begin\{proof\}\[(" + DEMO_DE.pattern + r")[^\]]*\]", s):
@@ -410,7 +433,11 @@ def main(raiz, carpeta_aux, carpeta_html, salida):
 
     def nombre_ref(clave):
         n = nodos.get(clave)
-        return f"{n['nombreTipo']} {n['numero']}" if n else "??"
+        if not n:
+            return "??"
+        if n["sinNum"]:
+            return f"{n['nombreTipo']} ({a_texto(n['tituloTex'])})"
+        return f"{n['nombreTipo']} {n['numero']}"
 
     aristas = set()
     for clave, n in nodos.items():
