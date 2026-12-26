@@ -6,18 +6,18 @@ Fuentes: fotos de papel en `papel/AAAA-MM-DD/` (los escaneos de WhatsApp están 
 
 | Día | Fotos | Sección | Contenido |
 |---|---|---|---|
-| 10/09 | 2 PXL | 1.1–1.3 | Previos, historia, periódicas, coeficientes $a_n,b_n$ |
-| 18/09 | 2 v2 (págs. 3–4) | 1.4–1.6 | Forma compleja ($n\le-1$), toro, $C(\mathbb T)$, polinomios trigonométricos, Stone–Weierstraß, Prop. 1.1 |
-| 22/09 | 3 PXL | 1.6–1.7 | $L_p$, Hölder, Prop. 1.2, $\hat f(n)$, ejemplo signo |
-| 24/09 | 3 PXL | 1.7–1.8 | Ejemplo $t^2$, Prop. 1.4, Prop. 1.5 |
-| 30/09 | 4 PXL | 1.9–1.10 | Convolución en $L_1$, Prop. 1.7, Dirichlet (Prop. 1.8) |
-| 01/10 | 3 PXL | 1.10 | $\|D_N\|_1\sim\log N$, Teorema 1.9 (Banach–Steinhaus) |
-| 06/10 | 4 PXL + 3 v2 (págs. 18–20) | 1.11 | Weierstraß M, Lema 1.11, Teoremas 1.12 y 1.13 (Dini), Corolario 1.14 |
-| 08/10 | 3 v2 | 1.11.1, 1.12 | Ejemplos de Dini, Cesàro, Prop. 1.17 |
-| 15/10 | 4 PXL (hojas 0–6) | 1.12–1.14 | Repaso de Cesàro, $f_\delta$, $\sigma_N=f*F_N$, Fejér (1.18, 1.19), núcleos de sumabilidad, enunciado 1.20 |
-| 20/10 | 3 v2 | 1.14–1.15 | Demostración 1.20, Teoremas 1.21–1.24, Teorema 1.30 (incompleto) |
-| 22/10 | `Print-2.pdf` págs. 14–16 (local) y `teorema_1_33.pdf` | 1.15–1.16 | Demostración completa del Teorema 1.30 (Fejér), Corolario 1.31, $L_2(\mathbb T)$, producto escalar, Cauchy–Schwarz, Prop. 1.32, pre-Hilbert/Hilbert, s.o.n. y ejemplos, Teorema 1.33 con demostración |
-| 29/10 | 5 (fotos 01–04) | 1.16 | Recordatorio de $L_2$, $S_N$ como mejor aproximación, Teorema 1.36 (Bessel), Corolario 1.37, Lema 1.39, Teorema 1.38 (Riesz–Fischer), Teorema 1.40, Parseval y ejemplo con $t$ |
+| 10/09 | 2 PXL | 1.1.1–1.1.3 | Previos, historia, periódicas, coeficientes $a_n,b_n$ |
+| 18/09 | 2 v2 (págs. 3–4) | 1.1.4–1.2.2 | Forma compleja ($n\le-1$), toro, $C(\mathbb T)$, polinomios trigonométricos, Stone–Weierstraß, Prop. 1.1 |
+| 22/09 | 3 PXL | 1.2.2–1.3.1 | $L_p$, Hölder, Prop. 1.2, $\hat f(n)$, ejemplo signo |
+| 24/09 | 3 PXL | 1.3.1–1.3.2 | Ejemplo $t^2$, Prop. 1.4, Prop. 1.5 |
+| 30/09 | 4 PXL | 1.3.3–1.4.1 | Convolución en $L_1$, Prop. 1.7, Dirichlet (Prop. 1.8) |
+| 01/10 | 3 PXL | 1.4.1 | $\|D_N\|_1\sim\log N$, Teorema 1.9 (Banach–Steinhaus) |
+| 06/10 | 4 PXL + 3 v2 (págs. 18–20) | 1.4.2 | Weierstraß M, Lema 1.11, Teoremas 1.12 y 1.13 (Dini), Corolario 1.14 |
+| 08/10 | 3 v2 | 1.4.3, 1.5.1 | Ejemplos de Dini, Cesàro, Prop. 1.17 |
+| 15/10 | 4 PXL (hojas 0–6) | 1.5.1–1.5.4 | Repaso de Cesàro, $f_\delta$, $\sigma_N=f*F_N$, Fejér (1.18, 1.19), núcleos de sumabilidad, enunciado 1.20 |
+| 20/10 | 3 v2 | 1.5.4–1.5.5 | Demostración 1.20, Teoremas 1.21–1.24, Teorema 1.30 (incompleto) |
+| 22/10 | `Print-2.pdf` págs. 14–16 (local) y `teorema_1_33.pdf` | 1.5.5–1.6 | Demostración completa del Teorema 1.30 (Fejér), Corolario 1.31, $L_2(\mathbb T)$, producto escalar, Cauchy–Schwarz, Prop. 1.32, pre-Hilbert/Hilbert, s.o.n. y ejemplos, Teorema 1.33 con demostración |
+| 29/10 | 5 (fotos 01–04) | 1.6 | Recordatorio de $L_2$, $S_N$ como mejor aproximación, Teorema 1.36 (Bessel), Corolario 1.37, Lema 1.39, Teorema 1.38 (Riesz–Fischer), Teorema 1.40, Parseval y ejemplo con $t$ |
 
 ### Transformada de Fourier (`teoria/TransformadaFourier.tex`)
 
@@ -51,9 +51,9 @@ El 01/12 y el 03/12 se han pasado de apuntes de otra persona (fotos solo en loca
 
 Cada uno lleva una `nota` en el LaTeX que lo indica.
 
-- 1.6: nota sobre Stone–Weierstraß (que $K$ sea compacto y el caso de $C([a,b])$).
-- 1.14: Teorema 1.25, Corolarios 1.26 y 1.27, Teoremas 1.28 y 1.29.
-- 1.15: teorema de convergencia en casi todo punto (el Corolario 1.31 sí aparece en `Print-2.pdf`, 22/10).
+- 1.2.2: nota sobre Stone–Weierstraß (que $K$ sea compacto y el caso de $C([a,b])$).
+- 1.5.4: Teorema 1.25, Corolarios 1.26 y 1.27, Teoremas 1.28 y 1.29.
+- 1.5.5: teorema de convergencia en casi todo punto (el Corolario 1.31 sí aparece en `Print-2.pdf`, 22/10).
 - Tema 2 (AF_2): Prop. 2.6 (caso general; en clase solo $k=2$), Prop. 2.8 y Prop. 2.25, solo con enunciado. El Teorema 2.7 es el apartado (2) del antiguo Teorema 2.5, que ahora solo contiene (1).
 - Añadido el 14/11, tras revisar AF_1 completo (56 diapositivas): Prop. 1.6 (álgebra de Banach $(L_1,*)$), Teorema 1.10, Corolarios 1.15 y 1.16, condición de Hölder, variación acotada y funciones crecientes (diap. 30, sin número), Corolarios 1.34, 1.35 y 1.41. El corolario de Parseval pasa a llamarse Corolario 1.42. Además, la Prop. 1.1, la Prop. 1.2, la Prop. 1.7, la Prop. 1.8 y el Teorema 1.13 ya estaban en el LaTeX, pero sin número en el título: ahora lo llevan. El Lema 1.3 (ortogonalidad de $e^{int}$) está como ejemplo, sin número.
 
@@ -80,3 +80,4 @@ Cada uno lleva una `nota` en el LaTeX que lo indica.
    - Hardy: el resultado final pone $(f*P_r)(w)$ en vez de $(f*P_r)(u)$.
 11. **08/12: festivo** (Inmaculada Concepción).
 12. **Resueltos con `Print-1.pdf`, `Print-2.pdf` y `Print-3.pdf`:** demostración de 1.30 y desarrollo de $L_2$ (22/10); cierre de Hölder, Minkowski y Teorema 2.11 (12/11); Teorema 2.21 (Young) y tabla de convoluciones (entre 19/11 y 26/11); enunciados exactos de los Teoremas 2.26 y 2.27, Corolario 2.28, Corolario 2.29, Prop. 2.30 y definición de $S(\mathbb R)$ (01/12 y 03/12); Prop. 3.3 ($p=\infty$), Corolario 3.4 y cierre de Espacios de Hardy hasta el Teorema 3.8.
+13. **26/12:** índice reestructurado; los apartados antiguos son ahora subapartados (tabla de correspondencia en el commit).

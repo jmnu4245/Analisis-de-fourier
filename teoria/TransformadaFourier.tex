@@ -1,6 +1,8 @@
 \portadaseccion{Transformada de Fourier}
 
-\subsection{Motivación}
+\subsection{Definición y propiedades elementales}
+
+\subsubsection{Motivación}
 
 \textbf{29/10/2026}
 
@@ -58,7 +60,7 @@ Esto tiene ``trampas'' (no es riguroso), pero sugiere definir la transformada de
 
 % Cambios respecto al papel: allí pone ξ_n − ξ_{n+1} = 1/(2ℓ) (signo cambiado), y en el límite e^{2πiξt} (sin el signo menos) y dx en lugar de dξ. Se ha escrito la versión coherente.
 
-\subsection{Definición y primeros ejemplos}
+\subsubsection{Definición y primeros ejemplos}
 
 \textbf{03/11/2026}
 
@@ -265,7 +267,7 @@ e^{-x^2} & \sqrt{\pi}\,e^{-\xi^2/4}
 \]
 \end{nota}
 
-\subsection{Propiedades elementales}
+\subsubsection{Propiedades elementales}
 
 \begin{proposicion}{Proposición 2.1}{prop_2_1}
 Si $f, g \in L_1(\mathbb{R})$ y $a, b \in \mathbb{C}$, entonces $\mathcal{F}(af + bg) = a\mathcal{F}(f) + b\mathcal{F}(g)$.
@@ -401,7 +403,7 @@ Por Fubini,
 \end{align*}
 \end{proof}
 
-\subsection{Transformada y derivadas}
+\subsubsection{Transformada y derivadas}
 
 Dada $f \in L_1(\mathbb{R})$ hay dos caminos: derivar y luego transformar ($f \mapsto f' \mapsto \mathcal{F}(f')$), o transformar y luego derivar ($f \mapsto \mathcal{F}(f) \mapsto \frac{d}{d\xi}\mathcal{F}(f)$). Para el primero necesito que $f$ sea derivable ($f \in C^1(\mathbb{R})$) y que $f' \in L_1$ (para poder calcular $\mathcal{F}$).
 
@@ -535,7 +537,9 @@ Necesitamos ``volver hacia atrás'': reconstruir $f$ a partir de $\hat{f}$. Si c
 
 \textbf{Idea:} intentar representar $f$ como $f * K$.
 
-\subsection{Espacios $L_p$}
+\subsection{Espacios $L_p$ y transformada en grupos}
+
+\subsubsection{Espacios $L_p$}
 
 Tenemos $\Omega \subseteq \mathbb{R}^n$ medible. Si $f: \Omega \to \mathbb{C}$, existen $f_1, f_2: \Omega \to \mathbb{R}$ con $f = f_1 + if_2$ ($f_1 = \operatorname{Re} f$, $f_2 = \operatorname{Im} f$); $f$ es medible e integrable si $f_1$ y $f_2$ lo son.
 
@@ -721,7 +725,7 @@ Con esto,
 
 % REVISAR: la foto empieza en «Entonces L_p(T) ⊂ L_1(T)»; el apartado (1) se ha completado con la Proposición 2.12. Puede faltar el principio de esta página.
 
-\subsection{Coeficientes y transformada de Fourier en grupos}
+\subsubsection{Coeficientes y transformada de Fourier en grupos}
 
 \textbf{Coeficientes de Fourier.} Si $f \in L_1(\mathbb{T})$ y $n \in \mathbb{Z}$,
 \[
@@ -763,6 +767,8 @@ Así, $\wedge: L_1(G) \to C_0(\hat{G})$, $f \mapsto \hat{f}: \hat{G} \to \mathbb
 % Cambio respecto al papel: allí pone f̂: Ĝ → G (debe ser → C).
 
 \subsection{Convolución en $\mathbb{R}$}
+
+\subsubsection{Definición y primeras propiedades}
 
 Tenemos $\mathcal{F}: L_1(\mathbb{R}) \to C_0(\mathbb{R})$, $f \mapsto \hat{f}$, \emph{no} sobreyectiva: si $g(x) = \frac{1}{\log x}$ para $x \ge e$ y $g(x) = \frac{x}{e}$ para $0 \le x < e$, y $h(x) = g(x)$ si $x \ge 0$, $h(x) = -g(-x)$ si $x < 0$, entonces $h \in C_0(\mathbb{R})$ pero no existe $f \in L_1$ con $h = \hat{f}$ (\cref{obs:obs_f_l1_c0}).
 
@@ -858,7 +864,7 @@ Supongamos que existe $u \in L_1(\mathbb{R})$ con $u * f = f$ para toda $f \in L
 
 \textbf{Pregunta:} si $f, g \notin L_1$ (si están en otros espacios), ¿puedo hacer $f * g$? ¿En qué espacio está $f * g$?
 
-\subsection{Soporte, $C_0$, $C_{00}$ y traslaciones}
+\subsubsection{Soporte, $C_0$, $C_{00}$ y traslaciones}
 
 \begin{definicion}{Soporte}{soporte}
 Dada $f: \mathbb{R} \to \mathbb{C}$ se define su \textbf{soporte} como $\operatorname{sop} f = \operatorname{supp} f = \overline{\{x \in \mathbb{R} : f(x) \ne 0\}}$.
@@ -915,7 +921,7 @@ pues, con el cambio $x_1 + y = u$, $\|f_{x_1} - h_{x_1}\|_p = \left(\int_{\mathb
 
 % Cambio respecto al papel: allí el intervalo de integración es [−k−x−1, −x+k] y la longitud se acota por 2k+2; se ha mantenido. Solo se toma h > 0 (el caso h < 0 es simétrico).
 
-\subsection{Convolución con funciones acotadas y con $C_0$}
+\subsubsection{Convolución con funciones acotadas y con $C_0$}
 
 \begin{teorema}{Convolución con una función acotada}{thm_conv_acotada}
 Si $f \in L_1(\mathbb{R})$ y $g: \mathbb{R} \to \mathbb{C}$ es acotada (medible), entonces existe $f * g$ y además es acotada y uniformemente continua, con $\|f * g\|_\infty \le \|f\|_1\|g\|_\infty$.
@@ -1019,7 +1025,9 @@ Sea $f \in L_1(\mathbb{R})$ y $g \in C^m(\mathbb{R})$ con $g^{(k)}$ acotada para
 Aplicar el teorema de derivación bajo el signo integral a $F(x, y) = f(y)g(x - y)$.
 \end{proof}
 
-\subsection{Aproximaciones de la unidad}
+\subsection{Aproximaciones de la unidad y fórmula de inversión}
+
+\subsubsection{Aproximaciones de la unidad}
 
 Sabemos que $*$ no tiene unidad (\cref{obs:obs_sin_unidad_dem}): no existe $u$ con $u * f = f$ para toda $f$.
 
@@ -1177,7 +1185,7 @@ Para todo $1 \le p < \infty$, el espacio $\mathcal{D}(\mathbb{R}) = C_{00}(\math
 Solo está en AF\_2 (diap.\ 21/21), sin demostración, no en los apuntes de clase ni en las otras fuentes.
 \end{nota}
 
-\subsection{Fórmula de inversión}
+\subsubsection{Fórmula de inversión}
 
 \textbf{Queremos:} conociendo $\hat{f}(\xi)$, poder recuperar $f(x)$. Recordemos que si $K \in L_1(\mathbb{R})$, entonces $\hat{K} \in C_0(\mathbb{R})$.
 

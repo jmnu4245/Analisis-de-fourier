@@ -1,8 +1,8 @@
 
 \portadaseccion{Series de Fourier}
-\subsection{Introducción}
+\subsection{Introducción y series trigonométricas}
 
-\subsubsection{Contexto Histórico}
+\subsubsection{Contexto histórico}
 \begin{itemize}
     \item $1750$: D. Bernoulli propone $f(x) = \sum_{n=1}^{\infty} a_n \sin(nx)$ para la ecuación de onda. Intervienen Euler, D'Alembert, Lagrange.
     \item $\simeq 1800 - 1807$: Aparece la representación $f(x) = \frac{a_0}{2} + \sum_{n=1}^{\infty} (a_n \cos(nx) + b_n \sin(nx))$.
@@ -23,7 +23,7 @@ De manera análoga, multiplicando por $\cos(mx)$ e integrando:
 \end{align*}
 
 Se puede desarrollar de forma análoga para $b_n$
-\subsection{Funciones Periódicas}
+\subsubsection{Funciones periódicas}
 
 \begin{definicion}{Función Periódica}{func_per}
 $f: \mathbb{R} \to \mathbb{C}$ es periódica si $\exists T > 0$ tal que $f(x) = f(x+T)$ para todo $x \in \mathbb{R}$. En este caso, $T$ es el Periodo de $f$ ($f$ es $T$-periódica).
@@ -51,7 +51,7 @@ $$ -\frac{L}{2} \le x < \frac{L}{2} \implies -\frac{T}{2} \le \frac{T}{L}x < \fr
 $f: [-\pi, \pi[ \to \mathbb{C}$ o $f: [0, 2\pi[ \to \mathbb{C}$.
 \end{observacion}
 
-\subsection{Coeficientes y Series de Fourier}
+\subsubsection{Coeficientes y series de Fourier}
 
 \begin{definicion}{Coeficientes de Fourier}{coef_fourier}
 Dada $f: \mathbb{R} \to \mathbb{C}$ $2\pi$-periódica, se definen sus coeficientes de Fourier (si las integrales existen):
@@ -70,7 +70,7 @@ Si $f: \mathbb{R} \to \mathbb{C}$ es $2\pi$-periódica, se define su serie de Fo
 $$ f \sim \frac{a_0}{2} + \sum_{n=1}^{\infty} \left( a_n \cos(nx) + b_n \sin(nx) \right) $$
 \end{definicion}
 
-\subsubsection{Convergencia}
+\paragraph{Convergencia}
 
 \begin{nota}{Tipos de Convergencia}{conv}
 En un espacio normado $(V, ||\cdot||) \implies (v_n)_n$ converge a $v$ si $||v_n - v|| \xrightarrow{n \to \infty} 0$.
@@ -81,7 +81,7 @@ Para funciones $g_n: \Omega \to \mathbb{C}$:
     \item \textbf{Conv unif:} $\sup_{x \in \Omega} |g_n(x) - g(x)| \to 0 \implies$ Intercambiar (límites, integrales, derivadas).
 \end{itemize}
 \end{nota}
-\subsection{Forma compleja de la serie de Fourier}
+\subsubsection{Forma compleja de la serie de Fourier}
 
 A partir de las identidades de Euler:
 \begin{equation*}
@@ -110,7 +110,7 @@ Entonces, la fórmula compleja de la serie de Fourier queda expresada como:
     f(t) \sim \sum_{n=-\infty}^{\infty} \hat{f}(n) e^{int}
 \end{equation*}
 
-\subsubsection{Coeficientes de la forma compleja}
+\paragraph{Coeficientes de la forma compleja}
 
 Desarrollando la expresión para cada rango de $n$:
 \begin{itemize}
@@ -147,7 +147,9 @@ Sabemos que $a_0 = 2\hat{f}(0)$. Despejando en las ecuaciones para $n \ge 1$, ob
 \end{align*}
 \end{observacion}
 
-\subsection{El grupo topológico $\mathbb{T}$ y el espacio $C(\mathbb{T})$}
+\subsection{El grupo $\mathbb{T}$, $C(\mathbb{T})$, $L_p$ y densidad}
+
+\subsubsection{El grupo topológico $\mathbb{T}$ y el espacio $C(\mathbb{T})$}
 
 \begin{definicion}{El toro $\mathbb{T}$}{toro}
 Se define el toro como $\mathbb{T} = \{z \in \mathbb{C} : |z|=1\} = \partial \mathbb{D}$.
@@ -199,7 +201,7 @@ Esto es equivalente a $\{f:[-\pi,\pi] \to \mathbb{C} \mid f(\pi)=f(-\pi) \text{ 
 Además, dotado de la norma del supremo $\|f\|_\infty = \sup_{z \in \mathbb{T}} |f(z)| = \sup_{t \in [-\pi,\pi[} |f(t)|$, el espacio $(C(\mathbb{T}), \|\cdot\|_\infty)$ es un espacio vectorial normado.
 \end{definicion}
 
-\subsection{Polinomios Trigonométricos y Densidad}
+\subsubsection{Polinomios trigonométricos y densidad}
 
 \begin{definicion}{Polinomio trigonométrico}{pol_trig}
 Un polinomio trigonométrico es una función de la forma:
@@ -398,7 +400,9 @@ Elevando ambos lados a la potencia $1/p$, llegamos a la acotación directa $\|f\
 \end{observacion}
 
 
-\subsection{Series y Coeficientes de Fourier}
+\subsection{Coeficientes de Fourier y convolución}
+
+\subsubsection{Series y coeficientes de Fourier}
 
 \begin{proposicion}{Coeficientes de un polinomio trigonométrico}{coef_pol_trig}
 Dado un polinomio trigonométrico $P(t) = \sum_{k=-M}^M c_k e^{ikt}$, sus coeficientes de Fourier $\hat{P}(n)$ coinciden de forma exacta con los propios coeficientes $c_n$.
@@ -692,7 +696,7 @@ Es decir, $|\hat{f}_n(k) - \hat{f}(k)| \to 0 \implies \hat{f}_n(k) \to \hat{f}(k
 Para cada $n$ tengo $f_n$. Para cada $k \in \mathbb{Z}$, $(\hat{f}_n(k))_n \subseteq \mathbb{C}$.
 \end{nota}
 
-\subsection{Convolución de Funciones}
+\subsubsection{Convolución de funciones}
 
 \begin{definicion}{Convolución}{def_convolucion}
 Tengo $f, g \in C(\mathbb{T})$. Para cada $t \in \mathbb{R}$ fijo considero $s \mapsto g(t - s) = g \circ \varphi$ (cont), donde $\varphi: \mathbb{R} \to \mathbb{R}$, $s \mapsto t - s$ (cont).
@@ -750,7 +754,7 @@ Además:
 
 \textbf{30/09/2026}
 
-\subsection{Convolución y Núcleo de Dirichlet}
+\subsubsection{Convolución y núcleo de Dirichlet}
 
 \begin{definicion}{Convolución en $L_1(\mathbb{T})$}{conv_l1}
 Sean $f, g \in L_1(\mathbb{T})$. Se define la convolución de $f$ y $g$ como la función dada por:
@@ -763,7 +767,7 @@ Se cumple además la desigualdad:
 \]
 \end{definicion}
 
-\subsubsection*{Ejemplos de Convolución}
+\paragraph*{Ejemplos de convolución}
 
 \begin{ejemplo}{Exponenciales complejas}{exp_complejas}
 Para cada $n \in \mathbb{Z}$, definimos $\phi_n(t) = e^{int}$. Calculando la convolución de dos exponenciales complejas:
@@ -847,7 +851,9 @@ Demostrar que si $h\colon \mathbb{R} \to \mathbb{C}$ es $2\pi$-periódica e $I_1
 \]
 \end{nota}
 
-\subsection{Convergencia de la Serie de Fourier y Núcleo de Dirichlet}
+\subsection{Convergencia puntual: núcleo de Dirichlet y test de Dini}
+
+\subsubsection{Convergencia de la serie de Fourier y núcleo de Dirichlet}
 
 Estudio de la convergencia de $S_N(f, t)$:
 \begin{align*}
@@ -1154,7 +1160,7 @@ Existe $f \in L_1(\mathbb{T})$ tal que $(S_n(f))_n$ no converge en $L_1(\mathbb{
 El enunciado está en AF\_1 (diapositiva 23), pero no en los apuntes de clase. La observación anterior apunta a la idea: el mismo argumento de Banach--Steinhaus en $L_1(\mathbb{T})$.
 \end{nota}
 
-\subsection{Resultados positivos de convergencia}
+\subsubsection{Resultados positivos de convergencia}
 
 \textbf{06/10/2026}
 
@@ -1508,7 +1514,7 @@ Sea $f \in L_1(\mathbb{T})$ creciente y continua en $[a, b] \subseteq [-\pi, \pi
 % REVISAR: así aparece en AF_1; lo habitual es J compacto contenido en el interior de ]a,b[.
 \end{proposicion}
 
-\subsection{Convergencia de Cesàro}
+\subsection{Sumabilidad Cesàro y núcleo de Fejér}
 
 \subsubsection{Sucesiones y series escalares}
 
@@ -1642,7 +1648,7 @@ Para $1,-1,1,-1,\dots$ las sumas parciales son $s_0 = 1$, $s_1 = 0$, $s_2 = 1$, 
 Luego $\displaystyle\sum_{n=0}^\infty (-1)^n = \tfrac{1}{2}$ en el sentido de Cesàro. Usando la fórmula de la nota anterior, $\sigma_n = \frac{1}{n+1}\sum_{k=0}^n (n+1-k)\lambda_k$.
 \end{ejemplo}
 
-\subsection{Medias de Cesàro de una serie de Fourier}
+\subsubsection{Medias de Cesàro de una serie de Fourier}
 
 \textbf{Idea.} Si $f \in L_1$ tengo su serie de Fourier, que no tiene por qué converger. Aplico el ``método de Cesàro'' a la sucesión de sumas parciales $(S_n(f,t))_n$.
 
@@ -1754,7 +1760,7 @@ Las propiedades que se usarán (y que definen el siguiente concepto) son:
 \end{enumerate}
 \end{nota}
 
-\subsection{Núcleos de sumabilidad}
+\subsubsection{Núcleos de sumabilidad}
 
 \begin{definicion}{Núcleo de sumabilidad}{nucleo_sumabilidad}
 Una familia de funciones $(K_\varepsilon)_{\varepsilon>0}$ (numerable o no numerable) es un \textbf{núcleo de sumabilidad} sobre $\mathbb{T}$ si:
@@ -1937,7 +1943,7 @@ Si $g_m \to g$ en $L_1$, existe una subsucesión tal que $g_{m_k}(t) \to g(t)$ e
 En los apuntes sigue una línea incompleta: ``$\varepsilon_n \in \{1,-1\} \Rightarrow \sum \frac{\varepsilon_n}{n^3} \Rightarrow$ para casi toda elección de $(\varepsilon_n)_n$ \dots''.
 \end{observacion}
 
-\subsection{Convergencia puntual de las medias de Fejér}
+\subsubsection{Convergencia puntual de las medias de Fejér}
 
 \begin{teorema}{Teorema 1.30 (Fejér)}{thm_1_30}
 Sea $f \in L_1(\mathbb{T})$ y $t_0 \in [-\pi,\pi[$ tales que existe $\displaystyle\lim_{t\to 0^+}\big(f(t_0+t) + f(t_0-t)\big) = A$. Entonces

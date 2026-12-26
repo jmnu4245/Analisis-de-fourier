@@ -30,11 +30,11 @@ ARCHIVOS = [  # (archivo .tex, número de sección)
 # Cada subsección va al último bloque que empieza en ella o antes.
 BLOQUES = [
     (1, 0, "Definiciones básicas", "#2f7d6d"),
-    (1, 5, "𝕋, C(𝕋), Lₚ y densidad", "#c0662c"),
-    (1, 7, "Coeficientes y convolución", "#4a5bc4"),
-    (1, 10, "Dirichlet y Dini", "#9c3f8c"),
-    (1, 12, "Cesàro y Fejér", "#b3182b"),
-    (1, 16, "Series en L₂", "#1e6b66"),
+    (1, 2, "𝕋, C(𝕋), Lₚ y densidad", "#c0662c"),
+    (1, 3, "Coeficientes y convolución", "#4a5bc4"),
+    (1, 4, "Dirichlet y Dini", "#9c3f8c"),
+    (1, 5, "Cesàro y Fejér", "#b3182b"),
+    (1, 6, "Series en L₂", "#1e6b66"),
     (2, 0, "Transformada", "#2448a8"),
     (3, 0, "Hardy", "#7a5a12"),
 ]
