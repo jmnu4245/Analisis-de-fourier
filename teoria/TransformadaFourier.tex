@@ -470,9 +470,7 @@ Por el teorema, existe $\frac{d}{d\xi}\hat{f}$ y
 Sea $f \in L_1(\mathbb{R})$ tal que $x^kf(x) \in L_1(\mathbb{R})$ para $0 \le k \le m$. Entonces $\hat{f} \in C^m(\mathbb{R})$ y $\dfrac{d^k\hat{f}}{d\xi^k} = (-i)^k\mathcal{F}(x^kf(x))$ para $0 \le k \le m$.
 \end{proposicion}
 
-\begin{nota}{Origen de la Proposición 2.8}{nota_origen_2_8}
-Solo está en AF\_2 (diap.\ 6/21), no en los apuntes de clase. Se obtiene aplicando el \cref{thm:thm_2_7} $k$ veces, pero esa demostración no está en las fuentes.
-\end{nota}
+% Solo está en AF_2 (diap. 6/21 antigua), no en los apuntes de clase. Se obtiene aplicando el Teorema 2.7 k veces, pero esa demostración no está en las fuentes.
 
 \begin{ejemplo}{Otra vez la gaussiana}{ej_gaussiana_edo}
 Sea $f(x) = e^{-x^2}$. ¿$\hat{f}(\xi)$? Llamo $g = \hat{f}$. Como $f'(x) = -2xe^{-x^2} = -2xf(x)$, por el \cref{thm:thm_2_7} y el \cref{thm:thm_2_5},
@@ -830,10 +828,6 @@ En particular, $(L_1(\mathbb{R}), +, *)$ es un álgebra de Banach conmutativa.
 
 % Nota: en la diapositiva AF_2 (12/31) el apartado (3) tiene una errata y escribe (f*h)+(f*g); aquí se ha corregido a f*h+g*h.
 
-\begin{observacion}{La convolución no tiene unidad}{obs_conv_sin_unidad}
-No existe $u \in L_1(\mathbb{R})$ tal que $u * f = f$ para toda $f \in L_1(\mathbb{R})$. (Se ve el jueves.)
-\end{observacion}
-
 \textbf{19/11/2026}
 
 \begin{teorema}[n=2.15]{Transformada de una convolución}{thm_tf_convolucion}
@@ -1171,17 +1165,13 @@ Observemos:
 Con todo esto, si $\lambda \ge \lambda_0$, $\|K_\lambda * f - f\|_p < \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} = \varepsilon$.
 \end{proof}
 
-\begin{nota}{Fuentes del Teorema 2.24}{nota_fuentes_2_24}
-La demostración de (1) y (2) sale de los apuntes del 26/11, donde al final se anota «creo que me falta un trozo». Ese trozo (elegir $\lambda \ge \max(\lambda_0, \lambda_1)$) y el apartado (3) salen de otros apuntes del 01/12. En (2) se ha cambiado la cota $\frac{\varepsilon}{(2R)^{1/p}}$ del papel por $\frac{\varepsilon}{(8R)^{1/p}}$, para que la parte (I) dé $\frac{\varepsilon^p}{2}$ (la región $|x| \le 2R$ mide $4R$).
-\end{nota}
+% La demostración de (1) y (2) sale de los apuntes del 26/11, donde al final se anota «creo que me falta un trozo». Ese trozo (elegir λ ≥ max(λ_0, λ_1)) y el apartado (3) salen de otros apuntes del 01/12. En (2) se ha cambiado la cota ε/(2R)^{1/p} del papel por ε/(8R)^{1/p}, para que la parte (I) dé ε^p/2 (la región |x| ≤ 2R mide 4R).
 
 \begin{proposicion}[n=2.25, diapositivas]{Densidad de $\mathcal{D}(\mathbb{R}) = C_{00}(\mathbb{R}) \cap C^\infty(\mathbb{R})$ en $L_p(\mathbb{R})$}{prop_2_25}
 Para todo $1 \le p < \infty$, el espacio $\mathcal{D}(\mathbb{R}) = C_{00}(\mathbb{R}) \cap C^\infty(\mathbb{R})$ es denso en $L_p(\mathbb{R})$. En particular, $L_1(\mathbb{R}) \cap L_2(\mathbb{R})$ es denso en $L_2(\mathbb{R})$.
 \end{proposicion}
 
-\begin{nota}{Origen de la Proposición 2.25}{nota_origen_2_25}
-Solo está en AF\_2 (diap.\ 21/21), sin demostración, no en los apuntes de clase ni en las otras fuentes.
-\end{nota}
+% Solo está en AF_2 (diap. 21/21 antigua), sin demostración, no en los apuntes de clase ni en las otras fuentes.
 
 \subsubsection{Fórmula de inversión}
 

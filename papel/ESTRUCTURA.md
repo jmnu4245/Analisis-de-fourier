@@ -67,10 +67,10 @@ Cada uno lleva una `nota` en el LaTeX que lo indica.
    - $f_\delta=\frac1{2\delta}$ (en la foto pone "$-\frac12\delta$").
    - Cota $\eta/(2(1+M))$ en el Teorema 1.24 (en el papel, $\eta/2$ con interrogación).
    - Índice $k=1$ en $\sigma_N$ real (en el papel, $k=-N$).
-6. **Erratas del LaTeX antiguo, sin corregir:**
-   - "Hobson-Tonelli" (debería ser Tonelli).
-   - Du Bois-Reymond 1873 (AF_1: 1876).
-   - Notas al margen "Creo, no lo he copiado" y "valdría con N?".
+6. **Erratas del LaTeX antiguo (corregidas el 26/12):**
+   - "Hobson-Tonelli" → Tonelli.
+   - Du Bois-Reymond 1873 → 1876 (como en AF_1).
+   - Notas al margen «Creo, no lo he copiado» y «valdría con N?» eliminadas; línea incompleta de $\sum \varepsilon_n/n^3$ y notas de transcripción pasadas a comentarios `%`.
 7. **27/10: no hubo clase** (confirmado). El 22/10 (completado con `Print-2.pdf`) incluye la demostración de 1.30, Cor. 1.31, $L_2$, Prop. 1.32, s.o.n. y Teorema 1.33, y el 29/10 empieza en el 1.36 (Bessel). `Print-2.pdf` confirma que los Corolarios 1.34 y 1.35 no se dieron el 22/10: siguen solo con el enunciado de AF_1 (diap. 50) y una `nota`.
 8. **10/11: no hubo clase** (confirmado). Los resultados 2.6–2.8 se completaron con AF_2 (en clase solo se vio $k=2$, el 05/11). El 12/11 (Hölder, Minkowski, Teorema 2.11 y corolario) se ha completado con `Print-1.pdf`.
 9. **Orden distinto de AF_1:** la Prop. 1.4 va tras el ejemplo $t^2$; en AF_1, tras las definiciones.

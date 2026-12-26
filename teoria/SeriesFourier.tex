@@ -629,7 +629,7 @@ f(t) \sim \frac{1}{3} + \sum_{n=1}^\infty \frac{4(-1)^n}{n^2 \pi^2} \cos(n \pi t
     \item [(1)]$f \in L_1$: ¿$\|f - S_n(f)\|_1 \to 0$? ¿$S_n(f) \to f$ en $L_1$? $\implies$ \textbf{NO} (Kolmogorov dio un ejemplo).
     \item[(2)] $f \in L_1$: ¿$\|f - S_n(f)\|_1 \to 0$? ¿$S_n(f) \to f$ en $L_1$? $\implies$ \textbf{NO} (Shilov dio un ejemplo).
     \item[(3)] $f \in L_2$: ¿$\|f - S_n(f)\|_2 \to 0$? ¿$S_n(f) \to f$ en $L_2$? $\implies$ \textbf{SÍ} (veremos).
-    \item[(4)] $f \in C(\mathbb{T})$: ¿$\lim_n \|f - S_n(f)\|_\infty = 0$ (Convergencia uniforme) o al menos $\lim_n |f(t) - S_n(f, t)| = 0, \; \forall t$? $\implies$ \textbf{NO} (Du Bois Reymond ejemplo (1873) func continua cuya suma parcial no converge en $t = 0$).
+    \item[(4)] $f \in C(\mathbb{T})$: ¿$\lim_n \|f - S_n(f)\|_\infty = 0$ (Convergencia uniforme) o al menos $\lim_n |f(t) - S_n(f, t)| = 0, \; \forall t$? $\implies$ \textbf{NO} (ejemplo de Du Bois-Reymond (1876) de una función continua cuya suma parcial no converge en $t = 0$).
     \item[(5)] Si $f \in C(\mathbb{T})$, ¿podemos recuperar $f$ a partir de sus coeficientes? $\implies$ \textbf{SÍ} Fejer (19 años).
 \end{enumerate}
 \end{observacion}
@@ -639,7 +639,7 @@ Sea $f \in L_1(\mathbb{T})$. Se cumplen las siguientes propiedades:
 \begin{enumerate}
     \item[(1)] \textbf{Acotación:} $|\hat{f}(n)| \le \|f\|_1$ para todo $n \in \mathbb{Z}$.
     \item[(2)] \textbf{Lema de Riemann-Lebesgue:} Si tomo $\varepsilon > 0$, existe $n_0 \in \mathbb{N}$ tal que $|n| \ge n_0 \implies |\hat{f}(n)| < \varepsilon$.
-    \item[(3)] \textbf{Unicidad nula:} Si $\hat{f}(n) = 0$ para todo $n \in \mathbb{Z}$, entonces $f = 0$ casi por todas partes (a.e.). Creo, no lo he copiado
+    \item[(3)] \textbf{Unicidad nula:} Si $\hat{f}(n) = 0$ para todo $n \in \mathbb{Z}$, entonces $f = 0$ casi por todas partes (a.e.).
     \item[(4)] \textbf{Unicidad general:} Dados $f, g \in L_1$, si $\hat{f}(n) = \hat{g}(n)$ para todo $n \in \mathbb{Z}$, entonces $f = g$ casi por todas partes (a.e.).
 \end{enumerate}
 \end{proposicion}
@@ -667,9 +667,9 @@ Recordemos que los coeficientes del polinomio trigonométrico son:
 \[
 \hat{P}(n) = \begin{cases} c_n & \text{si } -N \le n \le N \\ 0 & \text{en otro caso} \end{cases}
 \]
-Si $|n| > max\{M, N\}$ valdría con N? $ \implies \hat{P}(n) = 0$. (Nota: asumiendo $max(M,N)$ como el grado máximo del polinomio). 
+Si $|n| > N$, entonces $\hat{P}(n) = 0$.
 
-Tomando $n_0 = max\{M, N\} + 1$, si $|n| \ge n_0 \implies |\hat{f}(n)| < \varepsilon + 0 = \varepsilon$.
+Tomando $n_0 = N + 1$, si $|n| \ge n_0 \implies |\hat{f}(n)| < \varepsilon + 0 = \varepsilon$.
 \end{proof}
 
 \begin{proof}[Demostración de (3)]
@@ -722,7 +722,7 @@ Para $f, g \in L_1$, identificamos $f(x) = f(e^{i x})$. \\
 $g(t - s) = (g \circ \varphi)(t, s)$ y $f(s) = (f \circ \psi)(t, s)$ medibles porque composición de integrable con continua. \\
 Defino $F: [-\pi, \pi] \times [-\pi, \pi] \longrightarrow \mathbb{C}$ dada por $(t, s) \longmapsto F(t, s) = f(s) g(t - s)$ medible.
 
-Quiero aplicar Hobson-Tonelli. \\
+Quiero aplicar Tonelli. \\
 Antes observamos que para cada $t$ fijo:
 \[
 \frac{1}{2\pi} \int_{-\pi}^\pi |g(t - s)| \, ds \underset{u = t - s}{=} \frac{1}{2\pi} \int_{-\pi - t}^{\pi - t} |g(u)| \, du = \frac{1}{2\pi} \int_{-\pi}^\pi |g(u)| \, du = \|g\|_1,
@@ -736,7 +736,7 @@ Integral doble:
 ($f \in L_1 \quad, g \in L_1$). 
 
 
-Por Hobson-Tonelli: $F$ integrable Lebesgue. \\
+Por Tonelli: $F$ integrable Lebesgue. \\
 Fubini: Para casi todo $t \in [-\pi, \pi]$
 \begin{itemize}
     \item $s \longmapsto F(t, s)$ integrable Lebesgue y $\hat{h}(t) = \int_{-\pi}^\pi F(t, s) \, ds$ es integrable Lebesgue.
@@ -1588,7 +1588,7 @@ Se demostraría por inducción (\textbf{ejercicio importante}) que esta fórmula
 Sean $\lambda_0, \lambda_1, \ldots \in \mathbb{C}$ una sucesión. ¿Converge?
 
 \begin{enumerate}
-\item[(a)] Convergencia ``normal'': $\forall \varepsilon > 0$, $\exists n_0 \in \mathbb{N}$ tal que \dots
+\item[(a)] Convergencia ordinaria: $\forall \varepsilon > 0$, $\exists n_0 \in \mathbb{N}$ tal que $n \ge n_0 \implies |\lambda_n - L| < \varepsilon$.
 \item[(b)] Cesàro: tomo las medias aritméticas
 \[
 m_0 = \lambda_0, \quad m_1 = \frac{\lambda_0 + \lambda_1}{2}, \quad m_2 = \frac{1}{3}(\lambda_0 + \lambda_1 + \lambda_2), \quad \dots, \quad m_n = \frac{1}{n+1}(\lambda_0 + \cdots + \lambda_n),
@@ -1880,11 +1880,8 @@ donde se ha usado \textcircled{3} (pues $g - K_\varepsilon * g$ es continua) y l
 \]
 \end{proof}
 
-\begin{nota}{Sobre la elección de $g$ y la numeración}{nota_thm_1_24}
-En los apuntes se elige $g$ con $\|f-g\|_1 < \eta/2$ (con una interrogación al lado); para que la última desigualdad salga hace falta el factor $1+M$, que es lo que se ha puesto aquí.
-
-La numeración de este bloque (Teoremas 1.21--1.31) está contrastada con la versión actualizada de AF\_1 (diapositivas 42--45).
-\end{nota}
+% En los apuntes se elige g con ‖f−g‖_1 < η/2 (con una interrogación al lado); para que la última desigualdad salga hace falta el factor 1+M, que es lo que se ha puesto aquí.
+% La numeración de este bloque (Teoremas 1.21--1.31) está contrastada con la versión actualizada de AF_1 (diapositivas 42--45).
 
 \begin{teorema}[n=1.25, diapositivas]{Fejér en $L_1(\mathbb{T})$}{thm_1_25}
 Si $f \in L_1(\mathbb{T})$, entonces $\sigma_N(f) \to f$ en $L_1(\mathbb{T})$.
@@ -1923,8 +1920,6 @@ Por el Teorema 1.29 (Fejér), en particular se cumple que si $f \in L_1(\mathbb{
 También sabemos que si $f \in C(\mathbb{T})$, $(\sigma_N(f))_N$ converge uniformemente y, por tanto, puntualmente para todo $t$.
 
 Si $g_m \to g$ en $L_1$, existe una subsucesión tal que $g_{m_k}(t) \to g(t)$ en casi todo $t$.
-
-En los apuntes sigue una línea incompleta: ``$\varepsilon_n \in \{1,-1\} \Rightarrow \sum \frac{\varepsilon_n}{n^3} \Rightarrow$ para casi toda elección de $(\varepsilon_n)_n$ \dots''.
 \end{observacion}
 
 \subsubsection{Convergencia puntual de las medias de Fejér}
@@ -2301,9 +2296,7 @@ donde $S_n(f)$ es la suma parcial de Fourier.
 Si $f \in L_2(\mathbb{T})$, entonces $S_n(f) \to f$ en $L_2(\mathbb{T})$.
 \end{corolario}
 
-\begin{nota}{Numeración de AF\_1}{nota_numeracion_1_41}
-En clase lo anterior se vio como observación, y el corolario siguiente no lleva número en el papel. En AF\_1 son el Corolario 1.41 y el Corolario 1.42 (Parseval/Plancherel), cuyo apartado (2) es la isometría de la nota de después del ejemplo.
-\end{nota}
+% En clase lo anterior se vio como observación, y el corolario siguiente no lleva número en el papel. En AF_1 son el Corolario 1.41 y el Corolario 1.42 (Parseval/Plancherel), cuyo apartado (2) es la isometría de la nota de después del ejemplo.
 
 \begin{corolario}[n=1.42]{Identidad de Parseval / Plancherel}{cor_parseval}
 Si $f \in L_2(\mathbb{T})$, entonces
