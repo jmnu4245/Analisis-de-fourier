@@ -16,7 +16,7 @@ Más concreto: dada $f \in L_1(\mathbb{T})$, ¿puedo definir $g: \mathbb{D} \to 
 \begin{nota}{Notación}{nota_notacion_hardy}
 \begin{itemize}
 \item Si $z \in \mathbb{D}^\times = \mathbb{D} \setminus \{0\}$, $z = |z|\frac{z}{|z|} = rw$, con $0 < r < 1$ y $w \in \mathbb{T}$.
-\item Identifico $w \in \mathbb{T}$ con $e^{it}$, $t \in [-\pi, \pi]$. Dada $f: \mathbb{T} \to \mathbb{C}$, $\int_{-\pi}^{\pi} f(e^{it})\frac{dt}{2\pi} = \int_{\mathbb{T}} f(w)\,dw$.
+\item Identifico $w \in \mathbb{T}$ con $e^{it}$, $t \in [-\pi, \pi[$. Dada $f: \mathbb{T} \to \mathbb{C}$, $\int_{-\pi}^{\pi} f(e^{it})\frac{dt}{2\pi} = \int_{\mathbb{T}} f(w)\,dw$.
 \item Coeficientes de Fourier: $\hat{f}(n) = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(t)e^{-itn}\,dt = \int_{-\pi}^{\pi} f(e^{it})e^{-int}\frac{dt}{2\pi} = \int_{\mathbb{T}} f(w)w^{-n}\,dw$.
 \item Convolución:
 \[
@@ -24,6 +24,11 @@ Más concreto: dada $f \in L_1(\mathbb{T})$, ¿puedo definir $g: \mathbb{D} \to 
 \]
 es decir, $(f * g)(w) = \int_{\mathbb{T}} f(u)g(wu^{-1})\,du$.
 \end{itemize}
+\begin{aclaracion}[Identificación de funciones en $\mathbb{T}$ y en $\mathbb{R}$, y medida $dw$]
+En las fórmulas de $\hat{f}(n)$ y de $f * g$ se usa la misma letra ($f$, $g$, $f * g$) tanto para las funciones definidas sobre el toro $\tilde{f}, \tilde{g} : \mathbb{T} \to \mathbb{C}$ como para sus versiones $2\pi$-periódicas de variable real $f(t) = \tilde{f}(e^{it})$ (\cref{not:func_toro}). Aunque son funciones formalmente distintas (con dominios $\mathbb{T}$ y $\mathbb{R}$), la parametrización $t \mapsto e^{it}$ ($t \in [-\pi, \pi[$) las pone en biyección y traduce la diferencia aditiva $t - s$ en $\mathbb{R}$ en el cociente multiplicativo $wu^{-1} = e^{it}(e^{is})^{-1}$ en el grupo $(\mathbb{T}, \cdot)$.
+
+Además, en todo este tema, $\int_{\mathbb{T}} f(w)\,dw$ denota la integral respecto de la \textbf{medida de Haar normalizada} $\frac{dt}{2\pi}$ (longitud de arco dividida por $2\pi$), y \emph{no} la integral compleja de contorno con $dw = ie^{it}\,dt$.
+\end{aclaracion}
 \end{nota}
 
 \begin{nota}{La serie $\sum \hat{f}(n)z^n$}{nota_serie_fz}
@@ -39,15 +44,15 @@ Como $|\hat{f}(n)| \le \|f\|_1$ y $\sum_{n=-\infty}^{-1} r^{-n} = \sum_{k=1}^{\i
 \[
 \sum_{n\in\mathbb{Z}} |\hat{f}(n)r^{|n|}w^n| = \sum_{n\in\mathbb{Z}} |\hat{f}(n)|r^{|n|} \le \|f\|_1\left(\sum_{n=-\infty}^{-1} r^{-n} + \sum_{n=0}^{\infty} r^n\right) = \|f\|_1\left(-1 + 2\sum_{n=0}^{\infty} r^n\right) = \|f\|_1\left(-1 + \frac{2}{1-r}\right).
 \]
-Por tanto la serie $\sum_{n\in\mathbb{Z}} \hat{f}(n)r^{|n|}w^n = \sum_{n\in\mathbb{Z}} \hat{f}(n)|z|^{|n|}\left(\frac{z}{|z|}\right)^n$ converge absolutamente para todo $z \in \mathbb{D}$, y converge uniformemente en $r\overline{\mathbb{D}}$ para todo $0 < r < 1$.
+Por tanto la serie $\sum_{n\in\mathbb{Z}} \hat{f}(n)r^{|n|}w^n = \sum_{n\in\mathbb{Z}} \hat{f}(n)|z|^{|n|}\left(\frac{z}{|z|}\right)^n$ converge absolutamente para todo $z \in \mathbb{D}$ (con $P[f](0) = \hat{f}(0)$ para $z = 0$), y converge uniformemente en $r\overline{\mathbb{D}}$ para todo $0 < r < 1$.
 \end{observacion}
 
 \begin{definicion}{Integral de Poisson}{integral_poisson}
 Si $f \in L_1(\mathbb{T})$, definimos $P[f]: \mathbb{D} \to \mathbb{C}$,
 \[
-P[f](z) = \sum_{n\in\mathbb{Z}} \hat{f}(n)|z|^{|n|}\left(\frac{z}{|z|}\right)^n.
+P[f](z) = \sum_{n\in\mathbb{Z}} \hat{f}(n)|z|^{|n|}\left(\frac{z}{|z|}\right)^n \quad (z \ne 0), \qquad P[f](0) = \hat{f}(0),
 \]
-¿Propiedades?
+o equivalentemente, válida sin excepciones en todo $\mathbb{D}$, $P[f](z) = \sum_{n=0}^{\infty} \hat{f}(n)z^n + \sum_{n=1}^{\infty} \hat{f}(-n)\bar{z}^n$. ¿Propiedades?
 \end{definicion}
 
 \begin{observacion}{$P[f]$ como convolución}{obs_poisson_convolucion}
@@ -56,10 +61,10 @@ Llamamos \textbf{núcleo de Poisson} a $P_r(v) = \sum_{n\in\mathbb{Z}} r^{|n|}v^
 P[f](z) &= \sum_{n\in\mathbb{Z}} \hat{f}(n)|z|^{|n|}\left(\frac{z}{|z|}\right)^n = \sum_{n\in\mathbb{Z}} \int_{\mathbb{T}} f(w)w^{-n}\,dw\,|z|^{|n|}\left(\frac{z}{|z|}\right)^n = \int_{\mathbb{T}} \sum_{n\in\mathbb{Z}} f(w)w^{-n}|z|^{|n|}\left(\frac{z}{|z|}\right)^n\,dw \\
 &= \int_{\mathbb{T}} f(w)\Big(\sum_{n\in\mathbb{Z}} r^{|n|}(uw^{-1})^n\Big)\,dw = \int_{\mathbb{T}} f(w)P_r(uw^{-1})\,dw = (f * P_r)(u),
 \end{align*}
-donde $P_r$ es el núcleo de Poisson definido arriba.
+donde $P_r$ es el núcleo de Poisson definido arriba. El intercambio de suma e integral se justifica por el Teorema de Convergencia Dominada, pues las sumas parciales están acotadas por $\sum_{n\in\mathbb{Z}} |f(w)|r^{|n|} = |f(w)|\,\frac{1+r}{1-r} \in L_1(\mathbb{T})$.
 \end{observacion}
 
-% REVISAR: P_r no se define explícitamente en los apuntes (aparece en el último paso); la definición se ha puesto al principio de la observación, copiada de ese último paso; el intercambio de suma e integral se justifica por la convergencia uniforme de la observación anterior. En el papel el resultado final pone (f*P_r)(w) en lugar de (f*P_r)(u).
+% Cambio respecto al papel: P_r no se define explícitamente en los apuntes (aparece en el último paso); la definición se ha puesto al principio de la observación, copiada de ese último paso. En el papel el resultado final pone (f*P_r)(w) en lugar de (f*P_r)(u).
 
 \subsection{El núcleo de Poisson y propiedades de $P[f]$}
 
@@ -107,14 +112,14 @@ En particular, $P_r : \mathbb{T} \to [0, +\infty) \subseteq \mathbb{C}$.
 P_r(w^{-1}) = \frac{1 - r^2}{|1 - r\overline{w}|^2} = \frac{1 - r^2}{|\overline{1 - rw}|^2} = \frac{1 - r^2}{|1 - rw|^2} = P_r(w).
 \]
 
-\item[(3)] Si $0 < t_2 < t_1 < \pi$, geométricamente en la circunferencia unidad la distancia de $r$ a $e^{it_1}$ es mayor o igual que la distancia de $r$ a $e^{it_2}$, es decir, $|1 - re^{it_1}| \ge |1 - re^{it_2}|$ (puesto que $1 - r\cos t$ crece en $(0, \pi)$). Por (1) se sigue $P_r(e^{it_1}) \le P_r(e^{it_2})$.
+\item[(3)] Si $0 < t_2 < t_1 < \pi$, geométricamente en la circunferencia unidad la distancia de $r$ a $e^{it_1}$ es mayor o igual que la distancia de $r$ a $e^{it_2}$, es decir, $|1 - re^{it_1}| \ge |1 - re^{it_2}|$ (puesto que $|1 - re^{it}|^2 = 1 + r^2 - 2r\cos t$ es creciente en $[0, \pi]$, lo que vale también en los extremos $0 \le t_2 \le t_1 \le \pi$). Por (1) se sigue $P_r(e^{it_1}) \le P_r(e^{it_2})$.
 
 \item[(4)] Como la serie $\sum_{n\in\mathbb{Z}} r^{|n|}w^n$ converge absolutamente y uniformemente en $\mathbb{T}$, podemos intercambiar suma e integral:
 \begin{align*}
 \int_{\mathbb{T}} P_r(w)\,dw &= \int_{\mathbb{T}} \sum_{n\in\mathbb{Z}} r^{|n|}w^n\,dw = \sum_{n\in\mathbb{Z}} r^{|n|} \int_{\mathbb{T}} w^n\,dw \\
-&= \int_{\mathbb{T}} dw + \sum_{n=1}^{\infty} r^n \int_{\mathbb{T}} w^{-n}\,dw + \sum_{n=0}^{\infty} r^n \int_{\mathbb{T}} w^n\,dw.
+&= \int_{\mathbb{T}} dw + \sum_{n=1}^{\infty} r^n \int_{\mathbb{T}} w^{-n}\,dw + \sum_{n=1}^{\infty} r^n \int_{\mathbb{T}} w^n\,dw.
 \end{align*}
-% REVISAR: en el manuscrito la última suma empieza en n=0 (duplicando el término n=0), pero luego evalúa 1 + 0 + 0 = 1; debe empezar en n=1.
+% Cambio respecto al papel: en el manuscrito la última suma empieza en n=0 (duplicando el término n=0), pero luego evalúa 1 + 0 + 0 = 1; se ha corregido a n=1.
 Para $n = 0$, $\int_{\mathbb{T}} dw = \frac{1}{2\pi}\int_{-\pi}^{\pi} dt = 1$. Para $k \ge 1$,
 \[
 \int_{\mathbb{T}} w^{-k}\,dw = \frac{1}{2\pi}\int_{-\pi}^{\pi} e^{-ikt}\,dt = \frac{1}{2\pi}\cdot\frac{-1}{ki}\Big[e^{-ikt}\Big]_{t=-\pi}^{t=\pi} = \frac{-1}{2\pi ki}\big((-1)^k - (-1)^k\big) = 0,
@@ -122,7 +127,7 @@ Para $n = 0$, $\int_{\mathbb{T}} dw = \frac{1}{2\pi}\int_{-\pi}^{\pi} dt = 1$. P
 y análogamente $\int_{\mathbb{T}} w^k\,dw = 0$. Por tanto $\int_{\mathbb{T}} P_r(w)\,dw = 1 + 0 + 0 = 1$.
 
 \item[(5)] Fijemos $0 < \alpha < \pi$.
-% REVISAR: en el manuscrito se escribe "Fijemos 0 < alpha < 1", seguramente errata por 0 < alpha < pi.
+% Cambio respecto al papel: en el manuscrito se escribe "Fijemos 0 < alpha < 1", errata por 0 < alpha < pi.
 Por (2), $P_r(e^{it}) = P_r(e^{-it})$, así que
 \[
 \sup_{\alpha \le |t| \le \pi} |P_r(e^{it})| = \max\!\left(\sup_{-\pi \le t \le -\alpha} |P_r(e^{it})|,\; \sup_{\alpha \le t \le \pi} |P_r(e^{it})|\right) = \sup_{\alpha \le t \le \pi} P_r(e^{it}).
@@ -136,10 +141,16 @@ Por (3), este supremo se alcanza en $t = \alpha$, luego
 
 \begin{observacion}{$(P_r)_{0 < r < 1}$ es un núcleo de sumabilidad}{obs_poisson_sumabilidad}
 Por la \cref{prop:prop_3_1_poisson} (propiedades (2), (4) y (5)), la familia $(P_r)_{0 < r < 1}$ es un núcleo de sumabilidad en $\mathbb{T}$ (\cref{def:nucleo_sumabilidad}).
+\begin{aclaracion}[Relación con los núcleos de sumabilidad]
+Aquí el parámetro de la \cref{def:nucleo_sumabilidad} es $\varepsilon = 1 - r \to 0^+$ (es decir, $r \to 1^-$). Además, la condición uniforme (5) de la \cref{prop:prop_3_1_poisson} es más fuerte e implica directamente la condición integral (3) de los núcleos de sumabilidad, pues
+\[
+\frac{1}{2\pi}\int_{\alpha < |t| < \pi} |P_r(e^{it})|\,dt \le \sup_{\alpha \le |t| \le \pi} |P_r(e^{it})| \cdot \underbrace{\frac{1}{2\pi}\int_{-\pi}^{\pi} dt}_{1} \xrightarrow[r \to 1^-]{} 0.
+\]
+\end{aclaracion}
 \end{observacion}
 
 \begin{teorema}[n=3.2]{Convergencia de $P[f]$ en $C(\mathbb{T})$ y $L_p(\mathbb{T})$}{thm_3_2_poisson}
-Como corolario de los resultados sobre núcleos de sumabilidad (\cref{thm:thm_1_20,thm:thm_1_24}) y de la \cref{obs:obs_poisson_sumabilidad}:
+Como corolario de los resultados sobre núcleos de sumabilidad (\cref{thm:thm_1_20,thm:thm_1_24,thm:thm_1_28}) y de la \cref{obs:obs_poisson_sumabilidad}:
 \begin{enumerate}
 \item[(1)] Si $f \in C(\mathbb{T})$, entonces $f * P_r \to f$ uniformemente en $\mathbb{T}$ cuando $r \to 1^-$.
 \item[(2)] Si $f \in L_p(\mathbb{T})$ con $1 \le p < \infty$, entonces $f * P_r \to f$ en $L_p(\mathbb{T})$ cuando $r \to 1^-$, es decir,
@@ -163,15 +174,15 @@ Sean $f \in L_1(\mathbb{T})$ y $g \in L_p(\mathbb{T})$, con $1 \le p \le \infty$
 \begin{proof}
 Para $p = 1$, la cota se obtiene directamente aplicando la desigualdad triangular y el teorema de Tonelli (con invariancia por rotaciones en $\mathbb{T}$).
 
-Para $p = \infty$, si $f \in L_1(\mathbb{T})$ y $g \in L_\infty(\mathbb{T})$ (en particular si $g \in C(\mathbb{T})$), para casi todo $w \in \mathbb{T}$ (y todo $w$ si $g \in C(\mathbb{T})$) se tiene
+Para $p = \infty$, si $f \in L_1(\mathbb{T})$ y $g \in L_\infty(\mathbb{T})$ (en particular si $g \in C(\mathbb{T})$), para todo $w \in \mathbb{T}$ fijo se tiene
 \[
 |(f * g)(w)| \le \int_{\mathbb{T}} |f(u)|\,|g(wu^{-1})|\,du \le \|g\|_\infty \int_{\mathbb{T}} |f(u)|\,du = \|f\|_1 \|g\|_\infty,
 \]
-luego $f * g \in L_\infty(\mathbb{T})$ y $\|f * g\|_\infty \le \|f\|_1 \|g\|_\infty$.
+de modo que $f * g \in L_\infty(\mathbb{T})$ y $\|f * g\|_\infty \le \|f\|_1 \|g\|_\infty$.
 
 Supongamos ahora $1 < p < \infty$. Como $L_p(\mathbb{T}) \subseteq L_1(\mathbb{T})$, se tiene $g \in L_1(\mathbb{T})$ y, puesto que $f \in L_1(\mathbb{T})$, la convolución $f * g$ existe y pertenece a $L_1(\mathbb{T})$. Basta comprobar que $\|f * g\|_p = \left(\int_{\mathbb{T}} |(f * g)(w)|^p\,dw\right)^{1/p} < \infty$ y que cumple la cota.
 
-Sea $p'$ el exponente conjugado de $p$ ($\frac{1}{p} + \frac{1}{p'} = 1$). Para $w \in \mathbb{T}$, aplicando la desigualdad de Hölder (\cref{thm:holder}) con $|f(u)| = |f(u)|^{1/p'} |f(u)|^{1/p}$:
+Sea $p'$ el exponente conjugado de $p$ ($\frac{1}{p} + \frac{1}{p'} = 1$). Para casi todo $w \in \mathbb{T}$, aplicando la desigualdad de Hölder (\cref{thm:holder}) con $|f(u)| = |f(u)|^{1/p'} |f(u)|^{1/p}$:
 \begin{align*}
 \left|\int_{\mathbb{T}} f(u)g(wu^{-1})\,du\right|^p &\le \left(\int_{\mathbb{T}} |f(u)|\,|g(wu^{-1})|\,du\right)^p \\
 &= \left(\int_{\mathbb{T}} \big(|g(wu^{-1})|\,|f(u)|^{1/p}\big)\,|f(u)|^{1/p'}\,du\right)^p \\
@@ -188,6 +199,12 @@ Por invariancia de la integral en $\mathbb{T}$ por rotaciones, para cada $u \in 
 \|f * g\|_p^p \le \|f\|_1^{p/p'} \|g\|_p^p \int_{\mathbb{T}} |f(u)|\,du = \|f\|_1^{p/p'} \|g\|_p^p \|f\|_1 = \|f\|_1^{p\left(\frac{1}{p'} + \frac{1}{p}\right)} \|g\|_p^p = \|f\|_1^p \|g\|_p^p.
 \]
 Tomando raíces $p$-ésimas, $\|f * g\|_p \le \|f\|_1 \|g\|_p$.
+\begin{aclaracion}[Detalles de medida para $p = \infty$ y $1 < p < \infty$]
+\begin{itemize}
+    \item En el caso $p = \infty$, fijado cualquier $w \in \mathbb{T}$, la aplicación $u \mapsto wu^{-1}$ preserva los conjuntos nulos en $\mathbb{T}$, así que $|g(wu^{-1})| \le \|g\|_\infty$ para casi todo $u \in \mathbb{T}$. Esto hace que la cota $|(f * g)(w)| \le \|f\|_1\|g\|_\infty$ sea válida para \emph{todo} $w \in \mathbb{T}$ (no solo c.p.p.), justificando su uso puntual en el \cref{thm:thm_3_6_poisson_hp}.
+    \item En el caso $1 < p < \infty$, antes de aplicar Hölder hay que asegurar que $u \mapsto |g(wu^{-1})|\,|f(u)|^{1/p}$ pertenece a $L_p(\mathbb{T})$: tomando representantes de Borel de $f$ y $g$ (como en la \cref{prop:prop_1_5}), Tonelli da $\int_{\mathbb{T}}\int_{\mathbb{T}} |g(wu^{-1})|^p|f(u)|\,du\,dw = \|f\|_1\|g\|_p^p < \infty$, de modo que la integral interior es finita para \emph{casi todo} $w \in \mathbb{T}$.
+\end{itemize}
+\end{aclaracion}
 \end{proof}
 
 \begin{corolario}[n=3.4]{Cotas de la integral de Poisson en $C(\mathbb{T})$ y $L_p(\mathbb{T})$}{cor_3_4_cotas_poisson}
@@ -232,8 +249,9 @@ de modo que $P[f]: \mathbb{D} \to \mathbb{C}$ es holomorfa (analítica) en $\mat
 \begin{definicion}{Espacio de Hardy en $\mathbb{T}$}{def_espacio_hardy_t}
 Para $1 \le p \le \infty$ se define
 \[
-H_p(\mathbb{T}) = \{f \in L_p(\mathbb{T}) : \hat{f}(n) = 0,\ \text{para } n < 0\}.
+H_p(\mathbb{T}) = \{f \in L_p(\mathbb{T}) : \hat{f}(n) = 0,\ \text{para } n < 0\}
 \]
+(con la norma heredada $\|f\|_{H_p(\mathbb{T})} = \|f\|_p$).
 \end{definicion}
 
 \begin{observacion}{Holomorfía y coeficientes de Taylor de $P[f]$}{obs_taylor_pf}
@@ -307,9 +325,9 @@ Si $f \in H_p(\mathbb{T})$ (con $1 \le p \le \infty$), entonces $P[f] \in H_p(\m
 \begin{proof}
 Que $P[f]$ es holomorfa en $\mathbb{D}$ ya lo sabemos por la \cref{obs:obs_taylor_pf}.
 
-\textit{Caso $p = \infty$.} Sea $f \in H_\infty(\mathbb{T})$. Para $z = rw \in \mathbb{D}^\times$ ($0 < r < 1$, $w \in \mathbb{T}$), tenemos $P[f](z) = (f * P_r)(w)$ (\cref{obs:obs_poisson_convolucion}). Por las \cref{prop:prop_3_3_young,prop:prop_3_1_poisson}, $\|f * P_r\|_\infty \le \|f\|_\infty \|P_r\|_1 = \|f\|_\infty$, luego
+\textit{Caso $p = \infty$.} Sea $f \in H_\infty(\mathbb{T})$. Para $z = rw \in \mathbb{D}^\times$ ($0 < r < 1$, $w \in \mathbb{T}$), tenemos $P[f](z) = (f * P_r)(w)$ (\cref{obs:obs_poisson_convolucion}). Por la cota puntual de la prueba de la \cref{prop:prop_3_3_young} (para $p = \infty$, intercambiando los papeles de $f$ y $P_r$) y la \cref{prop:prop_3_1_poisson},
 \[
-|P[f](z)| = |(f * P_r)(w)| \le \|f * P_r\|_\infty \le \|f\|_\infty.
+|P[f](z)| = |(f * P_r)(w)| \le \|f\|_\infty \|P_r\|_1 = \|f\|_\infty.
 \]
 Además, en $z = 0$ se tiene $|P[f](0)| = |\hat{f}(0)| \le \|f\|_1 \le \|f\|_\infty$. Tomando el supremo para $z \in \mathbb{D}$, resulta $\|P[f]\|_{H_\infty(\mathbb{D})} = \sup_{z \in \mathbb{D}} |P[f](z)| \le \|f\|_\infty$.
 
@@ -343,8 +361,11 @@ Sea $1 < p < \infty$ y $(f_k)_k \subseteq L_p(\mathbb{T})$. Si existe $C > 0$ ta
 \int_{\mathbb{T}} f_{k_j}(w)g(w)\,dw \xrightarrow[j \to \infty]{} \int_{\mathbb{T}} f(w)g(w)\,dw
 \]
 para toda $g \in L_{p'}(\mathbb{T})$.
+\begin{aclaracion}[Convergencia débil, no en norma]
+La subsucesión $(f_{k_j})_j$ no converge necesariamente en norma $L_p(\mathbb{T})$ ni puntualmente, sino en sentido \textbf{débil} (equivalentemente débil-$*$, al ser $1 < p < \infty$ reflexivo): solo convergen sus integrales contra cualquier función prueba $g \in L_{p'}(\mathbb{T})$. Esto es precisamente todo lo que hace falta en el \cref{thm:thm_3_8_sobreyectividad_hp}, donde para recuperar cada coeficiente de Fourier $\hat{f}(n)$ basta elegir $g(w) = w^{-n} \in L_{p'}(\mathbb{T})$.
+\end{aclaracion}
 \end{teorema}
-% REVISAR: en la diapositiva aparece «\|f_k\| \le C para todo n \in \mathbb{N}»; se ha corregido n por k.
+% Cambio respecto a la diapositiva: en la diapositiva aparece «\|f_k\| \le C para todo n \in \mathbb{N}»; se ha corregido n por k.
 
 \begin{teorema}[n=3.8]{Sobreyectividad de $P: H_p(\mathbb{T}) \to H_p(\mathbb{D})$ ($1<p<\infty$)}{thm_3_8_sobreyectividad_hp}
 Dada $g \in H_p(\mathbb{D})$ (con $1 < p < \infty$), existe $f \in H_p(\mathbb{T})$ de modo que $P[f] = g$.

@@ -231,6 +231,11 @@ def a_html(tex, nombre_ref, por_clase):
         tex = reemplazar_comando(tex, cmd, lambda *_: "")
     tex = re.sub(r"\\begin\{(itemize|description)\}", "<ul>", tex)
     tex = re.sub(r"\\end\{(itemize|description)\}", "</li></ul>", tex)
+    tex = re.sub(r"\\begin\{aclaracion\}\[([^\]]*)\]",
+                 r"<div class='aclaracion'><span class='aclaracion-titulo'>\1.</span> ", tex)
+    tex = tex.replace("\\begin{aclaracion}",
+                      "<div class='aclaracion'><span class='aclaracion-titulo'>Aclaración de rigor.</span> ")
+    tex = tex.replace("\\end{aclaracion}", "</div>")
     tex = tex.replace("\\begin{enumerate}", "<ol>").replace("\\end{enumerate}", "</li></ol>")
     tex = re.sub(r"\\item\s*\[([^\]]*)\]", r"</li><li class='etq'><b>\1</b> ", tex)
     tex = re.sub(r"\\item\b", "</li><li>", tex)

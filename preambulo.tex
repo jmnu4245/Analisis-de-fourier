@@ -200,6 +200,21 @@
     colbacktitle=teal!15!white
 }{ej}
 
+% --- Aclaraciones de rigor (añadidas aparte de los apuntes originales de clase) ---
+\definecolor{rigorcolor}{RGB}{32,112,72}
+\newtcolorbox{aclaracion}[1][Aclaración de rigor]{
+    enhanced,
+    colback=rigorcolor!5!white,
+    colframe=rigorcolor!80!black,
+    boxrule=0.4pt,
+    leftrule=3pt,
+    arc=2pt,
+    top=4pt, bottom=4pt, left=8pt, right=8pt,
+    before skip=6pt, after skip=6pt,
+    fontupper=\small\color{black!85},
+    before upper={\textbf{\textcolor{rigorcolor!90!black}{#1.}}\enspace},
+}
+
 % --- Referencias (deben cargarse al final) ---
 \usepackage{hyperref}
 \usepackage[capitalise, spanish]{cleveref}

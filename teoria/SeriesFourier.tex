@@ -62,7 +62,7 @@ Dada $f: \mathbb{R} \to \mathbb{C}$ $2\pi$-periódica, se definen sus coeficient
 \end{definicion}
 
 \begin{nota}{Integración en un periodo}{int_per}
-Si $g: \mathbb{R} \to \mathbb{C}$ es $T$-periódica, entonces $\int_{-T/2}^{T/2} g(x) dx = \int_0^T g(x) dx$ (Para la demostración basta con hacer cambio de variable). En la definición de los coeficientes de Fourier se puede tomar $\int_0^{2\pi}$ o $\int_I$, con $I$ de longitud $2\pi$.
+Si $g: \mathbb{R} \to \mathbb{C}$ es $T$-periódica (e integrable en un periodo), entonces $\int_{-T/2}^{T/2} g(x) dx = \int_0^T g(x) dx$ (Para la demostración basta con hacer cambio de variable). En la definición de los coeficientes de Fourier se puede tomar $\int_0^{2\pi}$ o $\int_I$, con $I$ de longitud $2\pi$.
 \end{nota}
 
 \begin{definicion}{Serie de Fourier}{serie_fourier}
@@ -94,7 +94,7 @@ Entonces la serie se desarrolla como:
     &= \frac{a_0}{2} + \sum_{n=1}^{\infty} \frac{a_n - b_n i}{2} e^{int} + \sum_{n=1}^{\infty} \frac{a_n + b_n i}{2} e^{-int}
 \end{align*}
 
-Para el último sumatorio, aplicando el cambio de variable $-n=k$, se obtiene $\sum_{-\infty}^{-1} \frac{a_{-k} + b_{-k}i}{2} e^{ikt}$.
+Para el último sumatorio, aplicando el cambio de variable $-n=k$, se obtiene $\sum_{k=-\infty}^{-1} \frac{a_{-k} + b_{-k}i}{2} e^{ikt}$.
 
 \begin{nota}{Notación}{notacion_coeficientes}
 Se definen los coeficientes complejos de la siguiente manera:
@@ -126,7 +126,7 @@ Desarrollando la expresión para cada rango de $n$:
     \end{align*}
     \item Para $n \le -1$:
     \begin{equation*}
-        \hat{f}(n) = \frac{1}{2}(a_{-n} + i b_{-n}) = \frac{1}{2\pi} \int_{-\pi}^{\pi} f(t) (\cos(nt) + i \sin(nt)) dt = \frac{1}{2\pi} \int_{-\pi}^{\pi} f(t) e^{-int} dt
+        \hat{f}(n) = \frac{1}{2}(a_{-n} + i b_{-n}) = \frac{1}{2\pi} \int_{-\pi}^{\pi} f(t) (\cos((-n)t) + i \sin((-n)t)) dt = \frac{1}{2\pi} \int_{-\pi}^{\pi} f(t) (\cos(nt) - i \sin(nt)) dt = \frac{1}{2\pi} \int_{-\pi}^{\pi} f(t) e^{-int} dt
     \end{equation*}
 \end{itemize}
 
@@ -191,6 +191,12 @@ Inversamente, si $g:\mathbb{R} \to \mathbb{C}$ es $2\pi$-periódica, se puede de
 Además, $f$ es continua si y solo si $g$ es continua. De igual forma, $f$ es medible si y solo si $g$ es medible.
 
 A partir de aquí, utilizaremos la notación $f(z) = f(e^{it}) = f(t)$ indistintamente para $z \in \mathbb{T}$, $t \in [-\pi,\pi[$.
+
+\begin{aclaracion}[Dos funciones distintas bajo la misma letra]
+En rigor, $f_{\mathbb{T}} : \mathbb{T} \to \mathbb{C}$ (definida sobre la circunferencia unidad) y $f_{\mathbb{R}} = f_{\mathbb{T}} \circ \Phi : \mathbb{R} \to \mathbb{C}$ ($2\pi$-periódica, con $\Phi(t) = e^{it}$) son \textbf{funciones formalmente distintas}, porque tienen dominios distintos. La $2\pi$-periodicidad hace que la correspondencia $f_{\mathbb{T}} \leftrightarrow f_{\mathbb{R}}$ sea una biyección bien definida ($e^{it_1} = e^{it_2} \Rightarrow t_1 - t_2 \in 2\pi\mathbb{Z} \Rightarrow f_{\mathbb{R}}(t_1) = f_{\mathbb{R}}(t_2)$) que preserva continuidad, medibilidad y normas.
+
+Por tanto, escribir $f(z) = f(e^{it}) = f(t)$ es un \textbf{abuso de notación}: el tipo de argumento (un complejo $z \in \mathbb{T}$ frente a un ángulo real $t \in \mathbb{R}$) indica cuál de las dos funciones se está usando. De hecho, literalmente no pueden coincidir: en el punto $1 \in \mathbb{R} \cap \mathbb{T}$ se tiene $f_{\mathbb{T}}(1) = f_{\mathbb{R}}(0)$, mientras que $f_{\mathbb{R}}(1) = f_{\mathbb{T}}(e^i)$.
+\end{aclaracion}
 \end{nota}
 
 \begin{definicion}{El espacio $C(\mathbb{T})$}{espacio_ct}
@@ -206,7 +212,7 @@ Además, dotado de la norma del supremo $\|f\|_\infty = \sup_{z \in \mathbb{T}} 
 \begin{definicion}{Polinomio trigonométrico}{pol_trig}
 Un polinomio trigonométrico es una función de la forma:
 \begin{equation*}
-    f(t) = \sum_{n=M}^N c_n e^{int} = \frac{a_0}{2} + \sum_{n=1}^{\max(N,M)} (a_n \cos(nt) + b_n \sin(nt))
+    f(t) = \sum_{n=M}^N c_n e^{int} = \frac{a_0}{2} + \sum_{n=1}^{\max(|M|,|N|)} (a_n \cos(nt) + b_n \sin(nt))
 \end{equation*}
 Denotamos al conjunto de polinomios trigonométricos como $\mathcal{P}(\mathbb{T})$.
 \end{definicion}
@@ -220,21 +226,22 @@ Supongamos un espacio topológico $X$, con $A, B \subseteq X$.
     \item Si $A$ es denso en $C$ y $A \subseteq B \subseteq C \implies B$ es denso en $C$.
 \end{itemize}
 
-Si $C(K) = \{f: K \to \mathbb{C} \mid \text{continua}\}$, un subconjunto $A \subseteq C(K)$ cumple:
+Si $C(K) = \{f: K \to \mathbb{C} \mid \text{continua}\}$ (con $K$ compacto), un subconjunto $A \subseteq C(K)$ que sea espacio vectorial (cerrado por sumas y producto por escalares complejos) y cumpla:
 \begin{enumerate}
     \item $f_1, f_2 \in A \implies f_1 + f_2 \in A$
     \item $f_1, f_2 \in A \implies f_1 \cdot f_2 \in A$
 \end{enumerate}
-Entonces $A$ forma una \textbf{subálgebra}. Si además se cumple que:
+forma una \textbf{subálgebra}. Si además cumple:
 \begin{enumerate}
     \setcounter{enumi}{2}
-    \item $f \in A \implies \bar{f} \in A$
+    \item $f \in A \implies \bar{f} \in A$ (autoadjunta),
+    \item $A$ separa puntos de $K$ (si $x \ne y$ existe $f \in A$ con $f(x) \ne f(y)$) y no se anula simultáneamente en ningún punto (p.\ ej., contiene las constantes),
 \end{enumerate}
-Entonces $A$ es denso en $C(K)$.
+entonces $A$ es denso en $C(K)$.
 \end{observacion}
 
 \begin{nota}{Stone--Weierstraß y el caso clásico}{nota_stone_weierstrass}
-En los apuntes del 18/09 el resultado anterior aparece con nombre: es el \textbf{Teorema de Stone--Weierstraß} (en AF\_1: \emph{sea $K$ compacto; toda subálgebra autoadjunta de $C(K)$ es densa en $C(K)$}). La hipótesis de que $K$ sea compacto no aparece escrita en los apuntes pero es necesaria.
+En los apuntes del 18/09 el resultado anterior aparece con nombre: es el \textbf{Teorema de Stone--Weierstraß} (en AF\_1: \emph{sea $K$ compacto; toda subálgebra autoadjunta de $C(K)$ es densa en $C(K)$}). Las hipótesis de compacidad de $K$, cierre por escalares, separación de puntos y no anulación simultánea no aparecen escritas en los apuntes pero son necesarias.
 
 Como ejemplo clásico se recordó en clase el caso real: $C([a,b]) = \{f : [a,b] \to \mathbb{R} \text{ continua}\}$ con la norma $\|f\| = \sup_{x \in [a,b]} |f(x)|$ y $\mathcal{P}(\mathbb{R}) = \{\text{polinomios con coeficientes reales}\}$; los polinomios son densos en $C([a,b])$ (Teorema de Weierstraß).
 
@@ -251,9 +258,10 @@ Si $f, g$ son polinomios trigonométricos:
 \end{align*}
 Se cumplen de manera directa las siguientes propiedades:
 \begin{enumerate}
-    \item $f + g \in \mathcal{P}(\mathbb{T})$
+    \item $f + g \in \mathcal{P}(\mathbb{T})$ (y $\lambda f \in \mathcal{P}(\mathbb{T})$ para todo $\lambda \in \mathbb{C}$)
     \item $f \cdot g \in \mathcal{P}(\mathbb{T})$
     \item $\bar{f} = \sum_{n=-N_1}^{N_1} \overline{c_n e^{int}} = \sum_{n=-N_1}^{N_1} \overline{c_n} \cdot e^{-int} \in \mathcal{P}(\mathbb{T})$
+    \item $1 = e^{i\cdot 0\cdot t} \in \mathcal{P}(\mathbb{T})$ (contiene las constantes) y $t \mapsto e^{it}$ pertenece a $\mathcal{P}(\mathbb{T})$, por lo que separa puntos de $\mathbb{T}$.
 \end{enumerate}
 Por tanto, $\mathcal{P}(\mathbb{T})$ es denso en $C(\mathbb{T})$.
 \end{proposicion}
@@ -277,9 +285,9 @@ Para $1 \le p < \infty$, decimos que una función $2\pi$-periódica $f:\mathbb{R
 \begin{equation*}
     f \in L_p(\mathbb{T}) \iff \text{medible Lebesgue y } \underbrace{\left( \frac{1}{2\pi} \int_{-\pi}^{\pi} |f(t)|^p dt \right)^{1/p}}_{\|f\|_p} < \infty
 \end{equation*}
-
-
-
+\begin{aclaracion}[Dos formas equivalentes de ver $L_p(\mathbb{T})$]
+Aunque el símbolo lleva $\mathbb{T}$, en este tema $L_p(\mathbb{T})$ se introduce mediante funciones $2\pi$-periódicas $f_{\mathbb{R}} : \mathbb{R} \to \mathbb{C}$. En otros contextos (por ejemplo, en el Tema 3) se usa la cara equivalente: funciones $f_{\mathbb{T}} : \mathbb{T} \to \mathbb{C}$ sobre la circunferencia unidad, ligadas por $f_{\mathbb{R}}(t) = f_{\mathbb{T}}(e^{it})$ (\cref{not:func_toro}). Ambas descripciones son isométricas y biyectivas, por lo que suelen tratarse como el mismo espacio $L_p(\mathbb{T})$.
+\end{aclaracion}
 \end{definicion}
 
 \begin{nota}{Propiedad en casi todas partes (c.p.p.)}{cpp}
@@ -291,7 +299,7 @@ En la práctica funcional, no distinguimos entre funciones que difieren en un co
 \end{observacion}
 
 \begin{teorema}[sinnum]{Desigualdad de Hölder}{holder}
-Imaginemos dos funciones $f \in L_r(\mathbb{T})$ y $g \in L_{r'}(\mathbb{T})$, donde los exponentes son conjugados (cumplen la relación $\frac{1}{r} + \frac{1}{r'} = 1$). Entonces, su producto $f \cdot g$ siempre será integrable ($L_1$), y su norma quedará acotada por el producto de sus normas respectivas:
+Imaginemos dos funciones $f \in L_r(\mathbb{T})$ y $g \in L_{r'}(\mathbb{T})$, donde los exponentes son conjugados (con $1 < r < \infty$ y $\frac{1}{r} + \frac{1}{r'} = 1$). Entonces, su producto $f \cdot g$ siempre será integrable ($L_1$), y su norma quedará acotada por el producto de sus normas respectivas:
 \begin{equation*}
     \frac{1}{2\pi} \int_{-\pi}^{\pi} |f(t)g(t)| dt \le \left( \frac{1}{2\pi} \int_{-\pi}^{\pi} |f(t)|^r dt \right)^{1/r} \left( \frac{1}{2\pi} \int_{-\pi}^{\pi} |g(t)|^{r'} dt \right)^{1/r'}
 \end{equation*}
@@ -301,7 +309,7 @@ De forma más compacta, esto se escribe como $\|fg\|_1 \le \|f\|_r \cdot \|g\|_{
 \begin{proposicion}[n=1.2]{Inclusión de espacios $L_p$ y densidad}{incl_dens_lp}
 Se cumplen las siguientes propiedades fundamentales para los espacios $L_p(\mathbb{T})$:
 \begin{enumerate}
-    \item \textbf{Inclusión de espacios:} Si un exponente es estrictamente menor que otro ($p < q$), el espacio $L_q$ está totalmente contenido en $L_p$. Es decir, si $\|f\|_q < \infty$, entonces $\|f\|_p < \infty$.
+    \item \textbf{Inclusión de espacios:} Si un exponente es estrictamente menor que otro ($1 \le p < q < \infty$), el espacio $L_q$ está totalmente contenido en $L_p$. Es decir, si $\|f\|_q < \infty$, entonces $\|f\|_p < \infty$.
     
     \item \textbf{Caso del límite infinito:} Si asumimos que la función es continua en el toro ($f \in C(\mathbb{T})$) y por tanto acotada, su norma suprema domina a todas las demás normas $p$:
     \begin{equation*}
@@ -378,9 +386,9 @@ Elevando ambos lados a la potencia $1/p$, llegamos a la acotación directa $\|f\
     \end{tikzpicture}
     \end{center}
 
-    \item \textbf{Caso 2:} Si $f$ es una función simple, es decir, una combinación lineal finita de funciones características de intervalos disjuntos $f = \sum_{j=1}^n c_j \chi_{[a_j, b_j]}$, podemos aplicar el resultado del Caso 1 a cada uno de los términos. Dado $\varepsilon > 0$, construimos para cada $j$ una función continua $g_{\delta,j}$ tal que $\|\chi_{[a_j, b_j]} - g_{\delta,j}\|_1 < \frac{\varepsilon}{n|c_j|}$. Definiendo $g = \sum_{j=1}^n c_j g_{\delta,j}$, la función $g$ será continua y:
+    \item \textbf{Caso 2:} Si $f$ es una función simple, es decir, una combinación lineal finita de funciones características de intervalos disjuntos $f = \sum_{j=1}^n c_j \chi_{[a_j, b_j]}$, podemos aplicar el resultado del Caso 1 a cada uno de los términos. Dado $\varepsilon > 0$, construimos para cada $j$ una función continua $g_{\delta,j}$ tal que $\|\chi_{[a_j, b_j]} - g_{\delta,j}\|_1 < \frac{\varepsilon}{n(|c_j|+1)}$. Definiendo $g = \sum_{j=1}^n c_j g_{\delta,j}$, la función $g$ será continua y:
     \begin{equation*}
-        \|f - g\|_1 = \left\| \sum_{j=1}^n c_j \chi_{[a_j, b_j]} - \sum_{j=1}^n c_j g_{\delta,j} \right\|_1 \le \sum_{j=1}^n |c_j| \left\| \chi_{[a_j, b_j]} - g_{\delta,j} \right\|_1 < \sum_{j=1}^n |c_j| \frac{\varepsilon}{n|c_j|} = \varepsilon
+        \|f - g\|_1 = \left\| \sum_{j=1}^n c_j \chi_{[a_j, b_j]} - \sum_{j=1}^n c_j g_{\delta,j} \right\|_1 \le \sum_{j=1}^n |c_j| \left\| \chi_{[a_j, b_j]} - g_{\delta,j} \right\|_1 < \sum_{j=1}^n |c_j| \frac{\varepsilon}{n(|c_j|+1)} < \varepsilon
     \end{equation*}
 
     \item \textbf{Caso 3:} Si $f \in L_1(\mathbb{T})$ es cualquier función integrable, sabemos (por resultados clásicos de teoría de la medida o de la integral de Riemann) que siempre se puede aproximar por una función simple $s$ tal que $\|f - s\|_1 < \varepsilon/2$. Por el Caso 2, dado que $s$ es una función simple, podemos encontrar una función continua $g$ tal que $\|s - g\|_1 < \varepsilon/2$. Ahora, aplicando la desigualdad triangular:
@@ -389,6 +397,13 @@ Elevando ambos lados a la potencia $1/p$, llegamos a la acotación directa $\|f\
     \end{equation*}
     Con esto demostramos que para cualquier función $f \in L_1$, existe una función continua $g$ que se encuentra a una distancia menor que $\varepsilon$ en la norma $L_1$, lo que concluye la demostración de la densidad.
 \end{itemize}
+\begin{aclaracion}[Detalles técnicos de la aproximación]
+\begin{itemize}
+    \item \textbf{Caso 1:} para que la extensión $2\pi$-periódica de $g_\delta$ pertenezca a $C(\mathbb{T})$ (es decir, cumpla $g_\delta(-\pi) = g_\delta(\pi)$), se toma $[a, b] \subset\, ]-\pi, \pi[$ y $\delta > 0$ suficientemente pequeño para que $[a-\delta, b+\delta] \subset\, ]-\pi, \pi[$. (Si $[a,b]$ incluye $-\pi$ o $\pi$, se puede aproximar antes por $[a+\eta, b-\eta]$ o trabajar en un periodo desplazado.)
+    \item \textbf{Caso 2:} se usa la cota $\frac{\varepsilon}{n(|c_j|+1)}$ en lugar de $\frac{\varepsilon}{n|c_j|}$ para evitar dividir por cero si alguno de los coeficientes $c_j$ es nulo.
+    \item \textbf{Caso 3:} una función simple general es combinación lineal de características de conjuntos medibles arbitrarios; la que se trata en el Caso 2 es en rigor una función \emph{escalonada} (combinación lineal de intervalos), que también es densa en $L_1(\mathbb{T})$.
+\end{itemize}
+\end{aclaracion}
 \end{proof}
 
 \begin{observacion}{Jerarquía de espacios funcionales}{obs_jerarquia_espacios}
@@ -502,6 +517,10 @@ Para toda función integrable $f \in L_1(\mathbb{T})$, definimos el \textbf{coef
     \hat{f}(n) = \frac{1}{2\pi} \int_{-\pi}^{\pi} f(t) e^{-int} dt
 \end{equation*}
 Esta operación está siempre bien definida porque la acotación modular $|f(t)e^{-int}| = |f(t)|$ garantiza que el integrando permanece dentro de las fronteras de $L_1$, produciendo que $\hat{f}(n) \in \mathbb{C}$ exista de manera finita.
+
+\begin{aclaracion}[Independencia del representante en $L_1(\mathbb{T})$]
+Los elementos de $L_1(\mathbb{T})$ son clases de equivalencia de funciones que coinciden casi por todas partes. El coeficiente $\hat{f}(n)$ está bien definido sobre la clase: si $f$ y $g$ coinciden c.p.p., entonces $f(t)e^{-int} = g(t)e^{-int}$ c.p.p., de modo que sus integrales de Lebesgue son idénticas.
+\end{aclaracion}
 
 Con la colección de estos coeficientes generamos la \textbf{Serie de Fourier} asociada a $f$:
 \begin{equation*}
@@ -626,7 +645,7 @@ f(t) \sim \frac{1}{3} + \sum_{n=1}^\infty \frac{4(-1)^n}{n^2 \pi^2} \cos(n \pi t
 
 \begin{observacion}{Convergencia de las sumas parciales $S_n(f)$}{obs_convergencia}
 \begin{enumerate}
-    \item [(1)]$f \in L_1$: ¿$\|f - S_n(f)\|_1 \to 0$? ¿$S_n(f) \to f$ en $L_1$? $\implies$ \textbf{NO} (Kolmogorov dio un ejemplo).
+    \item [(1)]$f \in L_1$: ¿$S_n(f, t) \to f(t)$ puntualmente (o c.p.p.)? $\implies$ \textbf{NO} (Kolmogorov dio un ejemplo cuya serie diverge c.p.p., e incluso en todo punto).
     \item[(2)] $f \in L_1$: ¿$\|f - S_n(f)\|_1 \to 0$? ¿$S_n(f) \to f$ en $L_1$? $\implies$ \textbf{NO} (Shilov dio un ejemplo).
     \item[(3)] $f \in L_2$: ¿$\|f - S_n(f)\|_2 \to 0$? ¿$S_n(f) \to f$ en $L_2$? $\implies$ \textbf{SÍ} (veremos).
     \item[(4)] $f \in C(\mathbb{T})$: ¿$\lim_n \|f - S_n(f)\|_\infty = 0$ (Convergencia uniforme) o al menos $\lim_n |f(t) - S_n(f, t)| = 0, \; \forall t$? $\implies$ \textbf{NO} (ejemplo de Du Bois-Reymond (1876) de una función continua cuya suma parcial no converge en $t = 0$).
@@ -647,7 +666,7 @@ Sea $f \in L_1(\mathbb{T})$. Se cumplen las siguientes propiedades:
 \begin{proof}[Demostración de (1)]
 Aplicando el valor absoluto a la definición del coeficiente de Fourier y usando la desigualdad triangular para integrales:
 \[
-|\hat{f}(n)| = \left| \frac{1}{2\pi} \int_{-\pi}^\pi f(t) e^{-i n t} \, dt \right| \le \frac{1}{2\pi} \int_{-\pi}^\pi |f(t)| \cdot \underbrace{|e^{-i n t}|}_{1} \, dt \le \|f\|_1.
+|\hat{f}(n)| = \left| \frac{1}{2\pi} \int_{-\pi}^\pi f(t) e^{-i n t} \, dt \right| \le \frac{1}{2\pi} \int_{-\pi}^\pi |f(t)| \cdot \underbrace{|e^{-i n t}|}_{1} \, dt = \|f\|_1.
 \]
 \end{proof}
 
@@ -713,43 +732,58 @@ Si $f, g \in L_1$, esta bien definida la convolución \\
 \begin{proof}
 Consideran las func:
 \[
-\varphi: [-\pi, \pi] \times [-\pi, \pi] \longrightarrow \mathbb{C}, \quad (t, s) \longmapsto e^{(t - s)i}
+\varphi: [-\pi, \pi] \times [-\pi, \pi] \longrightarrow \mathbb{T} \subseteq \mathbb{C}, \quad (t, s) \longmapsto e^{(t - s)i}
 \]
 \[
-\psi: [-\pi, \pi] \times [-\pi, \pi] \longrightarrow \mathbb{C}, \quad (t, s) \longmapsto e^{-si}
+\psi: [-\pi, \pi] \times [-\pi, \pi] \longrightarrow \mathbb{T} \subseteq \mathbb{C}, \quad (t, s) \longmapsto e^{si}
 \]
-Para $f, g \in L_1$, identificamos $f(x) = f(e^{i x})$. \\
-$g(t - s) = (g \circ \varphi)(t, s)$ y $f(s) = (f \circ \psi)(t, s)$ medibles porque composición de integrable con continua. \\
+Para $f, g \in L_1$, identificamos $f(x) = f(e^{i x})$ (según la \cref{not:func_toro}). \\
+$g(t - s) = (g \circ \varphi)(t, s)$ y $f(s) = (f \circ \psi)(t, s)$ medibles porque composición de integrable con continua.
+\begin{aclaracion}[Sobre la identificación $f(x) = f(e^{ix})$ en las composiciones]
+Aquí conviven las dos caras equivalentes de $L_1(\mathbb{T})$ (\cref{def:espacio_lp,not:func_toro}): la cara periódica $f_{\mathbb{R}}, g_{\mathbb{R}} : \mathbb{R} \to \mathbb{C}$ (en la que está escrita la integral $f_{\mathbb{R}}(s)\,g_{\mathbb{R}}(t-s)$) y la cara sobre el toro $f_{\mathbb{T}}, g_{\mathbb{T}} : \mathbb{T} \to \mathbb{C}$, ligadas por $f_{\mathbb{T}}(e^{ix}) = f_{\mathbb{R}}(x)$ y $g_{\mathbb{T}}(e^{ix}) = g_{\mathbb{R}}(x)$.
+
+Como $\varphi, \psi : [-\pi, \pi]^2 \to \mathbb{T} \subseteq \mathbb{C}$ toman valores en $\mathbb{T}$ (no en $\mathbb{R}$), las composiciones que tienen sentido literal son las de la cara en el toro:
+\[
+(g_{\mathbb{T}} \circ \varphi)(t, s) = g_{\mathbb{T}}\big(e^{i(t-s)}\big) = g_{\mathbb{R}}(t-s), \qquad (f_{\mathbb{T}} \circ \psi)(t, s) = f_{\mathbb{T}}\big(e^{is}\big) = f_{\mathbb{R}}(s).
+\]
+Pasar por $\mathbb{T}$ tiene además una ventaja práctica: para $t, s \in [-\pi, \pi]$, la diferencia $t - s$ cae en $[-2\pi, 2\pi]$ (fuera de $[-\pi, \pi]$), y enviar $(t, s) \mapsto e^{i(t-s)} \in \mathbb{T}$ envuelve automáticamente la diferencia módulo $2\pi$ respetando la periodicidad de $g$.
+\end{aclaracion}
+\begin{aclaracion}[Medibilidad de la composición e independencia del representante]
+En rigor, componer una función Lebesgue-medible con una continua \emph{no} siempre da una función Lebesgue-medible (solo si se compone en el otro orden: continua $\circ$ medible). Para justificar que $(t, s) \mapsto f(s)g(t-s)$ es medible en $[-\pi, \pi]^2$, basta elegir \textbf{representantes de Borel} de $f_{\mathbb{T}}$ y $g_{\mathbb{T}}$ en $\mathbb{T}$ (equivalentemente, de $f_{\mathbb{R}}$ y $g_{\mathbb{R}}$ en $\mathbb{R}$): toda función Lebesgue-medible coincide c.p.p. con una función Borel-medible, y la composición de una Borel-medible con una continua sí es Borel-medible (y por tanto Lebesgue-medible). También sirve observar que $(t, s) \mapsto (t-s, s)$ es un difeomorfismo $C^1$ con jacobiano $1$, que preserva la medibilidad Lebesgue y los conjuntos nulos.
+
+Por la misma razón, la convolución en $L_1(\mathbb{T})$ \textbf{no depende de los representantes c.p.p.} elegidos: si $f_1 = f_2$ y $g_1 = g_2$ c.p.p., el producto $f_1(s)g_1(t-s)$ coincide con $f_2(s)g_2(t-s)$ c.p.p. en $[-\pi, \pi]^2$ (por Tonelli), y por tanto sus integrales en $s$ coinciden para casi todo $t$.
+\end{aclaracion}
 Defino $F: [-\pi, \pi] \times [-\pi, \pi] \longrightarrow \mathbb{C}$ dada por $(t, s) \longmapsto F(t, s) = f(s) g(t - s)$ medible.
 
 Quiero aplicar Tonelli. \\
-Antes observamos que para cada $t$ fijo:
+Antes observamos que para cada $s$ fijo (y análogamente integrando en $s$ con $t$ fijo):
 \[
-\frac{1}{2\pi} \int_{-\pi}^\pi |g(t - s)| \, ds \underset{u = t - s}{=} \frac{1}{2\pi} \int_{-\pi - t}^{\pi - t} |g(u)| \, du = \frac{1}{2\pi} \int_{-\pi}^\pi |g(u)| \, du = \|g\|_1,
+\frac{1}{2\pi} \int_{-\pi}^\pi |g(t - s)| \, dt \underset{u = t - s}{=} \frac{1}{2\pi} \int_{-\pi - s}^{\pi - s} |g(u)| \, du = \frac{1}{2\pi} \int_{-\pi}^\pi |g(u)| \, du = \|g\|_1,
 \]
-ya que si $g$ es $2\pi$-periódica y $I_1, I_2$ intervalos long $2\pi \implies \int_{I_1} g(u) \, du = \int_{I_2} g(u) \, du$.
+ya que si $g$ es $2\pi$-periódica e $I_1, I_2$ son intervalos de longitud $2\pi \implies \int_{I_1} g(u) \, du = \int_{I_2} g(u) \, du$.
 
 Integral doble:
 \[
-\int_{-\pi}^\pi \left( \int_{-\pi}^\pi |F(t, s)| \, dt \right) ds = \int_{-\pi}^\pi |f(s)| \left( \int_{-\pi}^\pi |g(t - s)| \, dt \right) ds = \int_{-\pi}^\pi |f(s)| \int_{-\pi}^\pi |g(u)| \, du < \infty 
+\int_{-\pi}^\pi \left( \int_{-\pi}^\pi |F(t, s)| \, dt \right) ds = \int_{-\pi}^\pi |f(s)| \left( \int_{-\pi}^\pi |g(t - s)| \, dt \right) ds = \int_{-\pi}^\pi |f(s)| \left( \int_{-\pi}^\pi |g(u)| \, du \right) ds = \left(\int_{-\pi}^\pi |f(s)| \, ds\right)\left(\int_{-\pi}^\pi |g(u)| \, du\right) < \infty
 \]
-($f \in L_1 \quad, g \in L_1$). 
+($f \in L_1, \, g \in L_1$).
 
 
 Por Tonelli: $F$ integrable Lebesgue. \\
 Fubini: Para casi todo $t \in [-\pi, \pi]$
 \begin{itemize}
-    \item $s \longmapsto F(t, s)$ integrable Lebesgue y $\hat{h}(t) = \int_{-\pi}^\pi F(t, s) \, ds$ es integrable Lebesgue.
+    \item $s \longmapsto F(t, s)$ integrable Lebesgue y $\tilde{h}(t) = \int_{-\pi}^\pi F(t, s) \, ds$ es integrable Lebesgue.
 \end{itemize}
-Entonces $h(t) = \frac{1}{2\pi} \int_{-\pi}^\pi f(s) g(t - s) \, ds$ int Leb.
+Entonces $h(t) = \frac{1}{2\pi} \int_{-\pi}^\pi f(s) g(t - s) \, ds$ es integrable Lebesgue y $2\pi$-periódica (luego $h \in L_1(\mathbb{T})$).
 
-Además:
+Además (intercambiando el orden de integración por Tonelli, pues el integrando es no negativo):
 \[
 \|h\|_1 = \frac{1}{2\pi} \int_{-\pi}^\pi |h(t)| \, dt = \frac{1}{2\pi} \int_{-\pi}^\pi \left| \frac{1}{2\pi} \int_{-\pi}^\pi f(s) g(t - s) \, ds \right| dt \le \frac{1}{2\pi} \cdot \frac{1}{2\pi} \int_{-\pi}^\pi \int_{-\pi}^\pi |f(s)| \cdot |g(t - s)| \, ds \, dt
 \]
 \[
 = \frac{1}{2\pi} \cdot \frac{1}{2\pi} \int_{-\pi}^\pi \int_{-\pi}^\pi |f(s)| \cdot |g(t - s)| \, dt \, ds = \|f\|_1 \|g\|_1.
 \]
+% Cambio respecto al papel: allí ψ(t,s)=e^{-si} (corregido a e^{si}), faltaba ds en la integral doble, los límites del cambio u=t-s estaban invertidos y se usaba \hat{h}(t) (cambiado a \tilde{h}(t)).
 \end{proof}
 
 \textbf{30/09/2026}
@@ -828,7 +862,7 @@ Para $n \in \mathbb{Z}$, por definición de los coeficientes de Fourier:
 \widehat{(f * g)}(n) &= \frac{1}{2\pi} \int_{-\pi}^\pi (f * g)(t) e^{-int} \, dt \\
 &= \frac{1}{2\pi} \int_{-\pi}^\pi \left[ \frac{1}{2\pi} \int_{-\pi}^\pi f(s) g(t - s) \, ds \right] e^{-int} \, dt.
 \end{align*}
-Puesto que $e^{-int} = e^{-ins} e^{-in(t - s)}$ no depende de $s$ de forma directa respecto a la medida completa, por el teorema de Fubini se intercambia el orden de integración:
+Tomando representantes de Borel de $f$ y $g$ (como en la \cref{prop:prop_1_5}), la función $(t, s) \mapsto f(s)g(t-s)e^{-int}$ es medible y su módulo $|f(s)|\,|g(t-s)|$ tiene integral doble $(2\pi)^2\|f\|_1\|g\|_1 < \infty$ por Tonelli; luego podemos aplicar el teorema de Fubini y usar $e^{-int} = e^{-ins}e^{-in(t-s)}$:
 \begin{align*}
 \widehat{(f * g)}(n) &= \frac{1}{2\pi} \int_{-\pi}^\pi \frac{1}{2\pi} \left[ \int_{-\pi}^\pi f(s) e^{-ins} g(t - s) e^{-in(t - s)} \, dt \right] ds \\
 &= \left(\frac{1}{2\pi}\right)^2 \int_{-\pi}^\pi f(s) e^{-ins} \left[ \int_{-\pi}^\pi g(t - s) e^{-in(t - s)} \, dt \right] ds.
@@ -875,7 +909,7 @@ S_N(f, t) = \frac{1}{2\pi} \int_{-\pi}^\pi f(s) D_N(t - s) \, ds = (f * D_N)(t).
 \]
 
 \begin{nota}{Notación asintótica}{notacion_asintotica}
-Si $(a_n)_n, (b_n)_n \subseteq \mathbb{C}$, se define:
+Si $(a_n)_n, (b_n)_n \subseteq \mathbb{C}$ (en rigor, sucesiones de reales positivos, a partir de algún $n_0$, p.\ ej.\ $N \ge 2$ cuando interviene $\log N$), se define:
 \[
 (a_n) \sim (b_n) \iff \exists A, B > 0 \text{ tales que } A a_n \le b_n \le B a_n.
 \]
@@ -1033,10 +1067,10 @@ Para estudiar la convergencia, observamos la relación entre la integral y la su
 $$\int_1^M \frac{1}{x} dx = \sum_{k=1}^{M-1} \int_k^{k+1} \frac{1}{x} dx \le \sum_{k=1}^{M-1} \int_k^{k+1} \frac{1}{k} dx = \sum_{k=1}^{M-1} \frac{1}{k} \le \sum_{k=1}^M \frac{1}{k}$$
 
 Sabemos que $\int_1^M \frac{1}{x} dx = \log(M)$, ya que para $k \le x \le k+1$, se tiene $\frac{1}{k} \ge \frac{1}{x} \ge \frac{1}{k+1}$. Queremos ver que $\sum_{k=1}^M \frac{1}{k} \sim \log M$.
-Por otro lado:
+Por otro lado (para $M \ge 2$):
 
 
-$$\log(M) = \int_1^M \frac{1}{x} dx \ge \frac{1}{2} \sum_{k=1}^{M-1} \frac{1}{k} = \frac{1}{2} \left( \sum_{k=1}^M \frac{1}{k} - \frac{1}{M} \right) \le \frac{1}{2} \left( \sum_{k=1}^M \frac{1}{k} - \frac{1}{2} \sum_{k=1}^M \frac{1}{k} \right)$$
+$$\log(M) = \int_1^M \frac{1}{x} dx \ge \frac{1}{2} \sum_{k=1}^{M-1} \frac{1}{k} = \frac{1}{2} \left( \sum_{k=1}^M \frac{1}{k} - \frac{1}{M} \right) \ge \frac{1}{2} \left( \sum_{k=1}^M \frac{1}{k} - \frac{1}{2} \sum_{k=1}^M \frac{1}{k} \right)$$
 
 Observemos que:
 
@@ -1044,9 +1078,9 @@ Observemos que:
 $$\frac{1}{M} \le \sum_{k=1}^{M-1} \frac{1}{k}, \quad \frac{1}{2M} \le \frac{1}{2} \sum_{k=1}^{M-1} \frac{1}{k}, \quad \frac{1}{M} \le \frac{1}{2} \sum_{k=1}^{M-1} \frac{1}{k} + \frac{1}{2M} = \frac{1}{2} \sum_{k=1}^M \frac{1}{k}$$
 
 
-Luego $A_1 = \frac{1}{4} \sum_{k=1}^M \frac{1}{k}$.
+Luego $\frac{1}{4} \sum_{k=1}^M \frac{1}{k} \le \log(M) \le \sum_{k=1}^M \frac{1}{k}$ (para $M \ge 2$).
 
-Aplicando esto para $M=2N$, se concluye finalmente, por el comportamiento de la serie armónica, que:
+Aplicando esto para $M=2N$, se concluye finalmente, por el comportamiento de la serie armónica, que (para $N \ge 2$, pues $\log 1 = 0$):
 
 
 $$\sum_{k=1}^{2N} \frac{1}{k} \sim \log(2N) = \log 2 + \log N \sim \log N$$
@@ -1055,6 +1089,8 @@ Concluimos que:
 
 
 $$\Vert{}D_N\Vert{}_1 \sim \log N$$
+
+% Cambio respecto al papel: en el Paso 4 ponía \le en lugar de \ge (corregido para M \ge 2); la equivalencia asintótica se entiende para N \ge 2 (pues \log 1 = 0).
 
 \medskip
 \textbf{Demostración de (6):}
@@ -1098,7 +1134,7 @@ En efecto, si $f_j \xrightarrow{\Vert{}\cdot\Vert{}_\infty} f \implies \hat{f}_j
 \item[(c)] Para $f \in C(\mathbb{T})$, $\exists C_f > 0$ t.q $\vert{}T_n(f)\vert{} < C_f \quad \forall n$. Suponemos que $(S_n(f,0))_n$ es convergente, lo que implica que está acotada, por tanto $\vert{}S_n(f,0)\vert{} < C_f \quad \forall n$.
 \end{enumerate}
 
-Por el Teorema de Banach-Steinhaus, $\exists C > 0$ t.q. $\Vert{}T_n\Vert{} \le C \quad \forall n$, $\forall f \in C(\mathbb{T})$ con $\Vert{}f\Vert{}_\infty \le 1$. Vamos a ver que:
+Por el Teorema de Banach-Steinhaus, $\exists C > 0$ t.q. $\Vert{}T_n\Vert{} \le C \quad \forall n$ (es decir, $\vert{}T_n(f)\vert{} \le C$ para todo $n$ y toda $f \in C(\mathbb{T})$ con $\Vert{}f\Vert{}_\infty \le 1$). Vamos a ver que:
 
 
 $$\forall N \in \mathbb{N}, \exists n \in \mathbb{N}, \exists f \in C(\mathbb{T}), \Vert{}f\Vert{}_\infty \le 1 \text{ t.q. } \vert{}S_n(f,0)\vert{} \ge N $$
@@ -1130,7 +1166,7 @@ Ahora tenemos:
 Fijo $k \in \mathbb{N}$:
 
 
-$$\lim_{j\to\infty} \vert{}S_k(g_j, 0)\vert{} = \frac{1}{2\pi} \lim_{j\to\infty} \left\vert{} \int_{-\pi}^\pi h_j(t) dt \right\vert{} = \frac{1}{2\pi} \int_{-\pi}^\pi \vert{}D_k(s)\vert{} ds = \Vert{}D_k\Vert{}_1 \ge A \log(k)$$
+$$\lim_{j\to\infty} \vert{}S_k(g_j, 0)\vert{} = \frac{1}{2\pi} \lim_{j\to\infty} \left\vert{} \int_{-\pi}^\pi h_j(t) dt \right\vert{} = \frac{1}{2\pi} \int_{-\pi}^\pi \vert{}D_k(s)\vert{} ds = \Vert{}D_k\Vert{}_1 \ge A \log(k) \quad (\text{para } k \ge 2)$$
 
 Entonces $\exists j_0$ t.q. $\vert{}S_k(g_j, 0)\vert{} \ge \frac{A \log k}{2} \quad \forall j \ge j_0$.
 Dado $N \in \mathbb{N}$:
@@ -1141,6 +1177,14 @@ Dado $N \in \mathbb{N}$:
 \end{itemize}
 Con todo, $\vert{}S_{n_0}(f_N, 0)\vert{} \ge N$.
 
+\begin{aclaracion}[Precisiones sobre Banach--Steinhaus y el TCD]
+\begin{itemize}
+    \item Para aplicar el Principio de Acotación Uniforme es esencial que el dominio $(C(\mathbb{T}), \|\cdot\|_\infty)$ sea un \textbf{espacio de Banach} (completo).
+    \item La conclusión $\|T_n\| \le C$ para todo $n$ significa que $|T_n(f)| \le C$ para todo $n$ y toda $f \in C(\mathbb{T})$ con $\|f\|_\infty \le 1$.
+    \item En la condición (d) basta exigir que $g_j(t) \to g(t)$ fuera de los finitos puntos de salto de $g$ (que son ceros de $D_k$): en esos puntos $D_k(t) = 0$, así que $h_j(t) = g_j(t)D_k(t) = 0 = |D_k(t)|$ para todo $j$, y el TCD se sigue aplicando igual.
+    \item La cota inferior $\|D_k\|_1 \ge A\log k$ se utiliza para $k \ge 2$ (pues $\log 1 = 0$).
+\end{itemize}
+\end{aclaracion}
 \end{proof}
 
 \begin{observacion}{}{obs_banach_steinhaus_l1}
@@ -1198,7 +1242,13 @@ Por tanto, la sucesión de sumas parciales $(S_N(f))_N$ converge uniformemente.
 \end{ejemplo}
 
 \begin{observacion}{}{obs_suma_cuadrados}
-Si $\sum_{n \in \mathbb{Z}} \vert{}\hat{f}(n)\vert{}^2 < \infty \Rightarrow$ la serie $(S_n(f))$ converge uniformemente y $f \in \mathcal{C}(\mathbb{T})$.
+Si $\sum_{n \in \mathbb{Z}} \vert{}\hat{f}(n)\vert{} < \infty \Rightarrow$ la serie $(S_n(f))$ converge uniformemente a una función continua $\tilde{f} \in \mathcal{C}(\mathbb{T})$ (que coincide c.p.p. con $f$).
+
+\begin{aclaracion}[Errata de pizarra: $|\hat{f}(n)|$ frente a $|\hat{f}(n)|^2$]
+En los apuntes originales figuraba un cuadrado ($\sum |\hat{f}(n)|^2 < \infty$), pero con esa hipótesis la afirmación es \textbf{falsa}: toda $f \in L_2(\mathbb{T})$ satisface $\sum |\hat{f}(n)|^2 < \infty$ (desigualdad de Bessel, \cref{cor:cor_1_37}), incluida la función signo (\cref{ej:ejemplo_signo}), que es discontinua y cuya serie no converge uniformemente.
+
+Con la hipótesis correcta $\sum_{n \in \mathbb{Z}} |\hat{f}(n)| < \infty$, el criterio M de Weierstraß garantiza que $(S_n(f))$ converge uniformemente a una función continua $\tilde{f} \in C(\mathbb{T})$. Como entonces los coeficientes de $\tilde{f}$ coinciden con los de $f$ (límite uniforme $\Rightarrow$ límite en $L_1$), por unicidad (\cref{cor:cor_1_27}) se obtiene $f = \tilde{f}$ c.p.p., es decir, $f$ tiene un representante continuo.
+\end{aclaracion}
 \end{observacion}
 
 \begin{lema}[n=1.11]{Lema de Riemann--Lebesgue}{riemann_lebesgue}
@@ -1211,7 +1261,7 @@ $$\lim_{\alpha \to \infty} \int_I f(t) \cos(\alpha t + \beta) dt = 0 \quad \fora
 \end{lema}
 
 \begin{proof}
-\textbf{Caso 1:} $\sup [a,b] \subseteq I$ y $f = \chi_{[a,b]}$.
+\textbf{Caso 1:} Supongamos $[a,b] \subseteq I$ y $f = \chi_{[a,b]}$.
 \begin{align*}
 \int_I f(t) \cos(\alpha t + \beta) dt &= \int_I \chi_{[a,b]}(t) \cos(\alpha t + \beta) dt = \int_a^b \cos(\alpha t + \beta) dt \\
 &= \left[ \frac{\sen(\alpha t + \beta)}{\alpha} \right]_a^b = \frac{\sen(\alpha b + \beta)}{\alpha} - \frac{\sen(\alpha a + \beta)}{\alpha}
@@ -1224,7 +1274,7 @@ $$0 \le \left\vert{} \int_I \chi_{[a,b]}(t) \cos(\alpha t + \beta) dt \right\ver
 \textbf{Caso 2:} $f$ es escalonada.
 Si $f = \sum_{k=1}^N \lambda_k \chi_{[a_k, b_k]}$, el resultado es cierto por linealidad de la integral y el límite.
 
-\textbf{Caso 3:} $f \in L_1(\mathbb{T})$ arbitraria.
+\textbf{Caso 3:} $f \in L_1(I)$ arbitraria.
 Fijamos $\varepsilon > 0$. Existe una función escalonada $\phi$ tal que $\Vert{}f - \phi\Vert{}_1 < \varepsilon/2$, es decir:
 
 
@@ -1283,20 +1333,8 @@ $$\int_\delta^\pi (f(t+s) + f(t-s)) \frac{\sen((n+1/2)s)}{\sen(s/2)} ds = \int_\
 Donde $\varphi(s) = \frac{f(t+s) + f(t-s)}{\sen(s/2)}$. Al ser $\varphi \in L_1([\delta, \pi])$ (como se justifica en la observación posterior), esta integral tiende a 0 por el Lema de Riemann-Lebesgue.
 
 Sabiendo que (*) es cierto, $S_n(f,t)$ convergerá si y solo si la integral sobre $[0, \delta]$ converge.
-
-Estudiamos el comportamiento del límite aislando los valores laterales. Si sumamos y restamos $f(t+)$ y $f(t-)$, el término queda descompuesto en tres integrales. Nos enfocamos en la tercera:
-\begin{align*}
-\int_0^\delta (f(t+) + f(t-)) D_n(s) ds &= (f(t+) + f(t-)) \left( \int_0^\pi D_n(s) ds - \int_\delta^\pi D_n(s) ds \right) \\
-&= (f(t+) + f(t-)) \left( \frac{1}{2} - \frac{1}{\pi} \int_\delta^\pi \frac{\sen((n+1/2)s)}{\sen(s/2)} ds \right)
-\end{align*}
-Aplicando Riemann-Lebesgue a la última integral obtenemos que tiende a 0. Así:
-
-
-$$\lim_{n \to \infty} \frac{1}{2\pi} \int_0^\delta (f(t+s) + f(t-s)) D_n(s) ds = \frac{f(t+) + f(t-)}{2}$$
-
-
-Las dos integrales restantes tienden a 0 asumiendo condiciones de integrabilidad local (ver Test de Dini).
 \end{proof}
+% Cambio respecto al papel: el cálculo auxiliar de la tercera integral asumiendo límites laterales f(t\pm) se ha movido al inicio de la demostración del Test de Dini (Teorema 1.13), con el factor 1/(2\pi) corregido.
 
 \begin{observacion}{}{obs_phi_integrable}
 \begin{itemize}
@@ -1313,10 +1351,10 @@ Sean $f \in L_1(\mathbb{T})$ y $t \in \mathbb{R}$ tales que existen los límites
 $$f(t-) = \lim_{s \to t^-} f(s) \quad \text{y} \quad f(t+) = \lim_{s \to t^+} f(s)$$
 
 
-Si existe un $\delta > 0$ tal que las siguientes integrales son convergentes:
+Si existe un $0 < \delta < \pi$ tal que las siguientes funciones son integrables en el sentido de Lebesgue:
 
 
-$$\int_0^\delta \frac{f(t+s) - f(t+)}{s} ds \quad \text{y} \quad \int_0^\delta \frac{f(t-s) - f(t-)}{s} ds$$
+$$\int_0^\delta \frac{|f(t+s) - f(t+)|}{s}\, ds < \infty \quad \text{y} \quad \int_0^\delta \frac{|f(t-s) - f(t-)|}{s}\, ds < \infty$$
 
 
 Entonces:
@@ -1331,19 +1369,25 @@ $$\exists \lim_{n \to \infty} S_n(f,t) = \frac{f(t+) + f(t-)}{2}$$
 Por el Teorema 1.12, sabemos que $\lim_{n \to \infty} S_n(f,t) = L \iff \lim_{n \to \infty} \frac{1}{2\pi} \int_0^\delta (f(t+s) + f(t-s)) D_n(s) ds = L$.
 Descomponiendo la integral:
 \begin{align*}
-\int_0^\delta (f(t+s) + f(t-s)) D_n(s) ds &= \int_0^\delta (f(t+s) - f(t+)) D_n(s) ds \\
-&\quad + \int_0^\delta (f(t-s) - f(t-)) D_n(s) ds \\
-&\quad + \int_0^\delta (f(t+) + f(t-)) D_n(s) ds
+\frac{1}{2\pi}\int_0^\delta (f(t+s) + f(t-s)) D_n(s) ds &= \frac{1}{2\pi}\int_0^\delta (f(t+s) - f(t+)) D_n(s) ds \\
+&\quad + \frac{1}{2\pi}\int_0^\delta (f(t-s) - f(t-)) D_n(s) ds \\
+&\quad + \frac{1}{2\pi}\int_0^\delta (f(t+) + f(t-)) D_n(s) ds
 \end{align*}
-Reescribiendo la primera de estas tres integrales:
+Reescribiendo la primera de estas tres integrales (salvo el factor $\frac{1}{2\pi}$):
 
 
 $$\int_0^\delta (f(t+s) - f(t+)) D_n(s) ds = \int_0^\delta \underbrace{\left[ \frac{f(t+s) - f(t+)}{s} \right]}_{\mathcal{C}_1} \underbrace{\frac{s}{\sen(s/2)}}_{\mathcal{C}_2} \sen((n+1/2)s) ds$$
 
 
-Dado que $\lim_{s \to 0} \frac{s}{\sen(s/2)} = 2$, la función $\mathcal{C}_2$ es acotada e integrable en $[0, \delta]$. Como por hipótesis $\mathcal{C}_1$ es integrable, el producto $\mathcal{C}_1 \cdot \mathcal{C}_2$ es integrable en $[0, \delta]$.
+Dado que $\lim_{s \to 0} \frac{s}{\sen(s/2)} = 2$, la función $\mathcal{C}_2$ es acotada e integrable en $[0, \delta]$. Como por hipótesis $\mathcal{C}_1 \in L_1([0, \delta])$, el producto $\mathcal{C}_1 \cdot \mathcal{C}_2$ es integrable en $[0, \delta]$.
 Aplicando el Lema de Riemann-Lebesgue, esta integral tiende a 0. Análogamente, la segunda integral tiende a 0.
-Como ya se demostró en el Teorema 1.12, la tercera integral tiende al valor $\frac{f(t+) + f(t-)}{2}$.
+
+Para la tercera integral, usando que $\frac{1}{2\pi}\int_0^\pi D_n(s)\,ds = \frac{1}{2}$ (por paridad y la propiedad (4) de la \cref{prop:prop_dirichlet}):
+\begin{align*}
+\frac{1}{2\pi}\int_0^\delta (f(t+) + f(t-)) D_n(s)\, ds &= (f(t+) + f(t-)) \left( \frac{1}{2\pi}\int_0^\pi D_n(s)\, ds - \frac{1}{2\pi}\int_\delta^\pi D_n(s)\, ds \right) \\
+&= (f(t+) + f(t-)) \left( \frac{1}{2} - \frac{1}{2\pi} \int_\delta^\pi \frac{\sen((n+1/2)s)}{\sen(s/2)}\, ds \right) \xrightarrow[n\to\infty]{} \frac{f(t+) + f(t-)}{2},
+\end{align*}
+ya que la última integral tiende a $0$ por el Lema de Riemann--Lebesgue (\cref{lem:riemann_lebesgue}).
 \end{proof}
 
 \begin{corolario}[n=1.14]{Convergencia puntual con derivadas laterales}{cor_1_14}
@@ -1374,7 +1418,7 @@ De aquí se deduce que:
 $$\left\vert{} \frac{f(t-s) - f(t-)}{s} \right\vert{} \le 1 + \vert{}f'_-(t)\vert{}$$
 
 
-La función integrando es acotada en $[0, \delta]$, y por tanto, integrable. Razonando de forma análoga con $f'_+(t)$, se satisfacen plenamente las condiciones exigidas por el Test de Dini, garantizando la convergencia del desarrollo de Fourier a la semisuma de los límites laterales.
+La función integrando es acotada (y medible) en $(0, \delta]$ (tomando $0 < \delta < \pi$), y por tanto, integrable. Razonando de forma análoga con $f'_+(t)$, se satisfacen plenamente las condiciones exigidas por el Test de Dini, garantizando la convergencia del desarrollo de Fourier a la semisuma de los límites laterales.
 \end{proof}
 
 \begin{corolario}[n=1.15, diapositivas]{Convergencia puntual en un punto de derivabilidad}{cor_1_15}
@@ -1491,7 +1535,7 @@ Los enunciados de este apartado están en AF\_1 (diapositiva 30), sin número ni
 \end{nota}
 
 \begin{proposicion}[sinnum, diapositivas]{Condición de Hölder}{prop_holder_conv}
-Sea $f \in L_1(\mathbb{T})$ tal que existen $\alpha, L > 0$ con $|f(x) - f(y)| \le L|x - y|^\alpha$ para todos $x, y \in [-\pi, \pi]$. Entonces $S_n(f) \to f$ puntualmente.
+Sea $f \in L_1(\mathbb{T})$ tal que existen $\alpha, L > 0$ con $|f(x) - f(y)| \le L|x - y|^\alpha$ para todos $x, y \in [-\pi, \pi]$ (entendiendo $f$ $2\pi$-periódica en $\mathbb{R}$, es decir, la desigualdad vale para $x, y \in \mathbb{R}$, o bien $f(-\pi) = f(\pi)$). Entonces $S_n(f) \to f$ puntualmente.
 \end{proposicion}
 
 \begin{definicion}{Variación acotada}{variacion_acotada}
@@ -1511,6 +1555,9 @@ S_n(f, t) \to \frac{f(t+) + f(t-)}{2}.
 
 \begin{proposicion}[sinnum, diapositivas]{Funciones crecientes y continuas}{prop_creciente_conv}
 Sea $f \in L_1(\mathbb{T})$ creciente y continua en $[a, b] \subseteq [-\pi, \pi]$. Entonces $S_n(f) \to f$ uniformemente en $J$ para todo $J \subseteq [a, b]$.
+\begin{aclaracion}[Sobre el subintervalo $J$]
+Así aparece enunciado en AF\_1, pero en los extremos $a$ y $b$ la función $f$ (o su extensión $2\pi$-periódica) puede tener saltos donde falla la convergencia uniforme (fenómeno de Gibbs). En rigor, la convergencia uniforme se garantiza para todo subintervalo compacto $J \subseteq\, ]a, b[$ contenido en el interior.
+\end{aclaracion}
 % REVISAR: así aparece en AF_1; lo habitual es J compacto contenido en el interior de ]a,b[.
 \end{proposicion}
 
@@ -1693,9 +1740,9 @@ F_N(t) = \frac{1}{N+1}\cdot\frac{1}{\operatorname{sen}(t/2)}\cdot\frac{\left(\op
 \begin{teorema}[n=1.19]{Propiedades analíticas del núcleo de Fejér}{thm_1_19}
 \begin{enumerate}
 \item[(1)] $\displaystyle\frac{1}{2\pi}\int_{-\pi}^{\pi} F_N(t)\,dt = 1$ para todo $N \in \mathbb{N}$.
-\item[(2)] $\displaystyle F_N(t) \le \frac{1}{N+1}\,\frac{1}{(\operatorname{sen}(\delta/2))^2}$ para todo $\delta < |t| \le \pi$.
-\item[(3)] $F_N \xrightarrow{N\to\infty} 0$ uniformemente en $[-\pi,-\delta]\cup[\delta,\pi]$, para todo $\delta$.
-\item[(4)] $\displaystyle\lim_{N}\left( \frac{1}{2\pi}\int_{\delta < |t| < \pi} F_N(t)\,dt \right) = 0$, para todo $\delta$.
+\item[(2)] $\displaystyle F_N(t) \le \frac{1}{N+1}\,\frac{1}{(\operatorname{sen}(\delta/2))^2}$ para todo $\delta < |t| \le \pi$ ($0 < \delta < \pi$).
+\item[(3)] $F_N \xrightarrow{N\to\infty} 0$ uniformemente en $[-\pi,-\delta]\cup[\delta,\pi]$, para todo $0 < \delta < \pi$.
+\item[(4)] $\displaystyle\lim_{N}\left( \frac{1}{2\pi}\int_{\delta < |t| < \pi} F_N(t)\,dt \right) = 0$, para todo $0 < \delta < \pi$.
 \end{enumerate}
 \end{teorema}
 
@@ -1736,7 +1783,7 @@ Las propiedades que se usarán (y que definen el siguiente concepto) son:
 \subsubsection{Núcleos de sumabilidad}
 
 \begin{definicion}{Núcleo de sumabilidad}{nucleo_sumabilidad}
-Una familia de funciones $(K_\varepsilon)_{\varepsilon>0}$ (numerable o no numerable) es un \textbf{núcleo de sumabilidad} sobre $\mathbb{T}$ si:
+Una familia de funciones $(K_\varepsilon)_{\varepsilon>0} \subseteq L_1(\mathbb{T})$ (numerable o no numerable) es un \textbf{núcleo de sumabilidad} sobre $\mathbb{T}$ si:
 \begin{enumerate}
 \item[(1)] $\displaystyle\sup_{\varepsilon>0}\left( \frac{1}{2\pi}\int_{-\pi}^{\pi}|K_\varepsilon(t)|\,dt \right) = \sup_{\varepsilon>0}\|K_\varepsilon\|_1 < \infty$.
 \item[(2)] $\displaystyle\frac{1}{2\pi}\int_{-\pi}^{\pi}K_\varepsilon(t)\,dt = 1$ para todo $\varepsilon > 0$.
@@ -1795,14 +1842,14 @@ f(t) - (K_\varepsilon * f)(t) = \frac{1}{2\pi}\int_{-\pi}^{\pi} K_\varepsilon(s)
 
 \textbf{Lema} (probado en Topología I). Si $K \subseteq \mathbb{C}$ es compacto y $f : K \to \mathbb{C}$ es continua, entonces $f$ es uniformemente continua en $K$.
 
-Como $f$ es continua en $\mathbb{T}$ y $\mathbb{T} \subseteq \mathbb{C}$ es compacto, $f$ es uniformemente continua en $\mathbb{T}$. Llamando $M = \sup_{\varepsilon>0}\|K_\varepsilon\|_1 < \infty$ (propiedad (1)), dado $\eta > 0$ existe $\delta > 0$ tal que si $|s| < \delta$ entonces
+Como $f$ es continua en $\mathbb{T}$ y $\mathbb{T} \subseteq \mathbb{C}$ es compacto, $f$ es uniformemente continua en $\mathbb{T}$. Llamando $M = \sup_{\varepsilon>0}\|K_\varepsilon\|_1 < \infty$ (propiedad (1)), dado $\eta > 0$ existe $\delta > 0$ (con $\delta < \pi$) tal que si $|s| < \delta$ entonces
 \[
 |f(t) - f(t-s)| < \frac{\eta}{2M} \quad \text{para todo } t.
 \]
 
 \textbf{\textcircled{1} Integral cerca del origen.} Como $[-\delta,\delta] \subseteq [-\pi,\pi]$ y $|K_\varepsilon| \ge 0$,
 \[
-\frac{1}{2\pi}\int_{-\delta}^{\delta}|K_\varepsilon(s)|\,|f(t)-f(t-s)|\,ds < \frac{\eta}{2M}\cdot\frac{1}{2\pi}\int_{-\delta}^{\delta}|K_\varepsilon(s)|\,ds \le \frac{\eta}{2M}\cdot\underbrace{\frac{1}{2\pi}\int_{-\pi}^{\pi}|K_\varepsilon(s)|\,ds}_{\|K_\varepsilon\|_1 \le M} \le \frac{\eta}{2}.
+\frac{1}{2\pi}\int_{-\delta}^{\delta}|K_\varepsilon(s)|\,|f(t)-f(t-s)|\,ds \le \frac{\eta}{2M}\cdot\frac{1}{2\pi}\int_{-\delta}^{\delta}|K_\varepsilon(s)|\,ds \le \frac{\eta}{2M}\cdot\underbrace{\frac{1}{2\pi}\int_{-\pi}^{\pi}|K_\varepsilon(s)|\,ds}_{\|K_\varepsilon\|_1 \le M} \le \frac{\eta}{2}.
 \]
 
 \textbf{\textcircled{2} Integral lejos del origen.} Por la desigualdad triangular, $|f(t)-f(t-s)| \le |f(t)| + |f(t-s)| \le 2\|f\|_\infty$, luego
@@ -1816,8 +1863,11 @@ Por la propiedad (3) del núcleo de sumabilidad, existe $\varepsilon_0 > 0$ tal 
 
 \textbf{3) Acabamos.} Si $0 < \varepsilon < \varepsilon_0$, para todo $t$:
 \[
-\frac{1}{2\pi}\int_{-\pi}^{\pi}|K_\varepsilon(s)|\,|f(t)-f(t-s)|\,ds = \frac{1}{2\pi}\int_{-\delta}^{\delta}\cdots\,ds + \frac{1}{2\pi}\int_{\delta<|s|<\pi}\cdots\,ds < \frac{\eta}{2} + \frac{\eta}{2} = \eta. \qedhere
+\frac{1}{2\pi}\int_{-\pi}^{\pi}|K_\varepsilon(s)|\,|f(t)-f(t-s)|\,ds = \frac{1}{2\pi}\int_{-\delta}^{\delta}\cdots\,ds + \frac{1}{2\pi}\int_{\delta<|s|<\pi}\cdots\,ds < \frac{\eta}{2} + \frac{\eta}{2} = \eta.
 \]
+\begin{aclaracion}[Detalles técnicos de las cotas]
+No hay riesgo de dividir por cero en $\frac{\eta}{2M}$ porque la propiedad (2) implica $1 = \left|\frac{1}{2\pi}\int_{-\pi}^{\pi} K_\varepsilon(s)\,ds\right| \le \|K_\varepsilon\|_1 \le M$, luego $M \ge 1 > 0$. Además, se escoge $0 < \delta < \pi$ para poder aplicar la propiedad (3) en $\delta < |s| < \pi$, y en \textcircled{1} la primera desigualdad es $\le$ (y no estricta $<$) por si $K_\varepsilon$ se anula en $[-\delta, \delta]$.
+\end{aclaracion}
 \end{proof}
 
 \begin{teorema}[n=1.21]{Teorema de Fejér en $C(\mathbb{T})$}{cor_fejer}
@@ -1969,7 +2019,7 @@ Acotamos cada sumando por separado:
 &\le \frac{1}{N+1}\cdot\frac{1}{\operatorname{sen}^2(\delta/2)}\left(\underbrace{\frac{1}{2\pi}\int_{-\pi}^{\pi}|f(t_0-s)|\,ds}_{\|f\|_1} + \frac{|A|}{2}\underbrace{\frac{1}{2\pi}\int_{-\pi}^{\pi}ds}_{1}\right) = \frac{1}{N+1}\cdot\frac{\|f\|_1 + |A|/2}{\operatorname{sen}^2(\delta/2)}.
 \end{align*}
 \end{itemize}
-Elegimos $N_0 \in \mathbb{N}$ tal que
+Elegimos $N_0 \in \mathbb{N}$ tal que (si $\|f\|_1 + |A|/2 = 0$, entonces $\text{(II)} = 0$ y no hay nada que acotar; en caso contrario)
 \[
 \frac{1}{N_0 + 1} < \frac{\operatorname{sen}^2(\delta/2)}{\|f\|_1 + |A|/2}\cdot\frac{\varepsilon}{2}.
 \]
@@ -2161,17 +2211,17 @@ En $L_2(\mathbb{T})$, $\langle f, g\rangle = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(t
 \begin{observacion}{$S_n(f)$ como mejor aproximación}{obs_sn_mejor_aprox}
 \begin{enumerate}
 \item[(1)] $S_n(f)(t) = \sum_{k=-n}^{n} \hat{f}(k)e^{ikt}$ es el polinomio trigonométrico (de grado $\le n$) que mejor aproxima a $f$ en $\|\cdot\|_2$ (\cref{thm:thm_1_33}).
-\item[(2)] $S_n(f)$ es la proyección ortogonal de $f$ en $\mathcal{P}(\mathbb{T})$.
+\item[(2)] $S_n(f)$ es la proyección ortogonal de $f$ en $\mathcal{P}(\mathbb{T})$ [en el subespacio $\mathcal{P}_n(\mathbb{T})$ de polinomios trigonométricos de grado $\le n$].
 \end{enumerate}
 \textbf{Nota:} si $P = \sum_{k=1}^n a_k\varphi_k$, entonces $\|P\|_2 = \left(\sum_{k=1}^n |a_k|^2\right)^{1/2}$.
 \end{observacion}
 
-% REVISAR: en (2) el papel pone «en P(T)»; se entiende en los polinomios de grado ≤ n.
+% Cambio respecto al papel: en (2) el papel pone «en P(T)»; se entiende en los polinomios de grado ≤ n.
 
 \textbf{Pregunta:} si $f \in L_2$, ¿qué relación hay entre $\|f\|_2$ y los coeficientes $(c_k(f))_k$?
 
 \begin{teorema}[n=1.36]{Desigualdad de Bessel}{thm_1_36}
-Sea $\{\varphi_n\}_n$ un s.o.n. en $L_2(\mathbb{T})$. Entonces
+Sea $\{\varphi_n\}_n$ un s.o.n. en $L_2(\mathbb{T})$ (indexando el s.o.n.\ por $\mathbb{N}_0$, o análogamente por $\mathbb{N}$ o $\mathbb{Z}$). Entonces
 \[
 \sum_{n=0}^{\infty} |\langle f, \varphi_n\rangle|^2 \le \|f\|_2^2 \qquad \forall f \in L_2(\mathbb{T}).
 \]
@@ -2196,13 +2246,14 @@ S_N(f)(t) = \frac{a_0}{2} + \sum_{n=1}^{N} \left(\frac{a_n}{\sqrt{2}}\,\sqrt{2}\
 \]
 los coeficientes respecto de $\sqrt{2}\cos(nt)$ y $\sqrt{2}\sin(nt)$ son $\frac{a_n}{\sqrt{2}}$ y $\frac{b_n}{\sqrt{2}}$. Bessel queda
 \[
-\left(\frac{a_0}{2}\right)^2 + \sum_{n=1}^{\infty} \left(\frac{a_n}{\sqrt{2}}\right)^2 + \left(\frac{b_n}{\sqrt{2}}\right)^2 \le \|f\|_2^2,
+\left|\frac{a_0}{2}\right|^2 + \sum_{n=1}^{\infty} \left(\left|\frac{a_n}{\sqrt{2}}\right|^2 + \left|\frac{b_n}{\sqrt{2}}\right|^2\right) \le \|f\|_2^2,
 \quad\text{es decir,}\quad
-\frac{a_0^2}{4} + \sum_{n=1}^{\infty} \left(\frac{a_n^2}{2} + \frac{b_n^2}{2}\right) \le \frac{1}{2\pi}\int_{-\pi}^{\pi} |f(t)|^2\,dt,
+\frac{|a_0|^2}{4} + \sum_{n=1}^{\infty} \left(\frac{|a_n|^2}{2} + \frac{|b_n|^2}{2}\right) \le \frac{1}{2\pi}\int_{-\pi}^{\pi} |f(t)|^2\,dt,
 \]
 \[
-\frac{a_0^2}{2} + \sum_{n=1}^{\infty} (a_n^2 + b_n^2) \le \frac{1}{\pi}\int_{-\pi}^{\pi} |f(t)|^2\,dt.
+\frac{|a_0|^2}{2} + \sum_{n=1}^{\infty} \big(|a_n|^2 + |b_n|^2\big) \le \frac{1}{\pi}\int_{-\pi}^{\pi} |f(t)|^2\,dt
 \]
+(si $f$ es real, $a_n, b_n \in \mathbb{R}$ y $|a_n|^2 = a_n^2$, $|b_n|^2 = b_n^2$).
 \end{nota}
 
 \textbf{Idea:} si $\{\varphi_n\}_n$ es un s.o.n. y $c_1, \dots, c_N \in \mathbb{C}$, entonces $c_1\varphi_1 + \dots + c_N\varphi_N = \sum_{n=1}^{N} c_n\varphi_n \in L_2$.
@@ -2302,7 +2353,7 @@ Si $f \in L_2(\mathbb{T})$, entonces $S_n(f) \to f$ en $L_2(\mathbb{T})$.
 Si $f \in L_2(\mathbb{T})$, entonces
 \begin{enumerate}
 \item[(1)] $\displaystyle\frac{1}{2\pi}\int_{-\pi}^{\pi} |f(t)|^2\,dt = \sum_{n\in\mathbb{Z}} |\hat{f}(n)|^2$;
-\item[(2)] $\displaystyle\frac{1}{\pi}\int_{-\pi}^{\pi} |f(t)|^2\,dt = \frac{a_0^2}{2} + \sum_{n=1}^{\infty} (a_n^2 + b_n^2)$.
+\item[(2)] $\displaystyle\frac{1}{\pi}\int_{-\pi}^{\pi} |f(t)|^2\,dt = \frac{|a_0|^2}{2} + \sum_{n=1}^{\infty} \big(|a_n|^2 + |b_n|^2\big)$ (si $f$ es real, $a_n^2, b_n^2$).
 \end{enumerate}
 \end{corolario}
 
@@ -2323,7 +2374,7 @@ luego $f \in L_2(\mathbb{T})$. Por Parseval (\cref{cor:cor_parseval}),
 
 \begin{nota}{$L_2(\mathbb{T})$ y $\ell_2(\mathbb{Z})$}{nota_l2_ell2}
 \[
-L_2(\mathbb{T}) = \left\{f: \mathbb{T} \to \mathbb{C} \;\Big/\; \Big(\frac{1}{2\pi}\int_{-\pi}^{\pi} |f(t)|^2\,dt\Big) < \infty\right\}, \qquad
+L_2(\mathbb{T}) = \left\{f: \mathbb{T} \to \mathbb{C} \text{ medible} \;\Big/\; \Big(\frac{1}{2\pi}\int_{-\pi}^{\pi} |f(t)|^2\,dt\Big) < \infty\right\}, \qquad
 \ell_2(\mathbb{Z}) = \left\{(c_k)_{k\in\mathbb{Z}} \subseteq \mathbb{C} \;\Big/\; \underbrace{\Big(\sum_{k\in\mathbb{Z}} |c_k|^2\Big)^{1/2}}_{\text{norma}} < \infty\right\}.
 \]
 La aplicación
